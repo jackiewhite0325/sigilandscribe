@@ -319,6 +319,20 @@
       letter-spacing: -.03em;
     }
     .section-heading p { margin: 0; color: var(--muted); }
+    .interest-intro { margin: 0 0 14px; color: var(--ink); font-size: 1.08rem; max-width: 640px; }
+    .interest-index { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; margin: 0 0 34px; }
+    .interest-label { font-weight: 800; color: var(--walnut-deep); margin-right: 4px; }
+    .interest-index a {
+      padding: 8px 13px;
+      border: 1px solid var(--walnut);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--walnut-deep);
+      font-weight: 800;
+      font-size: .88rem;
+      text-decoration: none;
+    }
+    .interest-index a:hover { background: var(--gold-soft); }
     .story-grid {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
@@ -521,8 +535,18 @@
           <p>Choose by title, feeling, or whatever catches. There is no right order.</p>
         </div>
 
+        <p class="interest-intro">Start with what you love. Every story here lives on more than one shelf of a person.</p>
+        <nav class="interest-index" aria-label="Browse stories by what you love">
+          <span class="interest-label">Browse by what you love:</span>
+          <a href="#story-when-the-dice-roll">Magic and Fae Courts</a>
+          <a href="#story-when-the-dice-roll">Chronic Illness</a>
+          <a href="#story-when-the-dice-roll">Identity</a>
+          <a href="#story-when-the-dice-roll">Being Misread</a>
+          <a href="#story-when-the-dice-roll">Tired and Low-Spoons</a>
+        </nav>
+
         <div class="story-grid">
-          <article class="story-card">
+          <article class="story-card" id="story-when-the-dice-roll">
             <span class="story-number" aria-hidden="true">01</span>
             <h3>When the Dice Roll</h3>
             <p class="hook">Fifteen, apprenticed to a fae wizard in a border town, waking up every morning to a body that rolls its own dice. When her magic breaks free, the courts come calling.</p>
