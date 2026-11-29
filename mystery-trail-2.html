@@ -70,10 +70,13 @@
     }
     @media(max-width:420px){.dot{width:15px;height:15px}.story{padding-inline:17px}.chapter-tab{left:12px;top:12px;font-size:.88rem}.clue-strip{gap:9px 12px}.clue{font-size:.82rem}}
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+      .back { display:inline-flex; align-items:center; gap:10px; min-height:52px; margin:22px 0 18px; padding:10px 17px; border:2px solid var(--line); border-radius:999px; background:var(--card,#fff); color:var(--muted); font-weight:800; text-decoration:none; box-shadow:0 4px 0 var(--line); }
+    .back:hover { transform:translateY(-2px); }
   </style>
 </head>
 <body>
   <main class="page">
+    <a class="back" href="adventure-zone.html">← Back to Adventure Zone</a>
     <article class="story-shell" aria-live="polite">
       <div class="story-top">
         <section class="art" aria-label="Muffin investigates the moonlit garden">
