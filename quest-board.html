@@ -101,10 +101,13 @@
     }
     @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; } }
     @media print { .quest-tabs,.controls,.visit-note { display:none; } .quest-panel { display:block!important; break-after:page; margin-bottom:30px; } .quest-shell { box-shadow:none; } .celebration,.toast { display:none!important; } }
+      .back { display:inline-flex; align-items:center; gap:10px; min-height:52px; margin:22px 0 18px; padding:10px 17px; border:2px solid var(--line); border-radius:999px; background:var(--card,#fff); color:var(--muted); font-weight:800; text-decoration:none; box-shadow:0 4px 0 var(--line); }
+    .back:hover { transform:translateY(-2px); }
   </style>
 </head>
 <body>
   <main class="page">
+    <a class="back" href="adventure-zone.html">← Back to Adventure Zone</a>
     <section class="intro" aria-labelledby="page-title">
       <div><h1 id="page-title">Choose a quest. Take your time.</h1><p>Every path is waiting for you, and there is no wrong order. Pick the adventure that feels right today.</p></div>
       <div class="promise"><strong>Your quest, your pace.</strong>No timers, no scores, and no failing. Each right answer earns a badge, and every question has unlimited tries.</div>
