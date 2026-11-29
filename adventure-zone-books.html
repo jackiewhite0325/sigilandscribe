@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:,">
+  <title>The Reading Shelf | Muffin's Adventure Zone</title>
+  <meta name="description" content="The Reading Shelf: twelve classic books for ages 7 to 12, every one free to read in full at Project Gutenberg.">
+  <link rel="canonical" href="https://jackiewhite0325.github.io/sigilandscribe/adventure-zone-books.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Reading Shelf">
+  <meta property="og:description" content="Twelve classic books for ages 7 to 12, every one free to read in full.">
+  <meta property="og:url" content="https://jackiewhite0325.github.io/sigilandscribe/adventure-zone-books.html">
+  <meta property="og:image" content="https://jackiewhite0325.github.io/sigilandscribe/images/site/social-share-new.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Nunito:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light dark; --paper:#fbf6e9; --ink:#5a3827; --muted:#704f3c; --gold:#b77a1f; --gold-deep:#8f5b16; --leaf:#466548; --leaf-soft:#dce5cd; --rose:#8b4d49; --sky:#dce8e8; --card:#fffdf5; --line:#d8c59e; --shadow:rgba(75,48,33,.13); }
+    @media (prefers-color-scheme:dark) { :root { --paper:#241b17; --ink:#f7ead0; --muted:#e1ccb1; --gold:#e4ad58; --gold-deep:#f2c87d; --leaf:#9db995; --leaf-soft:#303d2e; --rose:#d89089; --sky:#263c3d; --card:#31241d; --line:#70573e; --shadow:rgba(0,0,0,.3); } }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; min-width:320px; font-family:"Nunito",sans-serif; color:var(--ink); background:radial-gradient(circle at 16px 16px,color-mix(in srgb,var(--gold) 10%,transparent) 1.3px,transparent 1.5px) 0 0/32px 32px,var(--paper); line-height:1.55; }
+    a { color:inherit; }
+    a:focus-visible { outline:4px solid var(--gold); outline-offset:4px; }
+    .page { width:min(1120px,calc(100% - 32px)); margin:0 auto; }
+    .back { display:inline-flex; align-items:center; gap:10px; min-height:52px; margin:22px 0 18px; padding:10px 17px; border:2px solid var(--line); border-radius:999px; background:var(--card); color:var(--muted); font-weight:800; text-decoration:none; box-shadow:0 4px 0 var(--line); }
+    .back:hover { border-color:var(--gold); }
+    .back svg { width:20px; height:20px; }
+    .hero { overflow:hidden; border:2px solid var(--line); border-radius:34px 12px 34px 12px; background:var(--card); box-shadow:0 16px 42px var(--shadow); }
+    .hero-copy { padding:clamp(34px,6vw,64px); }
+    .age { display:inline-block; margin-bottom:16px; padding:7px 13px; border-radius:999px; background:var(--leaf-soft); color:var(--leaf); font-size:.88rem; font-weight:800; letter-spacing:.03em; }
+    h1,h2,h3 { font-family:"Fraunces",serif; line-height:1.08; }
+    h1 { margin:0; max-width:650px; font-size:clamp(2.6rem,6vw,4.6rem); letter-spacing:-.045em; text-wrap:balance; }
+    .subtitle { max-width:620px; margin:22px 0 0; font-size:clamp(1.12rem,2.1vw,1.45rem); font-weight:800; line-height:1.42; color:var(--gold-deep); }
+    .intro { max-width:620px; margin:17px 0 0; font-size:1.08rem; color:var(--muted); }
+    .section-heading { margin:72px 0 28px; text-align:center; }
+    .section-heading h2 { margin:0; font-size:clamp(2rem,4.5vw,3.5rem); }
+    .section-heading p { margin:10px 0 0; color:var(--muted); font-size:1.05rem; }
+    .cards { display:grid; grid-template-columns:repeat(6,1fr); gap:20px; }
+    .card { position:relative; display:flex; grid-column:span 2; flex-direction:column; min-height:300px; overflow:hidden; padding:28px 27px 26px; border:2px solid var(--line); border-radius:14px 30px 14px 30px; background:var(--card); box-shadow:0 8px 0 color-mix(in srgb,var(--line) 75%,transparent); text-decoration:none; transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease; }
+    .card:hover { transform:translateY(-4px); border-color:var(--gold); box-shadow:0 12px 0 color-mix(in srgb,var(--gold) 38%,transparent); }
+    .card-icon { display:grid; place-items:center; width:72px; height:72px; margin-bottom:24px; border-radius:50%; background:var(--tone,var(--leaf-soft)); color:var(--tone-ink,var(--leaf)); }
+    .card-icon svg { width:39px; height:39px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+    .number { color:var(--gold-deep); font-size:.85rem; font-weight:800; }
+    h3 { margin:7px 0 10px; font-size:1.5rem; }
+    .card p { margin:0 0 24px; color:var(--muted); }
+    .go { display:flex; align-items:center; gap:8px; margin-top:auto; color:var(--gold-deep); font-weight:800; }
+    .go svg { width:20px; transition:transform .18s ease; }
+    .card:hover .go svg { transform:translateX(4px); }
+    .seeds { --tone:#efe0b7; --tone-ink:#8f5b16; }
+    .garden { --tone:var(--sky); --tone-ink:#356466; }
+    .books { --tone:#ead8d3; --tone-ink:var(--rose); }
+    .quest { --tone:var(--leaf-soft); --tone-ink:var(--leaf); }
+    .create { --tone:#e6dded; --tone-ink:#6a5474; }
+    footer { padding:18px 0 max(42px,env(safe-area-inset-bottom)); text-align:center; margin-top:64px; }
+    footer a { font-weight:800; color:var(--gold-deep); text-underline-offset:4px; }
+    @media (max-width:840px) { .cards { grid-template-columns:repeat(2,1fr); } .card { grid-column:auto; } }
+    @media (max-width:580px) { .page { width:min(100% - 22px,1120px); } .back { margin-top:13px; } .hero { border-radius:24px 9px 24px 9px; } .hero-copy { padding:28px 22px 34px; } h1 { font-size:clamp(2.5rem,11vw,4rem); } .section-heading { margin-top:52px; padding:0 12px; } .cards { grid-template-columns:1fr; gap:17px; } .card { grid-column:auto; min-height:0; padding:24px 23px; } .card-icon { width:62px; height:62px; margin-bottom:18px; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .card,.go svg { transition:none; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <a class="back" href="adventure-zone.html" aria-label="Back to Adventure Zone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to Adventure Zone</a>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy"><span class="age">For ages 7 to 12</span><h1 id="page-title">The Reading Shelf</h1><p class="subtitle">Great stories, picked for explorers.</p><p class="intro">Every book here is free to read, all the way to the last page.</p></div>
+    </section>
+
+    <section aria-labelledby="animals-heading">
+      <div class="section-heading"><h2 id="animals-heading">Animals and Friends</h2><p>Stories told by rabbits, doctors, and one very good horse.</p></div>
+      <div class="cards">
+        <a class="card books" href="https://www.gutenberg.org/ebooks/14838"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9" ry="7"/><circle cx="13" cy="20" r="4"/><circle cx="21" cy="15" r="4"/><circle cx="29" cy="15" r="4"/><circle cx="37" cy="20" r="4"/></svg></div><span class="number">Beatrix Potter</span><h3>The Tale of Peter Rabbit</h3><p>Peter squeezes into Mr. McGregor's garden for lettuce, and barely squeezes back out again.</p><span class="go">Read it free <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card books" href="https://www.gutenberg.org/ebooks/501"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9" ry="7"/><circle cx="13" cy="20" r="4"/><circle cx="21" cy="15" r="4"/><circle cx="29" cy="15" r="4"/><circle cx="37" cy="20" r="4"/></svg></div><span class="number">Hugh Lofting</span><h3>The Story of Doctor Dolittle</h3><p>A kind doctor learns to talk with animals, then sails to Africa to help a whole troop of sick monkeys.</p><span class="go">Read it free <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card books" href="https://www.gutenberg.org/ebooks/271"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9" ry="7"/><circle cx="13" cy="20" r="4"/><circle cx="21" cy="15" r="4"/><circle cx="29" cy="15" r="4"/><circle cx="37" cy="20" r="4"/></svg></div><span class="number">Anna Sewell</span><h3>Black Beauty</h3><p>A gentle horse tells his own life story, from green fields and kind friends to busy city streets.</p><span class="go">Read it free <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+      </div>
+    </section>
+
+    <section aria-labelledby="magic-heading">
+      <div class="section-heading"><h2 id="magic-heading">Magic and Make-Believe</h2><p>Wishes, tornadoes, and one very strange tea party.</p></div>
+      <div class="cards">
+        <a class="card create" href="https://www.gutenberg.org/ebooks/17314"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 6l3.5 10L38 19l-10 3.5L24 33l-3.5-10.5L10 19l10.5-3Z"/><path d="M38 32l1.2 3.4L42.5 37l-3.3 1.3L38 41.5l-1.2-3.2L33.5 37l3.3-1.6Z"/></svg></div><span class="number">E. Nesbit</span><h3>Five Children and It</h3><p>Five kids find a grumpy sand fairy who grants one wish a day, and every single wish goes sideways.</p><span class="go">Read it free <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card create" href="https://www.gutenberg.org/ebooks/55"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 6l3.5 10L38 19l-10 3.5L24 33l-3.5-10.5L10 19l10.5-3Z"/><path d="M38 32l1.2 3.4L42.5 37l-3.3 1.3L38 41.5l-1.2-3.2L33.5 37l3.3-1.6Z"/></svg></div><span class="number">L. Frank Baum</span><h3>The Wonderful Wizard of Oz</h3><p>A tornado carries Dorothy to Oz, and a yellow brick road is her only way home.</p><span class="go">Read it free <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card create" href="https://www.gutenberg.org/ebooks/11"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 6l3.5 10L38 19l-10 3.5L24 33l-3.5-10.5L10 19l10.5-3Z"/><path d="M38 32l1.2 3.4L42.5 37l-3.3 1.3L38 41.5l-1.2-3.2L33.5 37l3.3-1.6Z"/></svg></div><span class="number">Lewis Carroll</span><h3>Alice's Adventures in Wonderland</h3><p>Alice tumbles down a rabbit hole into a world where nothing is quite the size it should be.</p><span class="go">Read it free <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+      </div>
+    </section>
+
+    <section aria-labelledby="adventures-heading">
+      <div class="section-heading"><h2 id="adventures-heading">Adventures and Brave Kids</h2><p>Trains, jungles, and kids who do not back down.</p></div>
+      <div class="cards">
+        <a class="card quest" href="https://www.gutenberg.org/ebooks/1874"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M31 17l-3.5 9.5L18 30l3.5-9.5Z"/><circle cx="24" cy="24" r="1.6" fill="currentColor" stroke="none"/></svg></div><span class="number">E. Nesbit</span><h3>The Railway Children</h3><p>Three kids move to a house by the railway, and every passing train brings a new adventure.</p><span class="go">Read it free <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card quest" href="https://www.gutenberg.org/ebooks/236"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M31 17l-3.5 9.5L18 30l3.5-9.5Z"/><circle cx="24" cy="24" r="1.6" fill="currentColor" stroke="none"/></svg></div><span class="number">Rudyard Kipling</span><h3>The Jungle Book</h3><p>Mowgli the man cub grows up with wolves, a kind bear, and a very wise black panther.</p><span class="go">Read it free <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card quest" href="https://www.gutenberg.org/ebooks/32488"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M31 17l-3.5 9.5L18 30l3.5-9.5Z"/><circle cx="24" cy="24" r="1.6" fill="currentColor" stroke="none"/></svg></div><span class="number">Rudyard Kipling</span><h3>Just So Stories</h3><p>Silly, wonderful answers to big questions, like how the leopard got his spots and the elephant got his trunk.</p><span class="go">Read it free <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+      </div>
+    </section>
+
+    <section aria-labelledby="cozy-heading">
+      <div class="section-heading"><h2 id="cozy-heading">Cozy and Funny</h2><p>For blanket forts, rainy days, and reading out loud.</p></div>
+      <div class="cards">
+        <a class="card seeds" href="https://www.gutenberg.org/ebooks/27805"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 20h24v10a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10Z"/><path d="M34 23h2a5 5 0 0 1 0 10h-3M17 14c0-2 2-2 2-4M24 14c0-2 2-2 2-4"/></svg></div><span class="number">Kenneth Grahame</span><h3>The Wind in the Willows</h3><p>Mole, Rat, and Badger picnic by the river while the wild Mr. Toad gets into one scrape after another.</p><span class="go">Read it free <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card seeds" href="https://www.gutenberg.org/ebooks/67098"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 20h24v10a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10Z"/><path d="M34 23h2a5 5 0 0 1 0 10h-3M17 14c0-2 2-2 2-4M24 14c0-2 2-2 2-4"/></svg></div><span class="number">A.A. Milne</span><h3>Winnie-the-Pooh</h3><p>Pooh Bear and his friends in the Hundred Acre Wood turn small, ordinary days into big little adventures.</p><span class="go">Read it free <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card seeds" href="https://www.gutenberg.org/ebooks/11757"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 20h24v10a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10Z"/><path d="M34 23h2a5 5 0 0 1 0 10h-3M17 14c0-2 2-2 2-4M24 14c0-2 2-2 2-4"/></svg></div><span class="number">Margery Williams</span><h3>The Velveteen Rabbit</h3><p>A stuffed rabbit wishes with all his heart to become real, and being loved shows him the way.</p><span class="go">Read it free <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="page"><a href="adventure-zone.html">Back to Adventure Zone</a></footer>
+</body>
+</html>
