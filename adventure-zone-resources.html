@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:,">
+  <title>Good Places to Explore | Muffin's Adventure Zone</title>
+  <meta name="description" content="Good Places to Explore: websites we trust for ages 7 to 12, full of good things, and every one is free.">
+  <link rel="canonical" href="https://jackiewhite0325.github.io/sigilandscribe/adventure-zone-resources.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Good Places to Explore">
+  <meta property="og:description" content="Websites we trust, full of good things. Every one is free.">
+  <meta property="og:url" content="https://jackiewhite0325.github.io/sigilandscribe/adventure-zone-resources.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Nunito:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light dark; --paper:#fbf6e9; --ink:#5a3827; --muted:#704f3c; --gold:#b77a1f; --gold-deep:#8f5b16; --leaf:#466548; --leaf-soft:#dce5cd; --rose:#8b4d49; --sky:#dce8e8; --card:#fffdf5; --line:#d8c59e; --shadow:rgba(75,48,33,.13); }
+    @media (prefers-color-scheme:dark) { :root { --paper:#241b17; --ink:#f7ead0; --muted:#e1ccb1; --gold:#e4ad58; --gold-deep:#f2c87d; --leaf:#9db995; --leaf-soft:#303d2e; --rose:#d89089; --sky:#263c3d; --card:#31241d; --line:#70573e; --shadow:rgba(0,0,0,.3); } }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; min-width:320px; font-family:"Nunito",sans-serif; color:var(--ink); background:radial-gradient(circle at 16px 16px,color-mix(in srgb,var(--gold) 10%,transparent) 1.3px,transparent 1.5px) 0 0/32px 32px,var(--paper); line-height:1.55; }
+    a { color:inherit; }
+    a:focus-visible { outline:4px solid var(--gold); outline-offset:4px; }
+    .page { width:min(1120px,calc(100% - 32px)); margin:0 auto; }
+    .back { display:inline-flex; align-items:center; gap:10px; min-height:52px; margin:22px 0 18px; padding:10px 17px; border:2px solid var(--line); border-radius:999px; background:var(--card); color:var(--muted); font-weight:800; text-decoration:none; box-shadow:0 4px 0 var(--line); }
+    .back:hover { border-color:var(--gold); }
+    .back svg { width:20px; height:20px; }
+    .hero { display:grid; grid-template-columns:1.05fr .95fr; align-items:center; overflow:hidden; min-height:480px; border:2px solid var(--line); border-radius:34px 12px 34px 12px; background:var(--card); box-shadow:0 16px 42px var(--shadow); }
+    .hero-copy { padding:clamp(34px,6vw,72px); }
+    .age { display:inline-block; margin-bottom:16px; padding:7px 13px; border-radius:999px; background:var(--leaf-soft); color:var(--leaf); font-size:.88rem; font-weight:800; letter-spacing:.03em; }
+    h1,h2,h3 { font-family:"Fraunces",serif; line-height:1.08; }
+    h1 { margin:0; max-width:650px; font-size:clamp(2.8rem,6.5vw,5.6rem); letter-spacing:-.045em; text-wrap:balance; }
+    .subtitle { max-width:620px; margin:22px 0 0; font-size:clamp(1.12rem,2.1vw,1.45rem); font-weight:800; line-height:1.42; color:var(--gold-deep); }
+    .intro { max-width:620px; margin:17px 0 0; font-size:1.08rem; color:var(--muted); }
+    .hero-art { position:relative; height:100%; min-height:480px; }
+    .hero-art img { width:100%; height:100%; object-fit:cover; object-position:54% center; display:block; }
+    .hero-art:after { content:""; position:absolute; inset:0; box-shadow:inset 22px 0 28px -30px rgba(58,35,24,.65); pointer-events:none; }
+    .section-heading { margin:72px 0 28px; text-align:center; }
+    .section-heading h2 { margin:0; font-size:clamp(2rem,4.5vw,3.5rem); }
+    .section-heading p { margin:10px 0 0; color:var(--muted); font-size:1.05rem; }
+    .cards { display:grid; grid-template-columns:repeat(6,1fr); gap:20px; }
+    .card { position:relative; display:flex; grid-column:span 2; flex-direction:column; min-height:300px; overflow:hidden; padding:28px 27px 26px; border:2px solid var(--line); border-radius:14px 30px 14px 30px; background:var(--card); box-shadow:0 8px 0 color-mix(in srgb,var(--line) 75%,transparent); text-decoration:none; transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease; }
+    .card:nth-child(4) { grid-column:2/span 2; }
+    .card:nth-child(5) { grid-column:4/span 2; }
+    .cards-eight .card:nth-child(4),.cards-eight .card:nth-child(5) { grid-column:span 2; }
+    .cards-eight .card:nth-child(7) { grid-column:2/span 2; }
+    .cards-eight .card:nth-child(8) { grid-column:4/span 2; }
+    .card:hover { transform:translateY(-4px); border-color:var(--gold); box-shadow:0 12px 0 color-mix(in srgb,var(--gold) 38%,transparent); }
+    .card-icon { display:grid; place-items:center; width:72px; height:72px; margin-bottom:24px; border-radius:50%; background:var(--tone,var(--leaf-soft)); color:var(--tone-ink,var(--leaf)); }
+    .card-icon svg { width:39px; height:39px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+    .number { color:var(--gold-deep); font-size:.85rem; font-weight:800; }
+    h3 { margin:7px 0 10px; font-size:1.5rem; }
+    .card p { margin:0 0 24px; color:var(--muted); }
+    .go { display:flex; align-items:center; gap:8px; margin-top:auto; color:var(--gold-deep); font-weight:800; }
+    .go svg { width:20px; transition:transform .18s ease; }
+    .card:hover .go svg { transform:translateX(4px); }
+    .seeds { --tone:#efe0b7; --tone-ink:#8f5b16; }
+    .garden { --tone:var(--sky); --tone-ink:#356466; }
+    .books { --tone:#ead8d3; --tone-ink:var(--rose); }
+    .quest { --tone:var(--leaf-soft); --tone-ink:var(--leaf); }
+    .create { --tone:#e6dded; --tone-ink:#6a5474; }
+    .rest { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:24px; max-width:760px; margin:74px auto 34px; padding:28px 34px; border:2px solid var(--line); border-radius:38px 16px 38px 16px; background:var(--leaf-soft); }
+    .rest svg { width:54px; height:54px; color:var(--leaf); }
+    .rest h2 { margin:0 0 4px; font-size:1.55rem; }
+    .rest p { margin:0; color:var(--muted); font-size:1.05rem; }
+    footer { padding:18px 0 max(42px,env(safe-area-inset-bottom)); text-align:center; }
+    footer a { font-weight:800; color:var(--gold-deep); text-underline-offset:4px; }
+    @media (max-width:840px) { .hero { grid-template-columns:1fr; } .hero-art { min-height:360px; order:-1; } .hero-copy { padding:36px clamp(24px,7vw,48px) 46px; } h1 { font-size:clamp(2.75rem,11vw,4.5rem); } .cards { grid-template-columns:repeat(2,1fr); } .card,.card:nth-child(4),.card:nth-child(5),.cards-eight .card:nth-child(7),.cards-eight .card:nth-child(8) { grid-column:auto; } .card:nth-child(5) { grid-column:1/-1; max-width:540px; width:100%; justify-self:center; }
+      .cards-eight .card:nth-child(5) { grid-column:auto; max-width:none; width:auto; justify-self:auto; } }
+    @media (max-width:580px) { .page { width:min(100% - 22px,1120px); } .back { margin-top:13px; } .hero { border-radius:24px 9px 24px 9px; } .hero-art { min-height:280px; } .hero-copy { padding:28px 22px 34px; } .section-heading { margin-top:52px; padding:0 12px; } .cards { grid-template-columns:1fr; gap:17px; } .card,.card:nth-child(5) { grid-column:auto; min-height:0; padding:24px 23px; } .card-icon { width:62px; height:62px; margin-bottom:18px; } .rest { grid-template-columns:1fr; text-align:center; margin-top:54px; padding:27px 22px; } .rest svg { margin:0 auto; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .card,.go svg { transition:none; } }
+  
+    .page-head { max-width:760px; margin:10px auto 0; text-align:center; }
+    .page-head h1 { margin:0 auto; font-size:clamp(2.4rem,5.5vw,4.2rem); }
+    .page-head .intro { margin:18px auto 0; }
+    .cards-eight { margin-top:44px; }
+    .rest a { font-weight:800; color:var(--gold-deep); text-underline-offset:4px; white-space:nowrap; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <a class="back" href="adventure-zone.html" aria-label="Back to Adventure Zone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to Adventure Zone</a>
+
+    <header class="page-head">
+      <span class="age">For ages 7 to 12</span>
+      <h1>Good Places to Explore</h1>
+      <p class="intro">Websites we trust, full of good things. Every one is free.</p>
+    </header>
+
+    <main>
+      <div class="cards cards-eight">
+        <a class="card garden" href="https://pbskids.org"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><path d="M19 17l12 7-12 7Z"/></svg></div><span class="number">Watch and play</span><h3>PBS Kids</h3><p>Games and shows with favorite characters.</p><span class="go">Visit <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card seeds" href="https://kids.nationalgeographic.com"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c6 5 6 29 0 34M24 7c-6 5-6 29 0 34"/></svg></div><span class="number">Wild and wonderful</span><h3>National Geographic Kids</h3><p>Animals, weird facts, and quizzes.</p><span class="go">Visit <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card quest" href="https://www.nasa.gov/kidsclub"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 4c6 5 9 12 9 20l-9 9-9-9c0-8 3-15 9-20Z"/><circle cx="24" cy="18" r="4"/><path d="M15 29c-3 1-5 4-6 8 4-1 7-3 8-6M33 29c3 1 5 4 6 8-4-1-7-3-8-6M24 33v7"/></svg></div><span class="number">Space</span><h3>NASA Kids' Club</h3><p>Space games and real missions.</p><span class="go">Visit <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card books" href="https://www.storylineonline.net"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 10h12a6 6 0 0 1 6 6v24a7 7 0 0 0-7-7H8Z"/><path d="M40 10H28a2 2 0 0 0-2 2v28a7 7 0 0 1 7-7h7Z"/><path d="M13 17h7M13 22h7"/></svg></div><span class="number">Story time</span><h3>Storyline Online</h3><p>Famous actors read picture books out loud.</p><span class="go">Visit <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card create" href="https://wonderopolis.org"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M19 18c0-3 2-5 5-5s5 2 5 4c0 4-5 4-5 8"/><circle cx="24" cy="32" r="1.4" fill="currentColor" stroke="none"/></svg></div><span class="number">Big questions</span><h3>Wonderopolis</h3><p>A new wonder answered every day, like why is the sky blue.</p><span class="go">Visit <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card garden" href="https://kids.sandiegozoo.org"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="17" cy="15" r="4"/><circle cx="27" cy="11" r="4"/><circle cx="36" cy="16" r="4"/><path d="M24 24c6 0 11 5 11 10 0 4-3 6-6 5-2 0-3-1-5-1s-3 1-5 1c-3 1-6-1-6-5 0-5 5-10 11-10Z"/></svg></div><span class="number">Animals, live</span><h3>San Diego Zoo Kids</h3><p>Live animal cams and animal facts.</p><span class="go">Visit <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card create" href="https://scratch.mit.edu"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="7" y="7" width="15" height="15" rx="3"/><rect x="26" y="7" width="15" height="15" rx="3"/><rect x="7" y="26" width="15" height="15" rx="3"/><path d="M33 26v15M26 33h14"/></svg></div><span class="number">Make your own</span><h3>Scratch</h3><p>Make your own games and cartoons.</p><span class="go">Visit <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card quest" href="https://khankids.org"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 42V24"/><path d="M24 24C24 16 18 10 9 10c0 9 6 14 15 14ZM24 20c0-8 6-14 15-14 0 9-6 14-15 14Z"/></svg></div><span class="number">Learn and play</span><h3>Khan Academy Kids</h3><p>Reading, math, and puzzles for younger kids.</p><span class="go">Visit <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+      </div>
+
+      <section class="rest" aria-labelledby="help-title">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42S8 31 8 18a9 9 0 0 1 16-6 9 9 0 0 1 16 6c0 13-16 24-16 24Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+        <div>
+          <h2 id="help-title">If something feels scary or wrong</h2>
+          <p>Tell a grown-up you trust. You can also <a href="tel:988">call</a> or <a href="sms:988">text</a> 988, any time, day or night. It is free, and the people there are kind. If a person is hurt or in danger, call <a href="tel:911">911</a>.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <footer class="page"><a href="adventure-zone.html">Back to Adventure Zone</a></footer>
+</body>
+</html>
