@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Quiet Corner from Muffin Off Leash: a breathing circle, a press-and-hold button, slow drifting dots, and five quiet things. Nothing is saved." />
+  <link rel="canonical" href="https://jackiewhite0325.github.io/sigilandscribe/off-leash-quiet-corner.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Quiet Corner">
+  <meta property="og:description" content="A place to sit for a minute. Four small, soft tools. Nothing saved, stop anytime.">
+  <meta property="og:url" content="https://jackiewhite0325.github.io/sigilandscribe/off-leash-quiet-corner.html">
+  <meta property="og:image" content="https://jackiewhite0325.github.io/sigilandscribe/images/site/social-share-new.jpg">
+  <link rel="icon" href="data:," />
+  <title>Quiet Corner</title>  <style>
+    /* Self-hosted house fonts. No Google Fonts requests. */
+    @font-face {
+      font-family: 'Fraunces';
+      font-style: italic;
+      font-weight: 500;
+      font-display: swap;
+      src: url('fonts/fraunces-500i.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Fraunces';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('fonts/fraunces-400.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Fraunces';
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url('fonts/fraunces-600.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Nunito';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('fonts/nunito-400.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Nunito';
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url('fonts/nunito-600.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Nunito';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url('fonts/nunito-700.woff2') format('woff2');
+    }
+  </style>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #e9edf0;
+      --ink: #17202d;
+      --muted: #4f5c69;
+      --walnut: #7b4f3c;
+      --gold: #c18a55;
+      --card: #f4f5f4;
+      --line: #9ba8b2;
+      --focus: #9f542f;
+      --radius-lg: 4px;
+      --warm: #e8a56b;
+      --warm-deep: #c97e4e;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #0d1420;
+        --ink: #f0e9df;
+        --muted: #b8c1ca;
+        --walnut: #d39a6a;
+        --gold: #d49b63;
+        --card: #121c29;
+        --line: #526174;
+        --focus: #f0ad72;
+        --warm: #b97a4a;
+        --warm-deep: #96603a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Nunito", sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      padding: 2rem 1rem;
+    }
+    main { max-width: 800px; margin: 0 auto; }
+    h1 {
+      font-family: "Fraunces", serif;
+      font-size: 2.2rem;
+      color: var(--walnut);
+      margin-bottom: 0.5rem;
+    }
+    .age-note { color: var(--muted); font-size: 0.95rem; margin-bottom: 0; }
+    .hero p { font-size: 1.1rem; }
+    h2 {
+      font-family: "Fraunces", serif;
+      font-size: 1.5rem;
+      color: var(--walnut);
+      margin-top: 2.5rem;
+    }
+    .story-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .story-card h2, .story-card h3 {
+      font-family: "Fraunces", serif;
+      margin-top: 0;
+      color: var(--walnut);
+    }
+    .hook { color: var(--muted); font-size: 0.95rem; }
+    .button {
+      display: inline-block;
+      padding: 0.6rem 1.2rem;
+      border-radius: var(--radius-lg);
+      text-decoration: none;
+      font-weight: 700;
+      margin-top: 0.5rem;
+      font-family: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+      background: none;
+    }
+    .button-primary {
+      background: var(--walnut);
+      color: #fff;
+      border: none;
+    }
+    .button-primary:hover { opacity: 0.9; }
+    .button-outline {
+      border: 2px solid var(--walnut);
+      color: var(--walnut);
+    }
+    .button:disabled { opacity: 0.45; cursor: not-allowed; }
+    a { color: var(--focus); }
+    footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+    footer a { color: var(--focus); }
+    .tool-note { color: var(--muted); font-size: 0.95rem; margin-bottom: 0; }
+
+    /* Tool 1: breathing circle */
+    .breath-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 1.5rem 0 0.5rem;
+    }
+    .breath-circle {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, var(--warm), var(--warm-deep));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      text-align: center;
+      padding: 1rem;
+      transform: scale(1);
+      transition: transform 4s ease-in-out;
+    }
+
+    /* Tool 2: press and hold */
+    .hold-button {
+      position: relative;
+      display: block;
+      width: 100%;
+      min-height: 120px;
+      border: 2px solid var(--walnut);
+      border-radius: var(--radius-lg);
+      background: var(--card);
+      overflow: hidden;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--walnut);
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+      padding: 0;
+    }
+    .hold-fill {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 0%;
+      background: linear-gradient(to top, var(--warm-deep), var(--warm));
+    }
+    .hold-text {
+      position: relative;
+      z-index: 1;
+    }
+    .hold-button:focus-visible, .button:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    /* Tool 3: drifting dots */
+    .drift-stage {
+      width: 100%;
+      height: 220px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--paper);
+      display: block;
+    }
+
+    /* Tool 4: five quiet things */
+    .quiet-line {
+      font-family: "Fraunces", serif;
+      font-size: 1.35rem;
+      color: var(--ink);
+      min-height: 3.4rem;
+      display: flex;
+      align-items: center;
+      margin: 0.5rem 0;
+    }
+    .quiet-count { color: var(--muted); font-size: 0.9rem; margin: 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .breath-circle { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main id="main">
+    <p><a href="off-leash.html">&larr; Back to Off Leash</a></p>
+    <section class="hero" aria-labelledby="page-title">
+      <p class="age-note">Muffin Off Leash, for ages 13 to 17.</p>
+      <h1 id="page-title">Quiet Corner</h1>
+      <p>A place to sit for a minute. No homework here, nothing to finish, nothing saved. Use one thing or none of them. Lying down counts.</p>
+      <p>Pick something soft. Stop whenever you like.</p>
+    </section>
+
+    <section class="story-card" aria-labelledby="breathe-title">
+      <h2 id="breathe-title">Breathe with Muffin</h2>
+      <p>A circle that grows slow and shrinks slow. Breathe in while it grows, out while it shrinks. One button starts it, the same button stops it.</p>
+      <div class="breath-wrap">
+        <div class="breath-circle" id="breathCircle"><span id="breathLabel">Rest</span></div>
+      </div>
+      <p>
+        <button class="button button-primary" id="breathButton" type="button">Start</button>
+      </p>
+      <p class="tool-note">If counting breaths feels like a chore, skip this one entirely.</p>
+    </section>
+
+    <section class="story-card" aria-labelledby="hold-title">
+      <h2 id="hold-title">Press and hold</h2>
+      <p>Press the big soft button and hold it. A warm color fills up while you hold. Let go whenever you want and it eases back down. There is no score and no timer.</p>
+      <button class="hold-button" id="holdButton" type="button" aria-label="Press and hold. Warm color fills while you hold.">
+        <span class="hold-fill" id="holdFill"></span>
+        <span class="hold-text">Press and hold</span>
+      </button>
+    </section>
+
+    <section class="story-card" aria-labelledby="drift-title">
+      <h2 id="drift-title">Watch something slow</h2>
+      <p>Soft dots drift down like snow, slow on purpose. One button starts the drift, one button stops it. That is all it does.</p>
+      <canvas class="drift-stage" id="driftCanvas" width="700" height="220" aria-label="A quiet space where soft dots drift down slowly when started"></canvas>
+      <p>
+        <button class="button button-primary" id="driftStart" type="button">Start the drift</button>
+        <button class="button button-outline" id="driftStop" type="button" style="margin-left: 0.5rem;">Stop</button>
+      </p>
+    </section>
+
+    <section class="story-card" aria-labelledby="five-title">
+      <h2 id="five-title">Five quiet things</h2>
+      <p>Only if you want a little anchor. One line at a time.</p>
+      <p class="quiet-line" id="quietLine">One thing you can see right now</p>
+      <p class="quiet-count" id="quietCount">Line 1 of 5</p>
+      <p>
+        <button class="button button-primary" id="quietNext" type="button">Next</button>
+        <button class="button button-outline" id="quietRestart" type="button" style="margin-left: 0.5rem;">Start over</button>
+      </p>
+      <p class="tool-note">If a line does not fit, skip it. Skipping counts.</p>
+    </section>
+
+    <section class="story-card" aria-labelledby="more-title">
+      <h2 id="more-title">If you want more</h2>
+      <p><a href="off-leash-mood-journal-winter.html">Winter Mood Weather</a>, for a forecast that fits today.</p>
+      <p style="margin-bottom: 0;"><a href="off-leash-stories.html">Stories, Tired and Low-Spoons, Cozy and Comfort shelf</a>, for something gentle to read.</p>
+    </section>
+
+    <p style="margin-top: 2.5rem;">Nothing here is saved. Come back whenever you want a quiet minute.</p>
+
+    <section class="story-card" aria-labelledby="support-title" style="margin-top: 2.5rem;">
+      <h2 id="support-title" style="margin-top: 0;">If this moment feels too much</h2>
+      <p>You do not have to carry it alone. In the U.S., call or text 988 for the Suicide and Crisis Lifeline.</p>
+      <p>
+        <a href="tel:988" class="button button-primary">Call 988</a>
+        <a href="sms:988" class="button" style="border: 2px solid var(--walnut); color: var(--walnut); margin-left: 0.5rem;">Text 988</a>
+      </p>
+    </section>
+
+    <footer>
+      <p><a href="off-leash.html">&larr; Back to Off Leash</a></p>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      /* Tool 1: Breathe with Muffin */
+      var breathCircle = document.getElementById("breathCircle");
+      var breathLabel = document.getElementById("breathLabel");
+      var breathButton = document.getElementById("breathButton");
+      var breathTimer = null;
+      var breathRunning = false;
+
+      function breathGrow() {
+        if (!breathRunning) return;
+        breathLabel.textContent = "Breathe in";
+        breathCircle.style.transform = "scale(1.45)";
+        breathTimer = window.setTimeout(breathShrink, 4000);
+      }
+      function breathShrink() {
+        if (!breathRunning) return;
+        breathLabel.textContent = "Breathe out";
+        breathCircle.style.transform = "scale(1)";
+        breathTimer = window.setTimeout(breathGrow, 4000);
+      }
+      breathButton.addEventListener("click", function () {
+        if (breathRunning) {
+          breathRunning = false;
+          window.clearTimeout(breathTimer);
+          breathCircle.style.transform = "scale(1)";
+          breathLabel.textContent = "Rest";
+          breathButton.textContent = "Start";
+        } else {
+          breathRunning = true;
+          breathButton.textContent = "Stop";
+          breathGrow();
+        }
+      });
+
+      /* Tool 2: Press and hold */
+      var holdButton = document.getElementById("holdButton");
+      var holdFill = document.getElementById("holdFill");
+      var holdLevel = 0;
+      var holding = false;
+      var holdFrame = null;
+      var holdLast = null;
+
+      function holdStep(now) {
+        if (holdLast === null) holdLast = now;
+        var dt = Math.min(now - holdLast, 100);
+        holdLast = now;
+        if (holding) {
+          holdLevel = Math.min(100, holdLevel + dt / 60);
+        } else {
+          holdLevel = Math.max(0, holdLevel - dt / 30);
+        }
+        holdFill.style.height = holdLevel + "%";
+        if (holding || holdLevel > 0) {
+          holdFrame = window.requestAnimationFrame(holdStep);
+        } else {
+          holdFrame = null;
+          holdLast = null;
+        }
+      }
+      function holdStart(event) {
+        event.preventDefault();
+        holding = true;
+        if (holdFrame === null) {
+          holdLast = null;
+          holdFrame = window.requestAnimationFrame(holdStep);
+        }
+      }
+      function holdEnd() {
+        holding = false;
+      }
+      holdButton.addEventListener("pointerdown", holdStart);
+      holdButton.addEventListener("pointerup", holdEnd);
+      holdButton.addEventListener("pointerleave", holdEnd);
+      holdButton.addEventListener("pointercancel", holdEnd);
+      holdButton.addEventListener("keydown", function (event) {
+        if ((event.key === " " || event.key === "Enter") && !holding) holdStart(event);
+      });
+      holdButton.addEventListener("keyup", function (event) {
+        if (event.key === " " || event.key === "Enter") holdEnd();
+      });
+      holdButton.addEventListener("click", function (event) { event.preventDefault(); });
+
+      /* Tool 3: Watch something slow */
+      var canvas = document.getElementById("driftCanvas");
+      var ctx = canvas.getContext("2d");
+      var dots = [];
+      var driftFrame = null;
+
+      function makeDot(anywhere) {
+        return {
+          x: Math.random() * canvas.width,
+          y: anywhere ? Math.random() * canvas.height : -6,
+          r: 2 + Math.random() * 3.5,
+          speed: 0.25 + Math.random() * 0.45,
+          sway: Math.random() * Math.PI * 2,
+          swaySpeed: 0.004 + Math.random() * 0.006
+        };
+      }
+      function driftStep() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        var ink = getComputedStyle(document.documentElement).getPropertyValue("--gold").trim() || "#c18a55";
+        ctx.fillStyle = ink;
+        for (var i = 0; i < dots.length; i++) {
+          var d = dots[i];
+          d.y += d.speed;
+          d.sway += d.swaySpeed;
+          d.x += Math.sin(d.sway) * 0.3;
+          if (d.y > canvas.height + 8) dots[i] = makeDot(false);
+          ctx.globalAlpha = 0.55;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        driftFrame = window.requestAnimationFrame(driftStep);
+      }
+      document.getElementById("driftStart").addEventListener("click", function () {
+        if (driftFrame !== null) return;
+        if (dots.length === 0) {
+          for (var i = 0; i < 36; i++) dots.push(makeDot(true));
+        }
+        driftFrame = window.requestAnimationFrame(driftStep);
+      });
+      document.getElementById("driftStop").addEventListener("click", function () {
+        if (driftFrame !== null) {
+          window.cancelAnimationFrame(driftFrame);
+          driftFrame = null;
+        }
+      });
+
+      /* Tool 4: Five quiet things */
+      var quietLines = [
+        "One thing you can see right now",
+        "One thing you can hear, even a small one",
+        "One thing you can feel, like a blanket or the floor under you",
+        "One smell, or a smell you like remembering",
+        "One thing that tastes good, or a taste you like remembering"
+      ];
+      var quietIndex = 0;
+      var quietLine = document.getElementById("quietLine");
+      var quietCount = document.getElementById("quietCount");
+      var quietNext = document.getElementById("quietNext");
+
+      function showQuiet() {
+        quietLine.textContent = quietLines[quietIndex];
+        quietCount.textContent = "Line " + (quietIndex + 1) + " of 5";
+        quietNext.disabled = quietIndex >= quietLines.length - 1;
+      }
+      quietNext.addEventListener("click", function () {
+        if (quietIndex < quietLines.length - 1) {
+          quietIndex++;
+          showQuiet();
+        }
+      });
+      document.getElementById("quietRestart").addEventListener("click", function () {
+        quietIndex = 0;
+        showQuiet();
+      });
+      showQuiet();
+    }());
+  </script>
+</body>
+</html>
