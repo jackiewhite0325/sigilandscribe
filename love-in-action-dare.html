@@ -4,12 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Take Our Love in Action Dare | Sigil and Scribe, LLC</title>
-<meta name="description" content="Pull a Love in Action Dare card, do one small kind thing today, then come back for another. Free, playful, for kids, families, and grown-ups. Love first, always." />
+<meta name="description" content="Pull a Love in Action Dare card, do one small kind thing today, then come back for another. Most dares cost nothing, a few are an optional small cost, and there is always a free alternative or you can pull another card. Playful, for kids, families, and grown-ups. Love first, always." />
 <link rel="canonical" href="https://jackiewhite0325.github.io/sigilandscribe/love-in-action-dare.html" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Sigil and Scribe, LLC" />
 <meta property="og:title" content="Take Our Love in Action Dare" />
-<meta property="og:description" content="Pull a card. Do the dare. Start a movement. Love first, always." />
+<meta property="og:description" content="Pull a card. Do the dare. Most dares cost nothing, and there is always a free alternative or another card to pull. Love first, always." />
 <meta property="og:url" content="https://jackiewhite0325.github.io/sigilandscribe/love-in-action-dare.html" />
 <link rel="stylesheet" href="house.css" />
 <style>
@@ -28,6 +28,7 @@ h1 .gold{color:var(--gold2)}
 h1 .dare-word{display:block;font-size:1.28em;letter-spacing:.02em;color:#fff;text-shadow:0 4px 0 var(--ember)}
 .lede{position:relative;z-index:1;font-size:clamp(1.15rem,3.4vw,1.45rem);font-weight:700;max-width:32em;margin:0 auto}
 .lede .hl{background:var(--gold2);color:var(--walnut);padding:0 .3em;border-radius:.3em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.cost-note{position:relative;z-index:1;font-size:1.05rem;font-weight:700;max-width:36em;margin:14px auto 0;color:var(--gold2)}
 .marquee{background:var(--gold);color:var(--walnut);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.95rem;overflow:hidden;white-space:nowrap;padding:10px 0;border-block:3px solid var(--walnut)}
 .marquee .track{display:inline-block;animation:slide 26s linear infinite}
 @keyframes slide{to{transform:translateX(-50%)}}
@@ -78,6 +79,7 @@ footer a{color:var(--walnut)}
   <span class="kicker">A movement, not a moment</span>
   <h1>Take Our <span class="gold">Love in Action</span> <span class="dare-word">DARE!</span></h1>
   <p class="lede">Pull a card. Do the dare. <span class="hl">One small kind thing, today.</span> Then pass it on and watch love move.</p>
+  <p class="cost-note">Most dares cost nothing. A few are an optional small cost, and there is always a free alternative or you can pull another card.</p>
 </header>
 <div class="marquee" aria-hidden="true"><span class="track">Love first, always &#10084; Pull a dare &#10084; Do it today &#10084; Pass it on &#10084; Love first, always &#10084; Pull a dare &#10084; Do it today &#10084; Pass it on &#10084; Love first, always &#10084; Pull a dare &#10084; Do it today &#10084; Pass it on &#10084; Love first, always &#10084; Pull a dare &#10084; Do it today &#10084; Pass it on &#10084; </span></div>
 <main class="wrap">
@@ -112,7 +114,7 @@ footer a{color:var(--walnut)}
   </section>
   <section class="rules">
     <h2>The only rules</h2>
-    <p>Keep it kind, keep it safe, and keep it small enough to really do today. If a dare does not fit your day or your body, pull another one. That still counts. Grown-ups, help kids pick dares that fit your family. Love first, always.</p>
+    <p>Keep it kind, keep it safe, and keep it small enough to really do today. Most dares cost nothing. A few are an optional small cost, like tipping a little extra or baking for a neighbor, and those are always your choice. There is always a free alternative, or you can pull another card. If a dare does not fit your day, your body, or your budget, pull another one. That still counts. Grown-ups, help kids pick dares that fit your family. Love first, always.</p>
   </section>
   <footer>
     <p>Want another dare later? Save this page, or scan the QR on your printed card.</p>
@@ -140,7 +142,7 @@ const DARES = [
  {c:"families", d:"Write a family thank-you list and stick it on the fridge.", h:"One line per person, minimum."},
  {c:"families", d:"Take a short walk together and name five good things you see.", h:"Around the block counts."},
  {c:"families", d:"Let someone else pick the music, the show, or the game tonight.", h:"No vetoes. That is the dare."},
- {c:"families", d:"Bake or make a snack and deliver some to a neighbor.", h:"Knock, smile, no long speech needed."},
+ {c:"families", d:"Bake or make a snack from what you already have and deliver some to a neighbor.", h:"Knock, smile, no long speech needed. No baking budget today? A kind note on their door counts too, or pull another card."},
  {c:"families", d:"Call or message a grandparent, aunt, uncle, or old friend together.", h:"Speakerphone, everybody says hi."},
  {c:"families", d:"Do one chore for someone else in the house, in secret if you can.", h:"See how long before they notice."},
  {c:"families", d:"Build a blanket fort and read one story inside it.", h:"Flashlights encouraged."},
@@ -152,14 +154,14 @@ const DARES = [
  {c:"grownups", d:"Text someone you have been meaning to thank, and actually thank them.", h:"Short is fine. Sent is what counts."},
  {c:"grownups", d:"Leave a kind review for a small local business you love.", h:"Five honest sentences help more than you know."},
  {c:"grownups", d:"Let someone go ahead of you in line or in traffic.", h:"Wave them through with a smile."},
- {c:"grownups", d:"Donate one useful thing: food, socks, a book, or an hour.", h:"Small and real beats big and someday."},
+ {c:"grownups", d:"Donate one useful thing: food, socks, a book, or an hour.", h:"Small and real beats big and someday. An hour of your time, or a book you already own, costs nothing. Or pull another card."},
  {c:"grownups", d:"Check on a neighbor, especially one who lives alone.", h:"A knock and a hello can carry a whole week."},
  {c:"grownups", d:"Forgive one small grudge today, even just in your own heart.", h:"Set it down. Walk lighter."},
- {c:"grownups", d:"Tip a little extra, or pay for the coffee behind you if you can.", h:"Anonymous is extra sweet."},
+ {c:"grownups", d:"Tip a little extra, or pay for the coffee behind you, only if that fits your budget today.", h:"Anonymous is extra sweet. No spare money today? Leave a kind note or a big thank-you instead, or pull another card."},
  {c:"grownups", d:"Write a note to a caregiver, nurse, teacher, or first responder.", h:"They hear complaints all day. Be the other thing."},
  {c:"grownups", d:"Spend ten minutes outside doing nothing but noticing.", h:"Gratitude needs a minute to catch up."},
  {c:"grownups", d:"Ask someone how they are really doing, then listen without fixing.", h:"Presence is the gift."},
- {c:"grownups", d:"Share a meal, a ride, or a tool with someone who needs it.", h:"What you have is enough to share."},
+ {c:"grownups", d:"Share a meal, a ride, or a tool with someone who needs it.", h:"Sharing what you already have costs nothing extra. Or pull another card."},
  {c:"grownups", d:"Pray for, or send good wishes to, someone you disagree with.", h:"Love first is hardest, and best, right there."}
 ];
 const LABELS = {kids:"Kids dare", families:"Family dare", grownups:"Grown-up dare"};
