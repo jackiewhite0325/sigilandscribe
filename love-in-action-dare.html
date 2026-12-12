@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Take Our Love in Action Dare | Sigil and Scribe, LLC</title>
+<meta name="description" content="Pull a Love in Action Dare card, do one small kind thing today, then come back for another. Free, playful, for kids, families, and grown-ups. Love first, always." />
+<link rel="canonical" href="https://jackiewhite0325.github.io/sigilandscribe/love-in-action-dare.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Sigil and Scribe, LLC" />
+<meta property="og:title" content="Take Our Love in Action Dare" />
+<meta property="og:description" content="Pull a card. Do the dare. One small kind thing today. Love first, always." />
+<meta property="og:url" content="https://jackiewhite0325.github.io/sigilandscribe/love-in-action-dare.html" />
+<link rel="stylesheet" href="house.css?v=10">
+<style>
+  :root{
+    --cream:#fff8ec; --cream2:#fdf1da; --walnut:#4a3220; --walnut2:#6b4a2f;
+    --gold:#c9973f; --gold2:#e3b95c; --ink:#3a2a1a; --card:#fffdf7;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(180deg,var(--cream),var(--cream2));color:var(--ink);
+       font-family:"Nunito",system-ui,sans-serif;line-height:1.55}
+  .wrap{max-width:760px;margin:0 auto;padding:24px 18px 56px;text-align:center}
+  .mark{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--walnut2);font-weight:800}
+  h1{font-family:"Fraunces",Georgia,serif;font-size:clamp(2.1rem,6vw,3.2rem);line-height:1.08;
+     color:var(--walnut);margin:.35em 0 .25em}
+  h1 .gold{color:var(--gold)}
+  .lede{font-size:1.12rem;max-width:34em;margin:0 auto}
+  .how{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0 6px}
+  .how div{background:var(--card);border:2px solid #ecd9ae;border-radius:16px;padding:10px 14px;
+           font-weight:700;color:var(--walnut);max-width:200px}
+  .how b{display:block;font-family:"Fraunces",Georgia,serif;font-size:1.25rem;color:var(--gold)}
+  .chips{margin:20px 0 4px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .chip{border:2px solid var(--gold);background:transparent;color:var(--walnut);border-radius:999px;
+        padding:8px 18px;font:inherit;font-weight:800;cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--gold);color:#fff}
+  .stage{perspective:1200px;margin:22px auto 8px;max-width:440px}
+  .dare-card{background:var(--card);border:3px solid var(--gold);border-radius:24px;
+             padding:34px 28px 28px;min-height:300px;display:flex;flex-direction:column;
+             justify-content:center;gap:14px;box-shadow:0 14px 34px rgba(74,50,32,.16);
+             transition:transform .45s ease}
+  .dare-card.flip{transform:rotateY(90deg)}
+  .dare-card .cat{letter-spacing:.16em;text-transform:uppercase;font-size:.8rem;font-weight:800;color:var(--gold)}
+  .dare-card .dare{font-family:"Fraunces",Georgia,serif;font-size:clamp(1.45rem,4.5vw,1.9rem);
+                   line-height:1.3;color:var(--walnut)}
+  .dare-card .hint{color:var(--walnut2)}
+  .dare-card .foot{font-size:.8rem;color:var(--walnut2);margin-top:auto}
+  .pull{background:var(--walnut);color:#fff;border:none;border-radius:999px;padding:16px 38px;
+        font:inherit;font-size:1.15rem;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(74,50,32,.25)}
+  .pull:hover{background:var(--walnut2)}
+  .pull:focus-visible,.chip:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+  .small{margin-top:14px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .small button{background:none;border:none;font:inherit;font-weight:700;color:var(--walnut2);
+                text-decoration:underline;cursor:pointer;padding:4px}
+  .count{color:var(--walnut2);font-weight:700;margin-top:10px}
+  .rules{max-width:34em;margin:34px auto 0;text-align:left;background:var(--card);
+         border:2px solid #ecd9ae;border-radius:18px;padding:18px 22px}
+  .rules h2{font-family:"Fraunces",Georgia,serif;color:var(--walnut);margin:.1em 0 .4em}
+  footer{margin-top:38px;color:var(--walnut2);font-size:.9rem}
+  footer a{color:var(--walnut);font-weight:700}
+  @media (prefers-reduced-motion:reduce){.dare-card{transition:none}}
+  @media print{.pull,.chips,.small,.how{display:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="mark">Sigil and Scribe, LLC</p>
+  <h1>Take Our <span class="gold">Love in Action</span> Dare</h1>
+  <p class="lede">Pull a dare card, do one small kind thing today, and pass the love along.
+     No score, no prize, no perfect. Just love, in action.</p>
+
+  <div class="how" aria-label="How it works">
+    <div><b>1</b>Pull a card</div>
+    <div><b>2</b>Do the dare today</div>
+    <div><b>3</b>Come back for another</div>
+  </div>
+
+  <div class="chips" role="group" aria-label="Who is the dare for">
+    <button type="button" class="chip" data-cat="all" aria-pressed="true">Everyone</button>
+    <button type="button" class="chip" data-cat="kids" aria-pressed="false">Kids</button>
+    <button type="button" class="chip" data-cat="families" aria-pressed="false">Families</button>
+    <button type="button" class="chip" data-cat="grownups" aria-pressed="false">Grown-ups</button>
+  </div>
+
+  <div class="stage">
+    <article class="dare-card" id="card" aria-live="polite">
+      <div class="cat" id="card-cat">Love in Action Dare</div>
+      <div class="dare" id="card-dare">Ready? Your first dare is waiting.</div>
+      <div class="hint" id="card-hint">Tap the button and see what love asks of you today.</div>
+      <div class="foot">Love first, always. Sigil and Scribe, LLC</div>
+    </article>
+  </div>
+
+  <button type="button" class="pull" id="pull">Pull a dare card</button>
+  <p class="count" id="count"></p>
+  <div class="small">
+    <button type="button" id="copy">Copy this dare</button>
+    <button type="button" id="print">Print this card</button>
+  </div>
+
+  <section class="rules">
+    <h2>The only rules</h2>
+    <p>Keep it kind, keep it safe, and keep it small enough to really do today.
+       If a dare does not fit your day or your body, pull another one. That still counts.
+       Grown-ups, help kids pick dares that fit your family. Love first, always.</p>
+  </section>
+
+  <footer>
+    <p>Want another dare later? Save this page, or scan the QR on your printed card.</p>
+    <p><a href="index.html">Sigil and Scribe home</a> &middot; <a href="gift-shop.html">Gift Shop</a></p>
+    <p>Love first, always.</p>
+  </footer>
+</main>
+
+<script>
+const DARES = [
+ // Kids
+ {c:"kids", d:"Draw a picture for someone and give it to them today.", h:"Stick figures count. Smiles count double."},
+ {c:"kids", d:"Tell someone one thing they are good at.", h:"Watch their face. That is the prize."},
+ {c:"kids", d:"Share your favorite toy or book for ten minutes.", h:"Sharing is love you can hold."},
+ {c:"kids", d:"Make a thank-you card for a teacher, driver, or helper.", h:"Three sentences is plenty."},
+ {c:"kids", d:"Water a plant or fill a pet bowl without being asked.", h:"Quiet love counts too."},
+ {c:"kids", d:"Wave and smile at three people today.", h:"Count them on your fingers."},
+ {c:"kids", d:"Pick up five pieces of litter with a grown-up.", h:"Love the ground you walk on."},
+ {c:"kids", d:"Read a story out loud to someone, or to a stuffed animal.", h:"Every listener matters."},
+ {c:"kids", d:"Leave a kind note where someone will find it.", h:"A lunchbox, a pillow, a shoe."},
+ {c:"kids", d:"Ask someone how their day is, and really listen.", h:"Listening is a superpower."},
+ {c:"kids", d:"Help set the table or clear it, start to finish.", h:"Small hands, big love."},
+ {c:"kids", d:"Give someone a compliment about something they made.", h:"Be specific. It lands deeper."},
+ // Families
+ {c:"families", d:"Eat one meal with no screens and ask everyone their best moment today.", h:"Phones in another room."},
+ {c:"families", d:"Write a family thank-you list and stick it on the fridge.", h:"One line per person, minimum."},
+ {c:"families", d:"Take a short walk together and name five good things you see.", h:"Around the block counts."},
+ {c:"families", d:"Let someone else pick the music, the show, or the game tonight.", h:"No vetoes. That is the dare."},
+ {c:"families", d:"Bake or make a snack and deliver some to a neighbor.", h:"Knock, smile, no long speech needed."},
+ {c:"families", d:"Call or message a grandparent, aunt, uncle, or old friend together.", h:"Speakerphone, everybody says hi."},
+ {c:"families", d:"Do one chore for someone else in the house, in secret if you can.", h:"See how long before they notice."},
+ {c:"families", d:"Build a blanket fort and read one story inside it.", h:"Flashlights encouraged."},
+ {c:"families", d:"Each person says one thing they love about the person on their left.", h:"Go all the way around."},
+ {c:"families", d:"Sort out one bag of good things to give away together.", h:"Toys, books, or clothes someone else can love."},
+ {c:"families", d:"Make a family prayer or good-wishes card for someone having a hard week.", h:"Sign every name."},
+ {c:"families", d:"Have a five-minute dance party to a favorite song.", h:"Silly is the whole point."},
+ // Grown-ups
+ {c:"grownups", d:"Text someone you have been meaning to thank, and actually thank them.", h:"Short is fine. Sent is what counts."},
+ {c:"grownups", d:"Leave a kind review for a small local business you love.", h:"Five honest sentences help more than you know."},
+ {c:"grownups", d:"Let someone go ahead of you in line or in traffic.", h:"Wave them through with a smile."},
+ {c:"grownups", d:"Donate one useful thing: food, socks, a book, or an hour.", h:"Small and real beats big and someday."},
+ {c:"grownups", d:"Check on a neighbor, especially one who lives alone.", h:"A knock and a hello can carry a whole week."},
+ {c:"grownups", d:"Forgive one small grudge today, even just in your own heart.", h:"Set it down. Walk lighter."},
+ {c:"grownups", d:"Tip a little extra, or pay for the coffee behind you if you can.", h:"Anonymous is extra sweet."},
+ {c:"grownups", d:"Write a note to a caregiver, nurse, teacher, or first responder.", h:"They hear complaints all day. Be the other thing."},
+ {c:"grownups", d:"Spend ten minutes outside doing nothing but noticing.", h:"Gratitude needs a minute to catch up."},
+ {c:"grownups", d:"Ask someone how they are really doing, then listen without fixing.", h:"Presence is the gift."},
+ {c:"grownups", d:"Share a meal, a ride, or a tool with someone who needs it.", h:"What you have is enough to share."},
+ {c:"grownups", d:"Pray for, or send good wishes to, someone you disagree with.", h:"Love first is hardest, and best, right there."}
+];
+const LABELS = {kids:"Kids dare", families:"Family dare", grownups:"Grown-up dare"};
+let cat = "all", bag = [], pulled = 0, current = null;
+const card = document.getElementById("card");
+function refill(){
+  bag = DARES.filter(x => cat === "all" || x.c === cat).slice();
+  for(let i = bag.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [bag[i], bag[j]] = [bag[j], bag[i]];
+  }
+}
+function pull(){
+  if(!bag.length) refill();
+  current = bag.pop(); pulled++;
+  card.classList.add("flip");
+  setTimeout(() => {
+    document.getElementById("card-cat").textContent = LABELS[current.c];
+    document.getElementById("card-dare").textContent = current.d;
+    document.getElementById("card-hint").textContent = current.h;
+    card.classList.remove("flip");
+    document.getElementById("count").textContent =
+      pulled === 1 ? "Dare number 1 pulled. Go love somebody." :
+      "Dares pulled this visit: " + pulled + ". Keep going.";
+    document.getElementById("pull").textContent = "Pull another dare";
+  }, 230);
+}
+document.getElementById("pull").addEventListener("click", pull);
+document.querySelectorAll(".chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed","false"));
+    chip.setAttribute("aria-pressed","true");
+    cat = chip.dataset.cat; bag = [];
+  });
+});
+document.getElementById("copy").addEventListener("click", async () => {
+  const text = current ? ("Love in Action Dare: " + current.d +
+    " Pull your own at https://jackiewhite0325.github.io/sigilandscribe/love-in-action-dare.html")
+    : "Pull a Love in Action Dare at https://jackiewhite0325.github.io/sigilandscribe/love-in-action-dare.html";
+  try{ await navigator.clipboard.writeText(text);
+       document.getElementById("copy").textContent = "Copied"; }
+  catch(e){ document.getElementById("copy").textContent = "Copy did not work here"; }
+  setTimeout(() => document.getElementById("copy").textContent = "Copy this dare", 2000);
+});
+document.getElementById("print").addEventListener("click", () => window.print());
+refill();
+</script>
+</body>
+</html>
