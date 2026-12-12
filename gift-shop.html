@@ -1023,12 +1023,16 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="printables">
-      <div class="section-heading">
+    <section class="section" aria-labelledby="printables" data-carousel>
+      <div class="section-heading has-nav">
         <h2 id="printables">Printables and Downloads</h2>
         <p>Instant-download PDFs from our Payhip shop, priced from free to $10</p>
+        <div class="carousel-nav">
+          <button type="button" data-carousel-prev aria-label="Show previous printables and downloads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button type="button" data-carousel-next aria-label="Show next printables and downloads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
       </div>
-      <div class="journal-grid">
+      <div class="journal-grid carousel-row" tabindex="0" aria-label="Printables and Downloads, scrollable list">
         <article class="product">
           <img src="images/shop-disability-medical-binder-01.png" alt="Preview of the Health and Home Binder Bundle printable cover" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
           <h3>Health and Home Binder Bundle</h3>
