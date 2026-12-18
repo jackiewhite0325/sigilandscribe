@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="The Unrelatables: a weekly single panel comic for teens, by J. White.">
+<link rel="canonical" href="https://jackiewhite0325.github.io/sigilandscribe/unrelatables.html">
+<title>The Unrelatables | Muffin Off Leash</title>
+<style>
+@font-face{font-family:Fraunces;font-weight:600;font-display:swap;src:url(fonts/fraunces-600.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(fonts/nunito-400.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/nunito-700.woff2) format('woff2')}
+:root{--paper:#f7efe3;--ink:#2b2118;--walnut:#7b4f3c;--card:#fffaf2;--line:#d8c3aa}
+@media(prefers-color-scheme:dark){:root{--paper:#171310;--ink:#f0e6d8;--walnut:#d8a878;--card:#241d18;--line:#574638}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Nunito,sans-serif;line-height:1.6;padding:2rem 1rem}
+main{max-width:900px;margin:auto}h1{font-family:Fraunces,serif;color:var(--walnut);font-size:2.4rem;margin:.2rem 0}
+.age{opacity:.75}.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem;margin:1.5rem 0}
+.panel img{width:100%;height:auto;display:block;border-radius:4px}.date{font-weight:700;color:var(--walnut)}
+a{color:var(--walnut);font-weight:700}footer{margin-top:3rem}
+</style></head><body><main>
+<p class="age">Muffin Off Leash, for ages 13 to 17.</p>
+<h1>The Unrelatables</h1>
+<p>One panel a week. For the moments you were sure nobody else could relate to.</p>
+<p>New panel every Friday.</p>
+<div id="panels"></div>
+<noscript><p>Panel 1 is below. JavaScript shows the weekly panels as their Fridays arrive.</p>
+<article class="panel"><p class="date">December 18, 2026</p><img src="images/unrelatables/01-laundry.webp" alt="The Unrelatables panel: skeleton teen buried in laundry with skeleton pitbull. Caption: Clean clothes situation is handled."></article></noscript>
+<footer><p><a href="off-leash.html">Back to Muffin Off Leash</a></p>
+<p>If this moment feels too much, in the U.S. call or text <a href="tel:988">988</a>.</p></footer>
+</main>
+<script>
+const panels=[
+{date:'2026-12-18',label:'December 18, 2026',src:'images/unrelatables/01-laundry.webp',alt:'Skeleton teen buried in a laundry pile beside a skeleton pitbull. Caption: Clean clothes situation is handled.'},
+{date:'2026-12-25',label:'December 25, 2026',src:'images/unrelatables/02-math.webp',alt:'Skeleton teen doing math homework while a skeleton pitbull watches. Caption: We know this.'},
+{date:'2027-01-01',label:'January 1, 2027',src:'images/unrelatables/03-rain.webp',alt:'Skeleton teen and skeleton pitbull soaked in rain. Caption: Great day for a walk.'},
+{date:'2027-01-08',label:'January 8, 2027',src:'images/unrelatables/04-phone.webp',alt:'Skeleton teen holding phone and charger plug far from outlet. Caption: Too far.'},
+{date:'2027-01-15',label:'January 15, 2027',src:'images/unrelatables/05-cafeteria.webp',alt:'Skeleton teen alone in empty cafeteria waiting. Caption: Table for two.'},
+{date:'2027-01-22',label:'January 22, 2027',src:'images/unrelatables/06-alarm.webp',alt:'Skeleton teen and skeleton pitbull asleep at 10 AM. Caption: Morning people.'},
+{date:'2027-01-29',label:'January 29, 2027',src:'images/unrelatables/07-photo.webp',alt:'Group photo of skeleton teens and skeleton pitbull, one teen caught mid blink. Caption: Nailed it.'},
+{date:'2027-02-05',label:'February 5, 2027',src:'images/unrelatables/08-homework.webp',alt:'Skeleton teen on couch watching TV at 5 PM, homework on table. Caption: I will start at 7.'}
+];
+const today=new Date(); today.setHours(0,0,0,0);
+const wrap=document.getElementById('panels');
+panels.filter(p=>new Date(p.date+'T00:00:00')<=today).reverse().forEach(p=>{
+ const a=document.createElement('article');a.className='panel';
+ a.innerHTML='<p class="date"></p><img loading="lazy">';
+ a.querySelector('.date').textContent=p.label;
+ const img=a.querySelector('img');img.src=p.src;img.alt='The Unrelatables panel. '+p.alt;
+ wrap.appendChild(a);
+});
+</script></body></html>
