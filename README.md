@@ -114,4 +114,4 @@ Standard legal links; shop at https://payhip.com/SigilandScribe
 
 Stack
 
-Static HTML/CSS on GitHub Pages: https://jackiewhite0325.github.io/sigilandscribe/
+Static HTML/CSS on GitHub Pages: https://sigilandscribe.net/

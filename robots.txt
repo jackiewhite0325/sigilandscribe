@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jackiewhite0325.github.io/sigilandscribe/sitemap.xml
+Sitemap: https://sigilandscribe.net/sitemap.xml
