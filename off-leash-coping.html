@@ -354,14 +354,14 @@
 
     <div class="tools-grid" id="tools-grid">
       <article class="tool" data-tags="slow ground" data-tool="exhale">
-        <div class="tool-meta"><span>BODY</span><span>60–90 SEC</span></div>
+        <div class="tool-meta"><span>BODY</span><span>60 to 90 SEC</span></div>
         <h3>Longer exhale</h3>
         <p class="tool-desc">No giant “deep breath.” Just a gentle inhale and a slightly longer way out.</p>
         <button class="open-tool" type="button">Start the guide</button>
       </article>
 
       <article class="tool" data-tags="ground thoughts" data-tool="senses">
-        <div class="tool-meta"><span>SENSES</span><span>2–4 MIN</span></div>
+        <div class="tool-meta"><span>SENSES</span><span>2 to 4 MIN</span></div>
         <h3>5 · 4 · 3 · 2 · 1</h3>
         <p class="tool-desc">Give your brain five concrete jobs, one sense at a time.</p>
         <button class="open-tool" type="button">Walk through it</button>
@@ -382,7 +382,7 @@
       </article>
 
       <article class="tool" data-tags="move slow" data-tool="anger">
-        <div class="tool-meta"><span>ENERGY</span><span>1–3 MIN</span></div>
+        <div class="tool-meta"><span>ENERGY</span><span>1 to 3 MIN</span></div>
         <h3>Give anger an exit</h3>
         <p class="tool-desc">Move the charge without turning it on yourself, your stuff, or somebody else.</p>
         <button class="open-tool" type="button">Pick an outlet</button>
@@ -443,7 +443,7 @@
         exhale: {
           title: 'Longer exhale',
           summary: 'Keep it comfortable. Breathe in softly for four counts, then out for six. If counting feels annoying, just make the out-breath a little longer.',
-          time: 'ABOUT 60–90 SECONDS',
+          time: 'ABOUT 60 to 90 SECONDS',
           side: 'The goal is not perfect calm. One notch softer still counts.',
           render: function () {
             return '<div class="breath-stage"><div class="breath-orb" id="breath-orb">READY</div><div class="breath-count" id="breath-count">Five gentle rounds</div><button class="primary" id="breath-start" type="button">Start</button></div>';
@@ -452,7 +452,7 @@
         senses: {
           title: '5 · 4 · 3 · 2 · 1',
           summary: 'Look around and notice what is actually here. You can say each answer in your head. No need to type anything.',
-          time: 'ABOUT 2–4 MINUTES',
+          time: 'ABOUT 2 to 4 MINUTES',
           side: 'Concrete details give a spiraling brain something solid to hold.',
           render: function () { return senseMarkup(0); }
         },
@@ -477,7 +477,7 @@
         anger: {
           title: 'Give anger an exit',
           summary: 'Pick one safe way to use the energy. Stop if something hurts, feels unsafe, or winds you up more.',
-          time: 'ABOUT 1–3 MINUTES',
+          time: 'ABOUT 1 to 3 MINUTES',
           side: 'Anger is allowed to exist. The choice is what you do with the charge.',
           render: function () {
             return '<div class="choice-grid"><button type="button">Push both palms into a wall for 10 seconds, release, repeat.</button><button type="button">Shake out your arms and legs like you are flinging off water.</button><button type="button">Rip scrap paper or crush an empty cardboard box.</button><button type="button">Walk one lap, indoors or outside if it is safe.</button></div><p class="guide-feedback" id="guide-feedback"></p>';
