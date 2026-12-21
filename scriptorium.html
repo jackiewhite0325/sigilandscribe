@@ -388,13 +388,13 @@
   </style>
   <style>
     .mode-switch { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 18px 0 8px; }
-    .mode-btn { font-family: 'Courier Prime', monospace; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: #6b6255; background: #fffdf9; border: 1px solid #e4dcc9; border-radius: 999px; padding: 10px 22px; cursor: pointer; }
+    .mode-btn { font-family: 'Courier Prime', monospace; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: #6b6255; background: #fffdf9; border: 1px solid #e4dcc9; border-radius: 999px; padding: 10px 22px; min-height: 44px; cursor: pointer; }
     .mode-btn:hover { border-color: #b08d57; color: #38251A; }
     .mode-btn[aria-pressed="true"] { background: #B8874F; border-color: #B8874F; color: #fffdf9; }
     .mode-btn:focus-visible { outline: 2px solid #B8874F; outline-offset: 2px; }
     .half-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1.45rem; font-weight: 500; color: #38251A; text-align: center; margin: 26px 0 6px; }
-    .half-stir .pearl-aside { font-family: system-ui, -apple-system, sans-serif; font-size: 0.86rem; color: #8a8272; line-height: 1.5; margin: 0 0 28px; font-style: italic; text-align: center; }
-    .half-stir .pearl-aside a { color: #B8874F; text-decoration: none; border-bottom: 1px solid rgba(184, 135, 79, 0.35); font-style: normal; }
+    .half-stir .kettle-aside { font-family: system-ui, -apple-system, sans-serif; font-size: 0.86rem; color: #8a8272; line-height: 1.5; margin: 0 0 28px; font-style: italic; text-align: center; }
+    .half-stir .kettle-aside a { color: #B8874F; text-decoration: none; border-bottom: 1px solid rgba(184, 135, 79, 0.35); font-style: normal; }
     .room-scriptorium .room-shell { max-width: 640px; }
     body.lights-dim .room-lead { color: #cfc2a8; }
     body.lights-dim .half-title { color: #f0e7d3; }
@@ -427,7 +427,7 @@
     .room-shell .toy-desc,
     .room-shell .chaos-out,
     .chaos-handoff .choice-body,
-    .room-shell .pearl-aside {
+    .room-shell .kettle-aside {
       font-family: 'Nunito', system-ui, sans-serif;
     }
     .room-shell .chaos-toy,
@@ -600,7 +600,7 @@
     <section id="half-stir" class="half-stir" aria-label="The mischief half" hidden>
       <h2 class="half-title">Stir</h2>
       <p class="room-lead" style="text-align:center;">This is the half where you are allowed to be a little ridiculous. Generators, odd pairs, and decisions that do not matter. Intentional mischief, not broken usability.</p>
-      <p class="pearl-aside">The kettle stays on for the calm half. In here, we only raise one eyebrow. <a href="faq.html">Common Questions</a> if you need the front door again.</p>
+      <p class="kettle-aside">The kettle stays on for the calm half. In here, we only raise one eyebrow. <a href="faq.html">Common Questions</a> if you need the front door again.</p>
 <div class="chaos-toy">
       <h2>Prompt scramble</h2>
       <p class="toy-desc">A random creative nudge. Press again for another. No score.</p>
