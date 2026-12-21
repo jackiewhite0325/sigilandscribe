@@ -588,7 +588,7 @@ main a.button,main a.sc-btn{pointer-events:auto;touch-action:manipulation;text-d
   line-height: 1.55;
   margin: 0 0 10px;
 }
-.room-chaos .pearl-aside {
+.room-chaos .house-aside {
   font-family: system-ui, -apple-system, sans-serif;
   font-size: 0.86rem;
   color: #8a8272;
@@ -596,18 +596,18 @@ main a.button,main a.sc-btn{pointer-events:auto;touch-action:manipulation;text-d
   margin: 0 0 28px;
   font-style: italic;
 }
-.room-chaos .pearl-aside a {
+.room-chaos .house-aside a {
   color: #B8874F;
   text-decoration: none;
   border-bottom: 1px solid rgba(184, 135, 79, 0.35);
   font-style: normal;
 }
-.room-chaos .pearl-aside a:hover,
-.room-chaos .pearl-aside a:focus-visible {
+.room-chaos .house-aside a:hover,
+.room-chaos .house-aside a:focus-visible {
   color: #38251A;
   border-bottom-color: #B8874F;
 }
-.room-chaos .pearl-aside a:focus-visible {
+.room-chaos .house-aside a:focus-visible {
   outline: 2px solid #B8874F;
   outline-offset: 2px;
 }
@@ -748,7 +748,7 @@ main a.button,main a.sc-btn{pointer-events:auto;touch-action:manipulation;text-d
   line-height: 1.55;
   margin: 0 0 12px;
 }
-.toolbox-hero .pearl-tip {
+.toolbox-hero .house-tip {
   font-family: system-ui, -apple-system, sans-serif;
   font-size: 0.88rem;
   color: #6b6255;
@@ -760,17 +760,17 @@ main a.button,main a.sc-btn{pointer-events:auto;touch-action:manipulation;text-d
   border-left: 3px solid #B8874F;
   border-radius: 0 8px 8px 0;
 }
-.toolbox-hero .pearl-tip a {
+.toolbox-hero .house-tip a {
   color: #B8874F;
   text-decoration: none;
   border-bottom: 1px solid rgba(184, 135, 79, 0.35);
 }
-.toolbox-hero .pearl-tip a:hover,
-.toolbox-hero .pearl-tip a:focus-visible {
+.toolbox-hero .house-tip a:hover,
+.toolbox-hero .house-tip a:focus-visible {
   color: #38251A;
   border-bottom-color: #B8874F;
 }
-.toolbox-hero .pearl-tip a:focus-visible {
+.toolbox-hero .house-tip a:focus-visible {
   outline: 2px solid #B8874F;
   outline-offset: 2px;
 }
@@ -999,7 +999,7 @@ main a.button,main a.sc-btn{pointer-events:auto;touch-action:manipulation;text-d
   margin: 0 auto 14px;
   line-height: 1.6;
 }
-.foyer .pearl-host {
+.foyer .house-host {
   font-family: system-ui, -apple-system, sans-serif;
   font-size: 0.86rem;
   color: #6b6255;
@@ -1007,17 +1007,17 @@ main a.button,main a.sc-btn{pointer-events:auto;touch-action:manipulation;text-d
   margin: 0 auto 8px;
   line-height: 1.55;
 }
-.foyer .pearl-host a {
+.foyer .house-host a {
   color: #b08d57;
   text-decoration: none;
   border-bottom: 1px solid rgba(176, 141, 87, 0.35);
 }
-.foyer .pearl-host a:hover,
-.foyer .pearl-host a:focus-visible {
+.foyer .house-host a:hover,
+.foyer .house-host a:focus-visible {
   color: #2b2620;
   border-bottom-color: #b08d57;
 }
-.foyer .pearl-host a:focus-visible {
+.foyer .house-host a:focus-visible {
   outline: 2px solid #b08d57;
   outline-offset: 2px;
 }
