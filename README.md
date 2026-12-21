@@ -34,7 +34,7 @@ Manuscript Map (manuscript-map/) — free publishing toolkit; local-only (no Goo
 
 
 
-Guild Hall (guild/) — customer door: Izzy's Keep, Pip's Bench, Pearl's Door; shop window only; till on iLands
+Guild Hall (guild/) - closed; plain answers live on the Common Questions page
 
 
 
