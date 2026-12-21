@@ -194,8 +194,10 @@
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *,*::before,*::after { transition: none !important; } }
   </style>
+<link rel="stylesheet" href="house.css?v=11">
 </head>
 <body>
+<nav class="house-nav book-house-nav" aria-label="Primary"><div class="nav-inner"><a class="brand" href="index.html">Sigil <span>&amp;</span> Scribe</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button><ul class="nav-links" id="primary-nav"><li><a href="off-leash.html">Muffin Off Leash</a></li><li><a href="kids-and-teens.html">Age Doors</a></li><li><a href="index.html">Book House Home</a></li></ul></div></nav><nav class="book-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="kids-and-teens.html">Kids &amp; Teens</a> <span aria-hidden="true">›</span> <span aria-current="page">Mood Weather Journaling</span></nav>
   <svg aria-hidden="true" width="0" height="0" style="position:absolute">
     <symbol id="icon-clear" viewBox="0 0 48 48"><circle cx="24" cy="24" r="8"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.5 10.5l4.3 4.3M33.2 33.2l4.3 4.3M37.5 10.5l-4.3 4.3M14.8 33.2l-4.3 4.3"/></symbol>
     <symbol id="icon-sunny" viewBox="0 0 48 48"><circle cx="19" cy="18" r="7"/><path d="M19 5v4M19 27v4M6 18h4M28 18h4M9.8 8.8l2.8 2.8M25.4 24.4l2.8 2.8M28.2 8.8l-2.8 2.8M12.6 24.4l-2.8 2.8"/><path d="M15 38h22a6 6 0 0 0 .2-12A9 9 0 0 0 21 27.5 5.5 5.5 0 0 0 15 38Z"/></symbol>
@@ -344,5 +346,7 @@
       resetButton.addEventListener("click", function () { form.reset(); intensityValue.textContent = "5"; intensity.setAttribute("aria-valuetext", "5 out of 10"); choiceButtons.forEach(function (button) { button.setAttribute("aria-pressed", "false"); }); moodButtons.forEach(function (button) { button.classList.remove("selected"); button.setAttribute("aria-pressed", "false"); }); state.mood = null; state.reportText = ""; continueButton.disabled = true; setStep("1", "Check the sky"); showOnly(pickPanel); });
     }());
   </script>
+<footer class="house-footer book-house-footer"><div class="footer-inner"><div class="footer-grid"><div class="footer-col"><h3>Young Readers</h3><ul><li><a href="kids-and-teens.html">Age Doors</a></li><li><a href="muffins-corner.html">Ages 3 to 7</a></li><li><a href="adventure-zone.html">Ages 7 to 12</a></li><li><a href="off-leash.html">Ages 13 to 17</a></li></ul></div><div class="footer-col"><h3>Grown-ups</h3><ul><li><a href="index.html">Book House Home</a></li><li><a href="privacy.html">Privacy</a></li></ul></div></div><div class="footer-crisis"><strong>If tonight is hard:</strong> call or text <a href="tel:988">988</a> in the U.S., text HOME to <a href="sms:741741">741741</a>, or call <a href="tel:911">911</a> in immediate danger.</div><div class="footer-bottom"><span>© 2026 Sigil and Scribe, LLC</span><span>Love first, always.</span></div></div></footer>
+<script src="js/house-nav.js"></script>
 </body>
 </html>

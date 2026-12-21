@@ -60,8 +60,10 @@
     @media (max-width:580px) { .page { width:min(100% - 22px,1120px); } .back { margin-top:13px; } .hero { border-radius:24px 9px 24px 9px; } .hero-copy { padding:28px 22px 34px; } h1 { font-size:clamp(2.5rem,11vw,4rem); } .section-heading { margin-top:52px; padding:0 12px; } .cards { grid-template-columns:1fr; gap:17px; } .card { grid-column:auto; min-height:0; padding:24px 23px; } .card-icon { width:62px; height:62px; margin-bottom:18px; } }
     @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .card,.go svg { transition:none; } }
   </style>
+<link rel="stylesheet" href="house.css?v=11">
 </head>
 <body>
+<nav class="house-nav book-house-nav" aria-label="Primary"><div class="nav-inner"><a class="brand" href="index.html">Sigil <span>&amp;</span> Scribe</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button><ul class="nav-links" id="primary-nav"><li><a href="adventure-zone.html">Adventure Zone</a></li><li><a href="kids-and-teens.html">Age Doors</a></li><li><a href="index.html">Book House Home</a></li></ul></div></nav><nav class="book-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="kids-and-teens.html">Kids &amp; Teens</a> <span aria-hidden="true">›</span> <span aria-current="page">The Reading Shelf | Muffin&#x27;s Adventure Zone</span></nav>
   <main class="page">
     <a class="back" href="adventure-zone.html" aria-label="Back to Adventure Zone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to Adventure Zone</a>
     <section class="hero" aria-labelledby="page-title">
@@ -105,5 +107,6 @@
     </section>
   </main>
   <footer class="page"><a href="adventure-zone.html">Back to Adventure Zone</a></footer>
+<script src="js/house-nav.js"></script>
 </body>
 </html>
