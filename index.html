@@ -62,7 +62,27 @@
     .about-strip p{color:#5b4632;line-height:1.6;margin:0 0 12px}
     .event-strip{text-align:center;color:#5b4632;margin-top:36px}
     .event-strip a{color:#5a3827;font-weight:800}
-    @media (max-width:640px){.about-strip{flex-direction:column;text-align:center}}
+    .doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px;max-width:940px;margin:26px auto 0;text-align:left}
+    .doors .door-card{padding:20px}
+    .door-card .door-kicker{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8a6a2f;margin:0 0 6px}
+    .door-card:hover,.door-card:focus-visible{border-color:#d99a26;background:#fff8e8}
+    .spotlight{display:flex;gap:28px;align-items:center;background:#fffdf7;border:1px solid #e4dcc9;border-radius:16px;padding:26px;text-align:left}
+    .spotlight img{width:min(300px,100%);height:auto;border-radius:10px;box-shadow:0 8px 24px rgba(56,34,15,.18);flex:none}
+    .spotlight h2{margin-top:0}
+    .preview-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:18px 0}
+    .preview-row figure{margin:0;background:#fffdf7;border:1px solid #e4dcc9;border-radius:12px;padding:10px}
+    .preview-row img{width:100%;height:190px;object-fit:cover;object-position:top;border-radius:8px;display:block}
+    .preview-row figcaption{color:#5b4632;font-size:14px;line-height:1.45;padding:10px 4px 2px}
+    .age-card img{width:100%;height:150px;object-fit:cover;object-position:top;border-radius:9px;margin-bottom:14px;display:block;background:#faf7f2}
+    .age-card{border-top:6px solid #d99a26}
+    .age-card.mid{border-top-color:#7d9b76}.age-card.teen{border-top-color:#6b5b95}
+    .stjude-badge{background:#fff8e8;border:2px solid #d99a26;border-radius:16px;padding:24px;text-align:center}
+    .stjude-badge .badge-line{font-family:'Fraunces',Georgia,serif;font-size:clamp(21px,3.4vw,29px);margin:0 0 8px;color:#38220f}
+    .lang-menu summary{cursor:pointer;padding:10px 12px;color:#6b6255;font-family:system-ui,sans-serif;font-size:.88rem;list-style:none}
+    .lang-menu summary::-webkit-details-marker{display:none}
+    .lang-menu a{padding-left:28px!important}
+    @media (max-width:640px){.about-strip,.spotlight{flex-direction:column;text-align:center}.spotlight img{width:min(260px,100%)}.doors{grid-template-columns:1fr 1fr}.doors .door-card{padding:16px}}
+    @media (max-width:420px){.doors{grid-template-columns:1fr}}
   </style>
 </head>
 <body class="grown-home">
@@ -71,18 +91,19 @@
       <a class="brand" href="index.html">Sigil <span>&amp;</span> Scribe</a>
       <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
       <ul class="nav-links" id="primary-nav">
-        <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="love-in-action-dare.html">Love in Action</a></li>
         <li><a href="muffin-series.html">Books</a></li>
-        <li><a href="free-things.html">Journals and Tools</a></li>
-        <li><a href="gift-shop.html">Gift Shop</a></li>
-        <li><a href="notes/index.html">House Notes</a></li>
+        <li><a href="gift-shop.html">Printables &amp; Shop</a></li>
+        <li><a href="#young-heading">Kids &amp; Teens</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a href="muffins-corner.html">Muffin&rsquo;s Corner</a></li>
-        <li><a href="off-leash.html">Muffin Off Leash</a></li>
-        <li><a href="index-zh.html" lang="zh-CN">中文</a></li>
-        <li><a href="index-zh-tw.html" lang="zh-TW">繁體中文</a></li>
-        <li><a href="index-es.html" lang="es">Español</a></li>
+        <li>
+          <details class="lang-menu">
+            <summary aria-label="Choose language">&#127760; Language</summary>
+            <a href="index-zh.html" lang="zh-CN">中文</a>
+            <a href="index-zh-tw.html" lang="zh-TW">繁體中文</a>
+            <a href="index-es.html" lang="es">Español</a>
+          </details>
+        </li>
       </ul>
     </div>
   </nav>
@@ -93,11 +114,30 @@
       <p class="eyebrow">A sanctuary for the whole self</p>
       <h1>Welcome to Sigil and Scribe</h1>
       <p class="sub">Love first, always. Books, journals, and small loving dares for real life, made slowly and honestly in Arizona.</p>
-      <p>
-        <a class="btn btn-primary" href="love-in-action-dare.html">Pull a Love in Action dare card</a>
-        <a class="btn btn-secondary" href="gift-shop.html">Browse the books</a>
-      </p>
-      <p class="trust">Independent publisher in St. Johns, Arizona &middot; 5% of net Muffin series royalties to St. Jude &middot; New House Note every Friday</p>
+      <p class="sub">Four doors, one house. Pick the one that fits your day. Options matter more than mandates here.</p>
+      <div class="doors" aria-label="Choose a door">
+        <a class="door-card" href="love-in-action-dare.html">
+          <p class="door-kicker">Do a little good</p>
+          <h3>Love in Action</h3>
+          <p>Pull a dare card, do one small kind thing, pass it on.</p>
+        </a>
+        <a class="door-card" href="muffin-series.html">
+          <p class="door-kicker">Read together</p>
+          <h3>Books</h3>
+          <p>Muffin picture books, Katie&rsquo;s standalone winter story, and honest books for grown-up hearts.</p>
+        </a>
+        <a class="door-card" href="gift-shop.html">
+          <p class="door-kicker">Useful things</p>
+          <h3>Printables &amp; Shop</h3>
+          <p>Journals, planners, coloring packs, and finds we would give our own family.</p>
+        </a>
+        <a class="door-card" href="#young-heading">
+          <p class="door-kicker">Their own rooms</p>
+          <h3>Kids &amp; Teens</h3>
+          <p>Safe, age-built spaces for ages 3 to 17. Parents, start at the age doors below.</p>
+        </a>
+      </div>
+      <p class="trust">Independent publisher in St. Johns, Arizona &middot; 5% of net series royalties support St. Jude &middot; New House Note every Friday</p>
     </section>
 
     <section class="section" aria-labelledby="love-heading">
@@ -111,22 +151,43 @@
       </div>
     </section>
 
-    <section class="section" aria-label="The St. Jude gift">
-      <section class="gift-meter gift-meter-home" aria-label="St. Jude gift meter" style="margin-top:28px;">
-        <h2>The St. Jude gift</h2>
-        <div class="gift-amount" id="gift-amount">$0.18</div>
-        <div class="gift-bar" role="img" id="gift-bar-label" aria-label="St. Jude gift meter">
-          <div class="gift-fill" id="gift-fill"></div>
+
+    <section class="section" aria-labelledby="katie-heading">
+      <div class="spotlight">
+        <img src="images/katie-golden-snowflakes-cover.jpg" alt="Cover of Katie and the Golden Snowflakes by J. White" width="800" height="800" loading="lazy">
+        <div>
+          <p class="eyebrow">New from the house</p>
+          <h2 id="katie-heading">Katie and the Golden Snowflakes</h2>
+          <p class="lede">A standalone winter picture book by J. White, a Mother Holle retelling about kindness, work, and golden snow. Katie stands on her own shelf, separate from the Muffin series. Now in paperback and Kindle.</p>
+          <p>
+            <a class="btn btn-primary" href="notes/katie-is-here.html">Meet Katie</a>
+            <a class="btn btn-secondary" href="gift-shop.html">Browse the books</a>
+          </p>
         </div>
-        <p class="countdown-line">Next gift in <span class="countdown-clock" id="countdown-clock"></span> &middot; <span id="countdown-date">March 20, 2027</span></p>
-        <p class="gift-explain"><strong>5% of net royalties</strong> from the <a href="muffin-series.html">Muffin the Pitbull series</a> is set aside for <strong>St. Jude Children&rsquo;s Research Hospital</strong> and given quarterly, in Muffin&rsquo;s name.</p>
-        <p class="gift-note">Current meter: $0.18 of $5, accumulating until it reaches St. Jude&rsquo;s online minimum. Figures come from the house&rsquo;s own KDP sales reports. Nothing here is estimated or invented.</p>
-      </section>
+      </div>
+    </section>
+
+    <section class="section" aria-label="The St. Jude gift">
+      <div class="stjude-badge">
+        <p class="badge-line">5% of net series royalties support St. Jude Children&rsquo;s Research Hospital.</p>
+        <p class="lede" style="margin-bottom:10px;">Set aside from the <a href="muffin-series.html">Muffin the Pitbull series</a> and given quarterly, in Muffin&rsquo;s name. Current figures live in our House Notes, plain and honest, nothing estimated or invented.</p>
+        <p style="margin:0;"><a href="notes/one-week-to-christmas.html">Read the latest House Note for the current meter</a></p>
+      </div>
     </section>
 
     <section class="section" aria-labelledby="tools-heading">
       <h2 id="tools-heading">Useful things, made to use</h2>
-      <p class="lede">Printables, planners, care logs, and coloring packs for adults and families, including $1 downloads. Things we made, sold in fair trade.</p>
+      <p class="lede">From stories to everyday paper: printables, planners, care logs, and coloring packs for adults and families, including $1 downloads. Things we made, sold in fair trade, sales secondary to a fun, honest, safe place.</p>
+      <div class="preview-row">
+        <figure>
+          <img src="images/christmas-planner-cover.jpg" alt="Preview of a Sigil and Scribe printable planner cover" loading="lazy">
+          <figcaption>Planners and care logs you can print at home and actually use.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/coloring/thumbs/muffin-01.png" alt="Preview of a Muffin coloring page" loading="lazy">
+          <figcaption>Coloring packs for quiet hands and slower afternoons.</figcaption>
+        </figure>
+      </div>
       <p>
         <a class="btn btn-primary" href="https://payhip.com/SigilandScribe" target="_blank" rel="noopener">Shop printables</a>
         <a class="btn btn-secondary" href="free-things.html">Downloads and printables</a>
@@ -148,7 +209,7 @@
         <article class="note-card">
           <p class="date">December 18, 2026</p>
           <h3><a href="notes/one-week-to-christmas.html">One Week to Christmas</a></h3>
-          <p>One week out, Katie in the world, our St. Jude meter at $0.18 of $5, and something new taking shape for teens.</p>
+          <p>One week out, Katie in the world, and something new taking shape for teens.</p>
         </article>
         <article class="note-card">
           <p class="date">December 16, 2026</p>
@@ -168,17 +229,20 @@
       <h2 id="young-heading">For younger readers</h2>
       <p class="lede">Young readers have their own rooms in this house, built for their age and kept safe. Kids pages have no forms or data collection.</p>
       <div class="grid">
-        <a class="door-card" href="muffins-corner.html">
+        <a class="door-card age-card" href="muffins-corner.html">
+          <img src="images/site/logo.png" alt="" loading="lazy" style="object-fit:contain">
           <h3>Muffin&rsquo;s Corner</h3>
           <p><span class="ages">Ages 3 to 7.</span> Letters, numbers, feelings, and movement play with Muffin. Parents start here.</p>
         </a>
-        <a class="door-card" href="adventure-zone.html">
+        <a class="door-card age-card mid" href="adventure-zone.html">
+          <img src="images/coloring/thumbs/dragons-01.png" alt="Preview art from the Adventure Zone coloring pages" loading="lazy">
           <h3>Muffin&rsquo;s Adventure Zone</h3>
           <p><span class="ages">Ages 7 to 12.</span> Mysteries, quests, and creative play. No timers, no failing.</p>
         </a>
-        <a class="door-card" href="off-leash.html">
+        <a class="door-card age-card teen" href="off-leash.html">
+          <img src="images/unrelatables/01-laundry.webp" alt="Preview panel from The Unrelatables teen comic" loading="lazy">
           <h3>Muffin Off Leash</h3>
-          <p><span class="ages">Ages 13 to 17.</span> Stories, journaling, coping tools, and The Unrelatables comic on Fridays.</p>
+          <p><span class="ages">Ages 13 to 17.</span> Stories, journaling, coping tools, and The Unrelatables comic on Fridays. Crisis resources live inside the teen room, where they belong, and in the footer below.</p>
         </a>
       </div>
     </section>
@@ -188,7 +252,7 @@
         <img src="images/site/logo.png" alt="Sigil and Scribe Book House logo" width="96" height="96">
         <div>
           <h2 id="about-heading">About the house</h2>
-          <p>J. White, creative architect behind Sigil and Scribe. Muffin inspired this house, a sanctuary for the whole self, where love comes first and options matter more than mandates.</p>
+          <p>J. White, creative architect behind Sigil and Scribe. Muffin inspired this house, a sanctuary for the whole self, where love comes first and options matter more than mandates. Petra Seward, co-owner and hypnotherapy lead, has her room in this house too.</p>
           <p>
             <a class="btn btn-secondary" href="about.html">About the house</a>
             <a class="btn btn-secondary" href="faq.html">Common Questions</a>
@@ -248,7 +312,7 @@
           </ul>
         </div>
       </div>
-      <div class="footer-crisis">If you are in crisis in the U.S., call or text <a href="tel:988">988</a> for the Suicide and Crisis Lifeline, or text HOME to <a href="sms:741741">741741</a> for the Crisis Text Line. If someone is in immediate danger, call <a href="tel:911">911</a>.</div>
+      <div class="footer-crisis"><strong>If tonight is hard:</strong> if you are in crisis in the U.S., call or text <a href="tel:988">988</a> for the Suicide and Crisis Lifeline, or text HOME to <a href="sms:741741">741741</a> for the Crisis Text Line. If someone is in immediate danger, call <a href="tel:911">911</a>.</div>
       <div class="footer-bottom">
         <span>&copy; 2026 Sigil and Scribe, LLC</span>
         <span>J. White, creative architect</span>
@@ -258,7 +322,6 @@
     </div>
   </footer>
   <script src="js/house-nav.js"></script>
-  <script src="js/gift-meter.js"></script>
 
 <div id="cookie-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#2b2118;color:#fbf6e9;padding:16px 20px;z-index:9999;font-family:Nunito,system-ui,sans-serif;font-size:14px;box-shadow:0 -2px 12px rgba(0,0,0,0.2);">
   <div style="max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
