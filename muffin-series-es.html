@@ -87,7 +87,7 @@
  min-height: 168px;
  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s ease;
  }
- a.book-card:hover {
+ aa.book-card:hover {
  transform: translateY(-3px);
  box-shadow: 0 12px 28px rgba(74,51,36,0.08);
  border-color: var(--amber);
@@ -243,11 +243,11 @@
     .series-hero h1, .book-card h2, .corner-grownups h2, .donation-panel h2, .gift-meter h3 { font-family: 'Fraunces', 'Playfair Display', Georgia, serif; }
     .series-description p, .book-card p, .corner-grownups p, .donation-panel p { font-family: 'Nunito', system-ui, sans-serif; }
     .book-card { transition: transform 0.25s ease, box-shadow 0.25s ease; }
-    .book-card:hover { transform: translateY(-3px) rotate(-0.3deg); }
-    .book-grid .book-card:nth-child(even):hover { transform: translateY(-3px) rotate(0.3deg); }
+    a.book-card:hover { transform: translateY(-3px) rotate(-0.3deg); }
+    .book-grid a.book-card:nth-child(even):hover { transform: translateY(-3px) rotate(0.3deg); }
     @media (prefers-reduced-motion: reduce) {
       .book-card { transition: none; }
-      .book-card:hover, .book-grid .book-card:nth-child(even):hover { transform: none; }
+      .book-card:hover, .book-grid a.book-card:nth-child(even):hover { transform: none; }
     }
   </style>
 <script type="application/ld+json">
@@ -316,7 +316,7 @@
  <p>The opening story of the series. Available in Kindle and paperback.</p>
  <div class="buy-row">
  <a class="buy-btn" href="https://www.amazon.com/dp/B0HDYB7624?tag=jwhitemuffin-20" target="_blank" rel="noopener">Buy Kindle</a>
- <a class="buy-btn" href="https://www.amazon.com/dp/B0HF43T8BV?tag=jwhitemuffin-20" target="_blank" rel="noopener">Buy paperback</a>
+ <a class="buy-btn ghost" href="https://www.amazon.com/dp/B0HF43T8BV?tag=jwhitemuffin-20" target="_blank" rel="noopener">Buy paperback</a>
  <a class="buy-btn ghost" href="muffin-wiggles.html">Book page</a>
  </div>
  <p style="font-size:0.85rem;color:#6B6255;margin-top:10px;">Como Amazon Associate, gano dinero con las compras que cumplen los requisitos. Comprar a través de estos enlaces no te cuesta nada extra.</p>
