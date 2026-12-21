@@ -823,19 +823,7 @@ main a:hover {
   line-height: 1.5;
   margin: 0 0 10px;
 }
-.tool-card .tool-badge {
-  display: inline-block;
-  font-family: system-ui, sans-serif;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #5a7a55;
-  background: rgba(126, 143, 118, 0.12);
-  border: 1px solid rgba(126, 143, 118, 0.3);
-  border-radius: 999px;
-  padding: 4px 10px;
-}
+.tool-card .tool-badge { display:inline-block; font-family:system-ui,sans-serif; font-size:0.72rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; color:#5a7a55; }
 .toolbox-aside {
   margin-top: 28px;
   padding: 16px 18px;
