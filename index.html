@@ -37,7 +37,7 @@
     .btn{display:inline-block;padding:13px 28px;border-radius:10px;text-decoration:none;font-weight:800;margin:4px}
     .btn-primary{background:#38220f;color:#fff6e3;border:3px solid #d99a26}
     .btn-secondary{background:#fffdf7;color:#38220f;border:2px solid #b08d57}
-    .btn:focus-visible,a:focus-visible{outline:3px solid #d99a26;outline-offset:2px}
+    .btn{cursor:pointer}.btn:hover{filter:brightness(1.08)}.btn-primary:hover{background:#4a2d16}.btn-secondary:hover{background:#fff3d6;border-color:#d99a26}.btn:focus-visible,a:focus-visible{outline:3px solid #d99a26;outline-offset:2px}.preview-link{display:block;text-decoration:none}.preview-link figure{height:100%;box-sizing:border-box}.preview-link:hover figure,.preview-link:focus-visible figure{border-color:#d99a26;background:#fff8e8}a.note-card{display:block;text-decoration:none;color:inherit}a.note-card:hover,a.note-card:focus-visible{border-color:#d99a26;background:#fff8e8}
     .trust{margin:22px auto 0;color:#6b5844;font-size:15px}
     .section{margin:44px auto 0;max-width:900px}
     .section h2{font-size:clamp(26px,4vw,36px);margin:0 0 8px}
@@ -94,7 +94,7 @@
       <p class="eyebrow">A sanctuary for the whole self</p>
       <h1>Welcome to Sigil and Scribe</h1>
       <p class="sub">Love first, always. We are J. White, creative architect, and Petra Seward, co-owner and hypnotherapy lead. Books, journals, and small loving dares for real life, made slowly and honestly in Arizona.</p>
-      <p class="sub">Four doors, one house. Pick the one that fits your day.</p><p><a class="btn btn-primary" href="love-in-action-dare.html">Pull a Dare Card</a> <a class="btn btn-secondary" href="toolbox.html">Explore Free Tools</a></p>
+      <p class="sub">Four doors, one house. Pick the one that fits your day.</p><p><a class="btn btn-primary" href="love-in-action-dare.html">Pull a Dare Card</a></p>
       <div class="doors" aria-label="Choose a door">
         <a class="door-card" href="love-in-action-dare.html">
           <p class="door-kicker">Do a little good</p>
@@ -147,7 +147,7 @@
           <p class="lede">A standalone winter picture book by J. White, inspired by Mother Holle, about kindness, hard work, and golden snow. Now in paperback and Kindle.</p>
           <p>
             <a class="btn btn-primary" href="notes/katie-is-here.html">Meet Katie</a>
-            <a class="btn btn-secondary" href="gift-shop.html">Browse the books</a>
+            <a class="btn btn-secondary" href="books.html">Browse the books</a>
           </p>
         </div>
       </div>
@@ -155,51 +155,51 @@
       <div class="stjude-badge">
         <p class="badge-line">5% of net series royalties support St. Jude Children&rsquo;s Research Hospital.</p>
         <p class="lede" style="margin-bottom:10px;">Set aside from the <a href="muffin-series.html">Muffin the Pitbull series</a> and given quarterly, in Muffin&rsquo;s name. You can follow the giving in our House Notes.</p>
-        <p style="margin:0;"><a href="notes/one-week-to-christmas.html">Read the latest House Note for the current meter</a></p>
+        <p style="margin:0;"><a href="notes/one-week-to-christmas.html">Follow the quarterly giving in our House Notes</a></p>
       </div>
     </section><section class="section" aria-labelledby="tools-heading">
       <h2 id="tools-heading">Useful things, made to use</h2>
       <p class="lede">From stories to everyday paper: printables, planners, care logs, and coloring packs for adults and families, including $1 downloads. Things we made with care, priced fairly, for kitchen tables, quiet corners, and everyday life.</p>
       <div class="preview-row">
-        <figure>
+        <a class="preview-link" href="gift-shop.html" aria-label="Shop printable planners and care logs"><figure>
           <img src="images/christmas-planner-cover.jpg" alt="Preview of a Sigil and Scribe printable planner cover" loading="lazy">
           <figcaption>Planners and care logs you can print at home and actually use.</figcaption>
-        </figure>
-        <figure>
+        </figure></a>
+        <a class="preview-link" href="coloring-pages.html" aria-label="See coloring packs and pages"><figure>
           <img src="images/coloring/thumbs/muffin-01.png" alt="Preview of a Muffin coloring page" loading="lazy">
           <figcaption>Coloring packs for quiet hands and slower afternoons.</figcaption>
-        </figure>
+        </figure></a>
       </div>
       <p>
         <a class="btn btn-primary" href="https://payhip.com/SigilandScribe" target="_blank" rel="noopener">Shop printables</a>
-        <a class="btn btn-secondary" href="free-things.html">Downloads and printables</a>
+        <a href="free-things.html">Free Downloads &amp; Coloring</a>
       </p>
     </section><section class="section" aria-labelledby="gift-heading">
       <div class="panel">
         <h2 id="gift-heading">Things we love</h2>
         <p class="lede">Books, journals, and finds we would give our own family, on the Gift Shop shelf.</p>
-        <p><a class="btn btn-primary" href="gift-shop.html">Visit the Gift Shop</a></p>
+        <p><a href="gift-shop.html">Browse Things we love on the Gift Shop shelf</a></p>
       </div>
     </section>
 <section class="section" aria-labelledby="notes-heading">
       <h2 id="notes-heading">Notes from the house</h2>
       <p class="lede">A new House Note every Friday, with new books, house news, and what we are making next.</p>
       <div class="grid">
-        <article class="note-card">
+        <a class="note-card" href="notes/one-week-to-christmas.html" aria-label="Read House Note: One Week to Christmas">
           <p class="date">December 18, 2026</p>
-          <h3><a href="notes/one-week-to-christmas.html">One Week to Christmas</a></h3>
+          <h3>One Week to Christmas</h3>
           <p>One week out, Katie in the world, and something new taking shape for teens.</p>
-        </article>
-        <article class="note-card">
+        </a>
+        <a class="note-card" href="notes/katie-is-here.html" aria-label="Read House Note: Katie Is Here">
           <p class="date">December 16, 2026</p>
-          <h3><a href="notes/katie-is-here.html">Katie Is Here</a></h3>
+          <h3>Katie Is Here</h3>
           <p>Katie and the Golden Snowflakes is now published as a paperback, alongside the Kindle edition.</p>
-        </article>
-        <article class="note-card">
+        </a>
+        <a class="note-card" href="notes/pull-a-dare-spread-a-little-love.html" aria-label="Read House Note: Pull a Dare, Spread a Little Love">
           <p class="date">December 14, 2026</p>
-          <h3><a href="notes/pull-a-dare-spread-a-little-love.html">Pull a Dare, Spread a Little Love</a></h3>
+          <h3>Pull a Dare, Spread a Little Love</h3>
           <p>Love in Action starts here: pull a dare card, do one small kind thing, and pass the feeling along.</p>
-        </article>
+        </a>
       </div>
       <p style="margin-top:18px;"><a class="btn btn-secondary" href="notes/index.html">Read House Notes</a></p>
     </section>
