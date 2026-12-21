@@ -777,7 +777,82 @@
     -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
   .body-zone { animation: zoneInvite 2.2s ease-in-out infinite; }
   @keyframes zoneInvite { 0%,100% { box-shadow: 0 0 0 0 rgba(232,184,74,0.55); } 50% { box-shadow: 0 0 0 10px rgba(232,184,74,0); } }
-  body.mc-calm .body-zone { animation: none; }
+  body.calm .body-zone { animation: none; }
+
+  /* --- 2026-12-20 modernize: playroom, not a document --- */
+  .corner { padding-top: 14px; }
+  .hero { padding: 16px 16px 18px; margin-bottom: 18px; }
+  .hero-photo { width: min(190px, 48vw); }
+  .world-scene { min-width: 680px; }
+  .place-btn { min-width: 88px; min-height: 88px; }
+  .place-btn img { width: 62px; height: 62px; }
+  .room { padding-top: 10px; }
+  .room-top { position: sticky; top: 0; z-index: 20; background: var(--mc-cream); padding: 8px 0 10px; }
+  .room-back { min-height: 58px; font-size: 1.08rem; box-shadow: 0 6px 18px rgba(107,74,52,.16); }
+  .room-art { max-height: 158px; }
+  .tap-first { animation: tapFirst 1.6s ease-in-out 3; }
+  @keyframes tapFirst { 0%,100% { box-shadow: 0 0 0 0 rgba(232,184,74,.0); } 50% { box-shadow: 0 0 0 9px rgba(232,184,74,.45); } }
+  body.calm .tap-first { animation: none; outline: 4px solid var(--mc-sun); outline-offset: 3px; }
+  .grownup-gate-wrap { text-align: center; margin-top: 12px; }
+  .grownup-gate { position: relative; overflow: hidden; font-family: system-ui,sans-serif; font-weight: 700; min-height: 52px; padding: 10px 20px; border-radius: 999px; border: 2px dashed var(--mc-amber-deep); background: #fff; color: var(--mc-muted); cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .grownup-gate .gate-fill { position: absolute; inset: 0; width: 0; background: rgba(232,184,74,.45); pointer-events: none; }
+  .grownup-gate .gate-label { position: relative; }
+  .grownup-panel { margin-top: 14px; border-top: 2px dashed var(--mc-amber); padding-top: 14px; }
+  .grownup-panel[hidden] { display: none; }
+  .grownup-links { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: center; margin-top: 14px; font-family: system-ui,sans-serif; font-weight: 700; }
+  .grownup-links a { color: var(--mc-amber-ink); min-height: 44px; display: inline-flex; align-items: center; }
+  .gated-out { display: none !important; }
+  .sticker-card { background: var(--mc-paper); border: 2px solid #e4dcc9; border-radius: 20px; padding: 18px 16px 20px; margin: 0 0 24px; text-align: center; box-shadow: 0 8px 24px rgba(107,74,52,.06); }
+  .sticker-card h2 { font-family: 'Playfair Display', Georgia, serif; margin: 0 0 6px; font-size: 1.45rem; }
+  .sticker-scene { position: relative; min-height: 190px; border-radius: 18px; overflow: hidden; border: 3px solid var(--mc-sage); background: linear-gradient(#bfe3f2 0 58%, #9fbf8a 58% 100%); margin: 12px 0; }
+  .sticker-scene .scene-sun { position: absolute; left: 16px; top: 12px; font-size: 2.4rem; }
+  .sticker-scene .scene-house { position: absolute; right: 14px; bottom: 34px; font-size: 3rem; }
+  .sticker-scene .scene-tree { position: absolute; left: 18px; bottom: 38px; font-size: 3rem; }
+  .scene-sticker { position: absolute; font-size: 2.5rem; filter: drop-shadow(0 3px 3px rgba(58,46,36,.25)); }
+  .sticker-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .sticker-btn { width: 76px; min-height: 76px; border-radius: 18px; border: 2px solid #e4dcc9; background: #fff; cursor: pointer; font-family: system-ui,sans-serif; font-weight: 700; color: var(--mc-muted); padding: 6px 4px; }
+  .sticker-btn .sticker-emoji { display: block; font-size: 1.9rem; line-height: 1.15; filter: grayscale(1); opacity: .28; }
+  .sticker-btn.earned { border-color: var(--mc-amber-deep); color: var(--mc-ink); background: #fdf6ec; }
+  .sticker-btn.earned .sticker-emoji { filter: none; opacity: 1; }
+  .sticker-btn.placed { box-shadow: 0 0 0 3px var(--mc-sage); }
+  .sparkle-layer { position: fixed; inset: 0; pointer-events: none; z-index: 400; overflow: hidden; }
+  .sparkle-bit { position: absolute; font-size: 1.5rem; animation: sparkleFly 1.15s ease-out forwards; }
+  @keyframes sparkleFly { 0% { transform: translate(-50%,-50%) scale(.5); opacity: 0; } 25% { opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.25) rotate(35deg); opacity: 0; } }
+  body.calm .sparkle-bit { animation: none; opacity: 1; }
+  .treat-stage { position: relative; display: flex; align-items: end; justify-content: center; gap: 18px; min-height: 132px; margin: 4px 0 8px; }
+  .treat-muffin { width: 118px; height: 118px; object-fit: cover; border-radius: 50%; border: 3px solid var(--mc-amber-deep); }
+  .treat-muffin.wagging { animation: muffinWag .45s ease-in-out 4; }
+  @keyframes muffinWag { 0%,100% { transform: rotate(0); } 30% { transform: rotate(-4deg) translateY(-3px); } 70% { transform: rotate(4deg) translateY(-3px); } }
+  .treat-bowl { font-size: 3.4rem; line-height: 1; }
+  .flying-treat { position: fixed; z-index: 410; font-size: 2rem; pointer-events: none; transition: transform .65s cubic-bezier(.2,.8,.3,1), opacity .65s ease; }
+  body.calm .flying-treat { transition: none; }
+  .vet-tools { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 14px 0 6px; }
+  .vet-tool { min-width: 92px; min-height: 82px; border-radius: 18px; border: 2px solid var(--mc-sky); background: #fff; cursor: grab; font-family: system-ui,sans-serif; font-weight: 700; color: var(--mc-ink); padding: 8px; touch-action: manipulation; }
+  .vet-tool .tool-emoji { display: block; font-size: 2rem; line-height: 1.2; }
+  .vet-tool.picked { background: #eef6fd; box-shadow: 0 0 0 3px var(--mc-sky); }
+  .vet-tool.used { border-color: var(--mc-sage); background: #eef5ea; }
+  .patient-stage { border-radius: 18px; padding: 8px; }
+  .patient-stage.tool-ready { outline: 4px dashed var(--mc-sky); outline-offset: 3px; }
+  .patient-pop.healed { animation: healedBounce .7s ease; }
+  @keyframes healedBounce { 0% { transform: scale(1); } 40% { transform: scale(1.18) rotate(-3deg); } 70% { transform: scale(1.08) rotate(3deg); } 100% { transform: scale(1); } }
+  .flower-pic { transform-origin: 50% 100%; transition: transform .55s ease; }
+  .wiggle-count { min-height: 44px; font-family: system-ui,sans-serif; font-size: 1.35rem; font-weight: 800; color: var(--mc-amber-ink); margin: 4px 0; }
+  .wiggle-pic.move-stretch { animation: moveStretch 1.4s ease-in-out 3; }
+  .wiggle-pic.move-shake { animation: moveShake .45s ease-in-out 8; }
+  .wiggle-pic.move-freeze { filter: saturate(.75); }
+  .wiggle-pic.move-march { animation: moveMarch .7s ease-in-out 6; }
+  .wiggle-pic.move-tiptoe { animation: moveTiptoe 1s ease-in-out 4; }
+  .wiggle-pic.move-breath { animation: breathe 3s ease-in-out 2; }
+  @keyframes moveStretch { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(1.09) translateY(-6px); } }
+  @keyframes moveShake { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+  @keyframes moveMarch { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-9px) rotate(2deg); } }
+  @keyframes moveTiptoe { 0%,100% { transform: translateX(-7px) translateY(-4px); } 50% { transform: translateX(7px) translateY(-4px); } }
+  body.calm .wiggle-pic, body.calm .treat-muffin.wagging, body.calm .patient-pop.healed { animation: none !important; }
+  @media (max-width: 560px) {
+    .lead { font-size: .98rem; }
+    .room-art { max-height: 128px; }
+    .place-btn { min-width: 82px; min-height: 82px; }
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -821,6 +896,12 @@
   <section class="hero" aria-label="Welcome from Muffin">
     <img class="hero-photo tap-photo" role="button" tabindex="0" title="Say hi, Muffin" aria-label="Say hi to Muffin. Muffin says wooh hi." src="images/muffin-corner/muffin-hero.webp" width="220" height="220" alt="Muffin the pitbull puppy sitting and looking at you">
     <p class="hero-hello"><strong>Woo! Hi there!</strong> I’m Muffin. Come play with me! You can play as long as you like. If you need a rest, that is okay too.</p>
+    <div class="grownup-gate-wrap">
+      <button type="button" class="grownup-gate" id="grownup-gate" aria-expanded="false" aria-controls="grownup-panel" aria-label="Grown-ups corner. Hold for two seconds to open settings and grown-up links.">
+        <span class="gate-fill" aria-hidden="true"></span><span class="gate-label">🔒 Grown-ups: hold 2 seconds</span>
+      </button>
+    </div>
+    <div class="grownup-panel" id="grownup-panel" hidden>
     <div class="sound-bar">
       <button type="button" class="sound-btn" id="sound-toggle" aria-pressed="true">
         <span id="sound-icon" aria-hidden="true">🔊</span>
@@ -847,6 +928,16 @@
         <span aria-hidden="true">🌙</span>
         <span id="cozy-label">Cozy day off</span>
       </button>
+    </div>
+    <p class="how">Settings stay here so little hands do not change them by accident. Stickers are saved only on this device. No accounts, no ads, no data collected.</p>
+    <nav class="grownup-links" aria-label="Grown-up links">
+      <a href="play.html">Back to Play Area</a>
+      <a href="muffin-teaches-nutrition.html">Nutrition school</a>
+      <a href="gift-shop.html">Gift Shop</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <button type="button" class="mc-btn ghost" id="sticker-clear">Clear stickers on this device</button>
+    </nav>
     </div>
   </section>
 
@@ -891,8 +982,20 @@
     <div class="world-foot">
       <span class="world-hint">Swipe to look around, then tap a place.</span>
       <button type="button" class="mc-btn ghost" id="world-hello">👋 Say hi, Muffin</button>
-      <a class="mc-btn ghost" href="muffin-teaches-nutrition.html">🍎 Nutrition school</a>
+      <a class="mc-btn ghost gated-out" href="muffin-teaches-nutrition.html" tabindex="-1" aria-hidden="true">🍎 Nutrition school</a>
     </div>
+  </section>
+
+  <section class="sticker-card" aria-labelledby="stickers-h">
+    <h2 id="stickers-h">⭐ Muffin's Sticker Book</h2>
+    <p class="how">Play in Muffin's world to earn stickers. Tap an earned sticker to put it in the yard, or tap again to take it down.</p>
+    <div class="sticker-scene" id="sticker-scene" aria-label="Your sticker yard">
+      <span class="scene-sun" aria-hidden="true">☀️</span>
+      <span class="scene-tree" aria-hidden="true">🌳</span>
+      <span class="scene-house" aria-hidden="true">🏠</span>
+    </div>
+    <div class="sticker-row" id="sticker-row" role="group" aria-label="Stickers"></div>
+    <p class="play-feedback" id="sticker-feedback" aria-live="polite">Your first sticker is waiting in the yard.</p>
   </section>
 
   <!-- LETTERS -->
@@ -917,6 +1020,10 @@
     <h2 id="numbers-h">Count the treats</h2>
     <p class="how">Add a treat or take one away. Tap each treat to count it.</p>
     <div class="count-stage">
+      <div class="treat-stage" id="treat-stage">
+        <img class="treat-muffin" id="treat-muffin" src="images/muffin-corner/muffin-hero.webp" alt="Muffin waiting for a treat">
+        <span class="treat-bowl" id="treat-bowl" aria-hidden="true">🥣</span>
+      </div>
       <p class="count-num" id="count-num" aria-live="polite">0</p>
       <div class="treat-row" id="treat-row" role="group" aria-label="Treats. Tap each treat to count it."></div>
     </div>
@@ -926,6 +1033,7 @@
       <button type="button" class="mc-btn ghost" id="count-reset">Start over</button>
       <button type="button" class="mc-btn" id="count-with-me">Count with me</button>
       <button type="button" class="mc-btn ghost" id="count-feed">Feed Muffin</button>
+      <button type="button" class="mc-btn" id="count-toss">🦴 Toss one to Muffin</button>
     </div>
     <p class="play-feedback" id="count-feedback" aria-live="polite"></p>
   </section>
@@ -934,7 +1042,7 @@
   <section class="station" id="wiggles" aria-labelledby="wiggles-h">
     <h2 id="wiggles-h">Wiggle break</h2>
     <p class="how">Pick a move. Do it with your body. Grown-up can join.</p>
-    <div class="wiggle-stage"><img class="wiggle-pic" id="wiggle-pic" alt="Muffin doing the move" aria-hidden="true"></div>
+    <div class="wiggle-stage"><img class="wiggle-pic show" id="wiggle-pic" src="images/muffin-corner/wiggle-stretch.webp" alt="Muffin stretching tall"><p class="wiggle-count" id="wiggle-count" aria-live="polite"></p></div>
     <div class="wiggle-moves" role="group" aria-label="Movement choices">
       <button type="button" class="wiggle-btn" data-move="Stretch tall like a morning stretch.">Stretch tall</button>
       <button type="button" class="wiggle-btn" data-move="Shake the wiggles out of your paws.">Shake the wiggles</button>
@@ -955,7 +1063,7 @@
       <button type="button" class="mc-btn ghost" id="energy-hear" aria-label="Hear how to play Energy Bones">🔊 How to play</button>
       <div><img class="energy-muffin" id="energy-muffin" src="images/muffin-corner/feel-happy.webp" alt="Muffin" aria-hidden="true"></div>
       <div class="bones-row" id="bones-row" role="img" aria-label="5 of 5 energy bones"></div>
-      <div class="energy-stage"><img class="energy-moment" id="energy-moment" alt="Muffin having her moment" aria-hidden="true"></div>
+      <div class="energy-stage"><img class="energy-moment show" id="energy-moment" src="images/muffin-corner/story-sunny.webp" alt="Muffin resting in a sunny spot"></div>
       <p class="energy-line" id="energy-line" aria-live="polite"></p>
       <p class="day-label">Today's adventures</p>
       <div class="day-stars" id="day-stars" role="img" aria-label="No adventures yet today"></div>
@@ -974,7 +1082,7 @@
   <section class="station" id="feelings" aria-labelledby="feelings-h">
     <h2 id="feelings-h">How does Muffin feel?</h2>
     <p class="how">Tap a feeling. You can feel that way too. All feelings are welcome here.</p>
-    <div class="feel-stage"><img class="feel-pic" id="feel-pic" alt="Muffin showing the feeling" aria-hidden="true"></div>
+    <div class="feel-stage"><img class="feel-pic show" id="feel-pic" src="images/muffin-corner/feel-happy.webp" alt="Muffin feeling happy"></div>
     <div class="feel-row" role="group" aria-label="Feelings">
       <button type="button" class="feel-btn" data-feel="Happy: tail wags and warm sun. When you feel happy, share it with someone you love."><span class="emoji" aria-hidden="true">😊</span>Happy</button>
       <button type="button" class="feel-btn" data-feel="Tired: soft stretch and a cozy nap. When you feel tired, rest. Rest helps bodies grow."><span class="emoji" aria-hidden="true">😴</span>Tired</button>
@@ -988,7 +1096,7 @@
     <p class="play-feedback" id="feel-feedback" aria-live="polite"></p>
     <h3 class="signs-h" id="signs-h">Hands can talk too</h3>
     <p class="how">Luna's paw signs. Tap one to learn it.</p>
-    <div class="sign-stage"><img class="sign-pic" id="sign-pic" alt="Luna showing the paw sign" aria-hidden="true"></div>
+    <div class="sign-stage"><img class="sign-pic show" id="sign-pic" src="images/muffin-corner/sign-love.webp" alt="Luna showing the paw sign for love"></div>
     <div class="sign-row" role="group" aria-label="Luna's paw signs">
       <button type="button" class="mc-btn ghost sign-btn" data-sign="more" aria-label="Learn the sign for more">🐾 More</button>
       <button type="button" class="mc-btn ghost sign-btn" data-sign="help" aria-label="Learn the sign for help">🐾 Help</button>
@@ -1027,6 +1135,15 @@
     </div>
     <div class="patient-stage"><span class="patient-pop pop" id="patient-pop" aria-hidden="true">🧸</span></div>
     <p class="play-feedback" id="patient-feedback" aria-live="polite">Today's patient: Bear</p>
+    <p class="how">Pick a care tool, then tap the patient. Grown-up helpers can also drag a tool onto the patient.</p>
+    <div class="vet-tools" role="group" aria-label="Care tools">
+      <button type="button" class="vet-tool" draggable="true" data-vet-tool="listen" aria-label="Use the stethoscope to listen gently"><span class="tool-emoji" aria-hidden="true">🩺</span>Listen</button>
+      <button type="button" class="vet-tool" draggable="true" data-vet-tool="bandage" aria-label="Put on a pretend bandage"><span class="tool-emoji" aria-hidden="true">🩹</span>Bandage</button>
+      <button type="button" class="vet-tool" draggable="true" data-vet-tool="water" aria-label="Give a drink of water"><span class="tool-emoji" aria-hidden="true">💧</span>Water</button>
+      <button type="button" class="vet-tool" draggable="true" data-vet-tool="blanket" aria-label="Tuck in a soft blanket"><span class="tool-emoji" aria-hidden="true">🧶</span>Blanket</button>
+      <button type="button" class="vet-tool" draggable="true" data-vet-tool="hug" aria-label="Give a thank-you hug"><span class="tool-emoji" aria-hidden="true">🤗</span>Hug</button>
+    </div>
+    <p class="play-feedback" id="vet-tool-feedback" aria-live="polite">Choose a tool to help Bear feel better.</p>
         <div class="vet-steps">
       <button type="button" class="vet-step-btn" data-vet-step="1"><span class="step">1</span><span>Soft voice: “Hello, friend. I am the helper today.”</span></button>
       <button type="button" class="vet-step-btn" data-vet-step="2"><span class="step">2</span><span>Gentle check: ears, paws, tummy, one at a time.</span></button>
@@ -1042,7 +1159,7 @@
   <section class="station" id="story" aria-labelledby="story-h">
     <h2 id="story-h">Story time</h2>
     <p class="how">A tiny story you can hear out loud. Pick one, or press for another.</p>
-    <div class="story-stage"><img class="story-pic" id="story-pic" alt="Picture for the story" aria-hidden="true"></div>
+    <div class="story-stage"><img class="story-pic show" id="story-pic" src="images/muffin-corner/story-pillow.webp" alt="Muffin with her pillow"></div>
     <div class="story-box" id="story-box" aria-live="polite">
       <span class="who">Muffin:</span> Once there was a small gray dog who loved pillows and people. When the wiggles came, her family stayed close. That was enough.
     </div>
@@ -1165,8 +1282,8 @@
 
 
 
-  <p class="grownup-note">Grown-ups: free. Out of love. Built by a caregiver. Not medical advice.</p>
-  <p class="back-row">
+  <p class="grownup-note gated-out">Grown-ups: free. Out of love. Built by a caregiver. Not medical advice.</p>
+  <p class="back-row gated-out">
     <a href="play.html">← Back to Play Area</a>
   </p>
 <div id="caption-bar" aria-hidden="true"></div>
@@ -1424,21 +1541,75 @@
     if (quietLabel) quietLabel.textContent = quietEffects ? 'Quiet sounds on' : 'Quiet sounds off';
   });
 
+  var audioCache = {};
+  var audioUnlocked = false;
+  var fxContext = null;
+  function unlockAudio() {
+    if (audioUnlocked) return;
+    audioUnlocked = true;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) { fxContext = fxContext || new AC(); if (fxContext.resume) fxContext.resume(); }
+    } catch (e) {}
+    [AUDIO.heroWoohHi, AUDIO.worldWelcome,
+     'images/muffin-corner/audio/place-letters.mp3', 'images/muffin-corner/audio/place-treats.mp3',
+     'images/muffin-corner/audio/place-wiggles.mp3', 'images/muffin-corner/audio/place-feelings.mp3',
+     'images/muffin-corner/audio/place-vet.mp3', 'images/muffin-corner/audio/place-story.mp3',
+     'images/muffin-corner/audio/place-movies.mp3'].forEach(function (src) {
+      try {
+        var a = new Audio(src + '?v=' + AUDIO_VERSION);
+        a.preload = 'auto';
+        audioCache[src] = a;
+      } catch (e) {}
+    });
+    if ('speechSynthesis' in window) { try { window.speechSynthesis.getVoices(); } catch (e) {} }
+  }
+  document.addEventListener('pointerdown', unlockAudio, { once: true });
+  document.addEventListener('keydown', unlockAudio, { once: true });
+  function playTone(freq, seconds, type, gainValue, delay) {
+    if (!soundOn || quietEffects) return;
+    unlockAudio();
+    if (!fxContext) return;
+    try {
+      var t = fxContext.currentTime + (delay || 0);
+      var osc = fxContext.createOscillator();
+      var gain = fxContext.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(gainValue || 0.05, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + seconds);
+      osc.connect(gain); gain.connect(fxContext.destination);
+      osc.start(t); osc.stop(t + seconds + 0.02);
+    } catch (e) {}
+  }
+  function crunchSound() {
+    playTone(180, 0.09, 'square', 0.035, 0);
+    playTone(120, 0.11, 'square', 0.03, 0.13);
+    playTone(220, 0.08, 'square', 0.025, 0.27);
+  }
+  function chimeSound(step) { playTone(520 + (step || 1) * 90, 0.35, 'sine', 0.045, 0); }
   function playAudio(src) {
     if (!soundOn || !src) return;
     if (quietEffects && EFFECT_RE.test(src)) return;
-    showCaption(captionFor(src));
+    unlockAudio();
+    var caption = captionFor(src);
+    showCaption(caption);
     try {
       if (currentAudio) {
         currentAudio.pause();
         currentAudio.currentTime = 0;
       }
       var url = src + (src.indexOf('?') === -1 ? '?' : '&') + 'v=' + AUDIO_VERSION;
-      currentAudio = new Audio(url);
-      currentAudio.play().catch(function () {
-        // File not present yet or autoplay blocked; silent fail is intentional
+      currentAudio = audioCache[src] || new Audio(url);
+      audioCache[src] = currentAudio;
+      var thisAudio = currentAudio;
+      var p = thisAudio.play();
+      if (p && p.catch) p.catch(function () {
+        if (caption && currentAudio === thisAudio) speakLabel(caption);
       });
-    } catch (e) {}
+    } catch (e) {
+      if (caption) speakLabel(caption);
+    }
   }
 
   function stopAudio() {
@@ -1553,7 +1724,7 @@
   document.addEventListener('pointerdown', function (e) {
     var btn = e.target && e.target.closest ? e.target.closest('button') : null;
     if (!btn) return;
-    if (btn.closest('.water-break,.energy-game,.body-game')) return; // game buttons: every press plays
+    if (btn.closest('.water-break,.energy-game,.body-game') || btn.id === 'grownup-gate') return; // game + gate buttons handle their own press
     holdFired = false; holdBtn = btn;
     holdTimer = setTimeout(function () {
       holdFired = true;
@@ -1570,13 +1741,171 @@
   });
   document.addEventListener('click', function (e) {
     var btn = e.target && e.target.closest ? e.target.closest('button') : null;
-    if (!btn) return;
+    if (!btn || btn.id === 'grownup-gate') return;
     if (holdFired) { holdFired = false; e.stopPropagation(); e.preventDefault(); return; }
     var now = Date.now();
     var last = parseInt(btn.getAttribute('data-last-tap') || '0', 10);
     if (now - last < 700) { e.stopPropagation(); e.preventDefault(); return; }
     btn.setAttribute('data-last-tap', String(now));
   }, true);
+
+
+  // --- Gentle rewards: sparkles + a sticker book kept only on this device ---
+  var STICKERS = [
+    { id: 'letter', emoji: '🐾', label: 'Letter Paw', x: 18, y: 62 },
+    { id: 'treat', emoji: '🦴', label: 'Treat Bone', x: 34, y: 72 },
+    { id: 'flower', emoji: '🌸', label: 'Water Flower', x: 52, y: 66 },
+    { id: 'wiggle', emoji: '☀️', label: 'Wiggle Sun', x: 68, y: 24 },
+    { id: 'feeling', emoji: '💛', label: 'Feeling Heart', x: 62, y: 74 },
+    { id: 'vet', emoji: '🩹', label: 'Care Helper', x: 80, y: 62 },
+    { id: 'story', emoji: '⭐', label: 'Story Star', x: 42, y: 28 }
+  ];
+  var stickerState = { earned: {}, placed: {} };
+  try {
+    var savedStickers = JSON.parse(window.localStorage.getItem('muffinCornerStickersV1') || '{}');
+    if (savedStickers && typeof savedStickers === 'object') {
+      stickerState.earned = savedStickers.earned || {};
+      stickerState.placed = savedStickers.placed || {};
+    }
+  } catch (e) {}
+  function saveStickers() {
+    try { window.localStorage.setItem('muffinCornerStickersV1', JSON.stringify(stickerState)); } catch (e) {}
+  }
+  function sparkleBurst(anchor, emoji) {
+    var layer = document.querySelector('.sparkle-layer');
+    if (!layer) {
+      layer = document.createElement('div');
+      layer.className = 'sparkle-layer';
+      layer.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(layer);
+    }
+    var r = anchor && anchor.getBoundingClientRect ? anchor.getBoundingClientRect() : null;
+    var cx = r ? r.left + r.width / 2 : window.innerWidth / 2;
+    var cy = r ? r.top + r.height / 2 : window.innerHeight / 2;
+    var calm = document.body.classList.contains('calm');
+    var bits = calm ? ['⭐'] : [emoji || '✨', '✨', '⭐', '💛', '✨', '⭐'];
+    bits.forEach(function (bit, i) {
+      var el = document.createElement('span');
+      el.className = 'sparkle-bit';
+      el.textContent = bit;
+      el.style.left = cx + 'px';
+      el.style.top = cy + 'px';
+      el.style.setProperty('--dx', ((i - 2.5) * 34) + 'px');
+      el.style.setProperty('--dy', (-46 - (i % 3) * 24) + 'px');
+      layer.appendChild(el);
+      setTimeout(function () { el.remove(); }, calm ? 1400 : 1250);
+    });
+  }
+  function renderStickers() {
+    var row = document.getElementById('sticker-row');
+    var scene = document.getElementById('sticker-scene');
+    if (!row || !scene) return;
+    row.innerHTML = '';
+    scene.querySelectorAll('.scene-sticker').forEach(function (el) { el.remove(); });
+    STICKERS.forEach(function (sticker) {
+      var earned = !!stickerState.earned[sticker.id];
+      var placed = earned && !!stickerState.placed[sticker.id];
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sticker-btn' + (earned ? ' earned' : '') + (placed ? ' placed' : '');
+      b.innerHTML = '<span class="sticker-emoji" aria-hidden="true">' + sticker.emoji + '</span>' + sticker.label;
+      b.setAttribute('aria-label', earned ? (placed ? 'Take the ' + sticker.label + ' sticker down' : 'Put the ' + sticker.label + ' sticker in the yard') : sticker.label + ' sticker, not earned yet. Keep playing.');
+      b.addEventListener('click', function () {
+        var fb = document.getElementById('sticker-feedback');
+        if (!stickerState.earned[sticker.id]) {
+          if (fb) fb.textContent = 'That sticker is still waiting. Play in Muffin\'s world to earn it.';
+          sparkleBurst(b, '⭐');
+          return;
+        }
+        stickerState.placed[sticker.id] = !stickerState.placed[sticker.id];
+        saveStickers();
+        renderStickers();
+        if (fb) fb.textContent = stickerState.placed[sticker.id] ? sticker.label + ' is in your yard!' : sticker.label + ' went back in the book.';
+      });
+      row.appendChild(b);
+      if (placed) {
+        var s = document.createElement('span');
+        s.className = 'scene-sticker';
+        s.textContent = sticker.emoji;
+        s.style.left = sticker.x + '%';
+        s.style.top = sticker.y + '%';
+        s.setAttribute('aria-hidden', 'true');
+        scene.appendChild(s);
+      }
+    });
+  }
+  function awardSticker(id, anchor) {
+    var sticker = STICKERS.filter(function (x) { return x.id === id; })[0];
+    if (!sticker) return;
+    var first = !stickerState.earned[id];
+    stickerState.earned[id] = true;
+    if (first) stickerState.placed[id] = true;
+    saveStickers();
+    renderStickers();
+    sparkleBurst(anchor || document.getElementById('sticker-scene'), sticker.emoji);
+    var fb = document.getElementById('sticker-feedback');
+    if (fb && first) fb.textContent = 'You earned the ' + sticker.label + ' sticker! It is in your yard.';
+  }
+  renderStickers();
+  var stickerClear = document.getElementById('sticker-clear');
+  if (stickerClear) stickerClear.addEventListener('click', function () {
+    stickerState = { earned: {}, placed: {} };
+    saveStickers();
+    renderStickers();
+    var fb = document.getElementById('sticker-feedback');
+    if (fb) fb.textContent = 'Stickers cleared on this device. New ones are waiting.';
+  });
+
+  // --- Grown-up gate: hold two seconds; keyboard grown-ups can press Enter ---
+  (function () {
+    var gate = document.getElementById('grownup-gate');
+    var panel = document.getElementById('grownup-panel');
+    if (!gate || !panel) return;
+    var fill = gate.querySelector('.gate-fill');
+    var label = gate.querySelector('.gate-label');
+    var timer = null, raf = null, start = 0, openedByHold = false;
+    function setOpen(open) {
+      panel.hidden = !open;
+      gate.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (label) label.textContent = open ? '🔓 Grown-ups corner open. Tap to close' : '🔒 Grown-ups: hold 2 seconds';
+      if (fill) fill.style.width = open ? '100%' : '0';
+    }
+    function cancelHold() {
+      if (timer) { clearTimeout(timer); timer = null; }
+      if (raf) { cancelAnimationFrame(raf); raf = null; }
+      if (panel.hidden && fill) fill.style.width = '0';
+    }
+    function tick() {
+      var pct = Math.min(100, ((Date.now() - start) / 2000) * 100);
+      if (fill) fill.style.width = pct + '%';
+      if (pct < 100 && timer) raf = requestAnimationFrame(tick);
+    }
+    gate.addEventListener('pointerdown', function (e) {
+      if (!panel.hidden) return;
+      e.preventDefault();
+      openedByHold = false;
+      start = Date.now();
+      cancelHold();
+      timer = setTimeout(function () {
+        timer = null;
+        openedByHold = true;
+        setOpen(true);
+        sparkleBurst(gate, '⭐');
+      }, 2000);
+      tick();
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
+      gate.addEventListener(ev, function () { if (panel.hidden) cancelHold(); });
+    });
+    gate.addEventListener('click', function (e) {
+      if (openedByHold) { openedByHold = false; e.preventDefault(); return; }
+      if (!panel.hidden) setOpen(false);
+      else if (e.detail === 0) setOpen(true); // keyboard / assistive activation
+    });
+    gate.addEventListener('keydown', function (e) {
+      if ((e.key === 'Enter' || e.key === ' ') && panel.hidden) { e.preventDefault(); setOpen(true); }
+    });
+  })();
 
   // --- Muffin narrates: audio description for the movies ---
   document.querySelectorAll('[data-narrate]').forEach(function (btn) {
@@ -1683,10 +2012,14 @@
             if (b.classList.contains('filled') || bloomed) return;
             b.classList.add('filled'); b.textContent = '💧';
             filled++;
+            img.style.transform = 'scale(' + (0.78 + 0.3 * (filled / need)) + ')';
+            chimeSound(filled);
             playAudio(AUDIO['number' + filled]);
             if (filled >= need && !bloomed) {
               bloomed = true;
               img.src = BLOOM_IMG;
+              img.style.transform = 'scale(1.14)';
+              sparkleBurst(img, '🌸');
               img.classList.remove('pop'); void img.offsetWidth; img.classList.add('pop');
               playAudio('images/muffin-corner/audio/water-bloom.mp3');
               if (waterFeedback) waterFeedback.textContent = 'Flower ' + (fi + 1) + ' bloomed!';
@@ -1707,6 +2040,7 @@
     var bloomed = flowerRow.querySelectorAll('.flower-pic.pop').length;
     if (bloomed >= 3) {
       if (waterFeedback) waterFeedback.textContent = 'All flowers watered! Beautiful!';
+      awardSticker('flower', flowerRow);
       if (waterAgain) waterAgain.hidden = false;
     }
   }
@@ -1948,6 +2282,13 @@
     document.body.classList.add('is-room-open');
     var back = room.querySelector('[data-close-room]');
     if (back) back.focus();
+    var firstPlay = room.querySelector('[data-room-play] button:not([hidden]), [data-room-play] .tap-photo');
+    if (firstPlay) {
+      firstPlay.classList.remove('tap-first');
+      void firstPlay.offsetWidth;
+      firstPlay.classList.add('tap-first');
+      setTimeout(function () { firstPlay.classList.remove('tap-first'); }, 5200);
+    }
     playAudio(PLACE_WELCOME[place]);
   }
   function closeRoom(silent) {
@@ -2010,6 +2351,92 @@
       playAudio(AUDIO[patientAudio[p]]);
     });
   });
+
+
+  // --- Vet tools: tap a tool, tap the patient (or drag the tool) ---
+  (function () {
+    var pickedTool = null;
+    var usedTools = {};
+    var toolWords = {
+      listen: 'Listen, listen. Thump, thump. A brave little heart.',
+      bandage: 'Bandage on. Soft and snug. All better soon.',
+      water: 'Sip, sip. Water helps bodies heal.',
+      blanket: 'Blanket tucked in. Cozy and safe.',
+      hug: 'Thank-you hug. Care is a kind of courage.'
+    };
+    var stage = document.querySelector('.patient-stage');
+    var pop = document.getElementById('patient-pop');
+    var fb = document.getElementById('vet-tool-feedback');
+    function patientName() {
+      var active = document.querySelector('.patient-btn.is-active');
+      return active ? active.getAttribute('data-patient') : 'Bear';
+    }
+    function useTool(tool, anchor) {
+      if (!toolWords[tool]) return;
+      usedTools[tool] = true;
+      document.querySelectorAll('[data-vet-tool]').forEach(function (b) {
+        b.classList.toggle('used', !!usedTools[b.getAttribute('data-vet-tool')]);
+        b.classList.remove('picked');
+      });
+      pickedTool = null;
+      if (stage) stage.classList.remove('tool-ready');
+      if (pop) {
+        pop.classList.remove('healed'); void pop.offsetWidth; pop.classList.add('healed');
+      }
+      var done = Object.keys(usedTools).length;
+      if (fb) fb.textContent = toolWords[tool] + ' ' + patientName() + ' feels cared for. (' + done + ' of 5 care tools)';
+      chimeSound(done + 2);
+      sparkleBurst(anchor || pop, tool === 'hug' ? '💛' : '✨');
+      if (done >= 5) {
+        if (fb) fb.textContent = patientName() + ' is all cared for! You are a gentle helper.';
+        awardSticker('vet', pop);
+        playAudio('images/muffin-corner/audio/vet-courage.mp3');
+      }
+    }
+    document.querySelectorAll('[data-vet-tool]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        pickedTool = btn.getAttribute('data-vet-tool');
+        document.querySelectorAll('[data-vet-tool]').forEach(function (b) { b.classList.toggle('picked', b === btn); });
+        if (stage) stage.classList.add('tool-ready');
+        if (fb) fb.textContent = 'Now tap ' + patientName() + ' to use it.';
+        sparkleBurst(btn, '✨');
+      });
+      btn.addEventListener('dragstart', function (e) {
+        pickedTool = btn.getAttribute('data-vet-tool');
+        if (e.dataTransfer) e.dataTransfer.setData('text/plain', pickedTool);
+      });
+    });
+    if (stage) {
+      stage.setAttribute('role', 'button');
+      stage.setAttribute('tabindex', '0');
+      stage.setAttribute('aria-label', 'Patient. Tap here after picking a care tool.');
+      stage.addEventListener('click', function () {
+        if (pickedTool) useTool(pickedTool, pop);
+        else if (fb) fb.textContent = 'Pick a care tool first, then tap ' + patientName() + '.';
+      });
+      stage.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (pickedTool) useTool(pickedTool, pop);
+          else if (fb) fb.textContent = 'Pick a care tool first, then tap ' + patientName() + '.';
+        }
+      });
+      stage.addEventListener('dragover', function (e) { e.preventDefault(); });
+      stage.addEventListener('drop', function (e) {
+        e.preventDefault();
+        var tool = (e.dataTransfer && e.dataTransfer.getData('text/plain')) || pickedTool;
+        useTool(tool, pop);
+      });
+    }
+    document.querySelectorAll('[data-patient]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        usedTools = {};
+        pickedTool = null;
+        document.querySelectorAll('[data-vet-tool]').forEach(function (b) { b.classList.remove('used'); b.classList.remove('picked'); });
+        if (fb) fb.textContent = 'Choose a tool to help ' + btn.getAttribute('data-patient') + ' feel better.';
+      });
+    });
+  })();
 
   // --- World welcome from Muffin ---
   document.getElementById('world-hello').addEventListener('click', function () {
@@ -2092,6 +2519,7 @@
         void lpop.offsetWidth;
         lpop.classList.add('pop');
       }
+      awardSticker('letter', b);
       playAudio(AUDIO[letterAudioKey[L]]);
     });
     letterRow.appendChild(b);
@@ -2111,7 +2539,10 @@
         t.type = 'button';
         t.className = 'treat';
         t.setAttribute('aria-label', 'Count treat ' + n);
+        t.draggable = true;
+        t.title = 'Tap to count. Drag to Muffin to toss.';
         t.addEventListener('click', function () { t.classList.toggle('counted'); playAudio(AUDIO['number' + n]); });
+        t.addEventListener('dragstart', function (e) { if (e.dataTransfer) e.dataTransfer.setData('text/plain', 'treat'); });
         treatRow.appendChild(t);
       })(i + 1);
     }
@@ -2159,6 +2590,53 @@
     }
     step();
   });
+
+  function muffinCatch(anchor) {
+    var muffin = document.getElementById('treat-muffin');
+    if (muffin) {
+      muffin.classList.remove('wagging'); void muffin.offsetWidth; muffin.classList.add('wagging');
+    }
+    crunchSound();
+    sparkleBurst(anchor || muffin, '🦴');
+  }
+  function tossOneTreat(fromEl) {
+    if (countBusy) return;
+    if (count === 0) { countFb.textContent = 'Add a treat first, then toss it to Muffin!'; return; }
+    var muffin = document.getElementById('treat-muffin');
+    var treats = treatRow.querySelectorAll('.treat');
+    var source = fromEl || treats[treats.length - 1];
+    count--;
+    if (source && muffin && source.getBoundingClientRect) {
+      var a = source.getBoundingClientRect();
+      var b = muffin.getBoundingClientRect();
+      var fly = document.createElement('span');
+      fly.className = 'flying-treat';
+      fly.textContent = '🦴';
+      fly.setAttribute('aria-hidden', 'true');
+      fly.style.left = (a.left + a.width / 2) + 'px';
+      fly.style.top = (a.top + a.height / 2) + 'px';
+      document.body.appendChild(fly);
+      requestAnimationFrame(function () {
+        fly.style.transform = 'translate(' + (b.left + b.width / 2 - (a.left + a.width / 2)) + 'px,' + (b.top + b.height / 2 - (a.top + a.height / 2)) + 'px) rotate(260deg) scale(.65)';
+        fly.style.opacity = '0.25';
+      });
+      setTimeout(function () { fly.remove(); }, document.body.classList.contains('calm') ? 80 : 720);
+    }
+    renderCount(false);
+    countFb.textContent = 'Muffin caught it! Crunch, crunch. Tail wags!';
+    setTimeout(function () { muffinCatch(muffin); }, document.body.classList.contains('calm') ? 30 : 560);
+    awardSticker('treat', muffin);
+  }
+  var tossBtn = document.getElementById('count-toss');
+  if (tossBtn) tossBtn.addEventListener('click', function () { tossOneTreat(tossBtn); });
+  var treatStage = document.getElementById('treat-stage');
+  if (treatStage) {
+    treatStage.addEventListener('dragover', function (e) { e.preventDefault(); });
+    treatStage.addEventListener('drop', function (e) {
+      e.preventDefault();
+      if (e.dataTransfer && e.dataTransfer.getData('text/plain') === 'treat') tossOneTreat(null);
+    });
+  }
   // --- Feed Muffin: she gobbles the treats one by one ---
   document.getElementById('count-feed').addEventListener('click', function () {
     if (countBusy) return;
@@ -2171,6 +2649,8 @@
       if (treats.length === 0) {
         count = 0; countBusy = false; renderCount(false);
         countFb.textContent = 'Yum! Muffin ate ' + total + (total === 1 ? ' treat!' : ' treats!');
+        muffinCatch(document.getElementById('treat-muffin'));
+        awardSticker('treat', document.getElementById('treat-muffin'));
         playAudio(AUDIO.feedYum);
         return;
       }
@@ -2202,15 +2682,39 @@
     'Big belly breath in… and slow breath out.': 'images/muffin-corner/wiggle-breath.webp'
   };
   var wigglePic = document.getElementById('wiggle-pic');
+  var wiggleCountTimer = null;
   function showWigglePic(move) {
     if (!wigglePic) return;
     var src = wigglePics[move];
     if (!src) return;
     wigglePic.src = src;
-    wigglePic.classList.add('show');
-    wigglePic.classList.remove('pop');
+    wigglePic.alt = 'Muffin doing this move: ' + move;
+    wigglePic.className = 'wiggle-pic show';
+    var moveClass = {
+      'Stretch tall like a morning stretch.': 'move-stretch',
+      'Shake the wiggles out of your paws.': 'move-shake',
+      'Freeze! Hold still like a statue puppy.': 'move-freeze',
+      'March in place: left, right, left, right.': 'move-march',
+      'Soft tip-toes around the room.': 'move-tiptoe',
+      'Big belly breath in… and slow breath out.': 'move-breath'
+    }[move];
     void wigglePic.offsetWidth;
-    wigglePic.classList.add('pop');
+    if (moveClass) wigglePic.classList.add(moveClass);
+    var countEl = document.getElementById('wiggle-count');
+    if (wiggleCountTimer) clearInterval(wiggleCountTimer);
+    var left = 5;
+    if (countEl) countEl.textContent = 'Move with Muffin: ' + left;
+    wiggleCountTimer = setInterval(function () {
+      left--;
+      if (left <= 0) {
+        clearInterval(wiggleCountTimer);
+        wiggleCountTimer = null;
+        if (countEl) countEl.textContent = 'Great moving! Rest or pick another.';
+        awardSticker('wiggle', wigglePic);
+      } else if (countEl) {
+        countEl.textContent = 'Move with Muffin: ' + left;
+      }
+    }, 1000);
   }
   var wiggleMoves = Array.prototype.slice.call(document.querySelectorAll('.wiggle-btn[data-move]'));
   wiggleMoves.forEach(function (btn) {
@@ -2289,11 +2793,13 @@
       }[feelName];
       if (feelPic && feelSrc) {
         feelPic.src = feelSrc;
+        feelPic.alt = 'Muffin feeling ' + feelName.toLowerCase();
         feelPic.classList.add('show');
         feelPic.classList.remove('pop');
         void feelPic.offsetWidth;
         feelPic.classList.add('pop');
       }
+      awardSticker('feeling', btn);
       var key = feelAudio[feel];
       if (key) playAudio(AUDIO[key]);
     });
@@ -2321,6 +2827,7 @@
     storyBox.innerHTML = '<span class="who">' + s.who + ':</span> ' + s.text;
     if (storyPic && storyPics[idx]) {
       storyPic.src = storyPics[idx];
+      storyPic.alt = 'Picture for ' + s.title;
       storyPic.classList.add('show');
       storyPic.classList.remove('pop');
       void storyPic.offsetWidth;
@@ -2333,6 +2840,7 @@
     });
   }
   function playStory(idx) {
+    awardSticker('story', storyPic || storyBox);
     var storySrc = AUDIO['story' + idx];
     playAudio(AUDIO['storyTitle' + idx]);
     var titleAudio = currentAudio;
