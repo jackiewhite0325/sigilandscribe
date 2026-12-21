@@ -18,7 +18,29 @@
   <meta property="og:title" content="Muffin's Gift Shop | Sigil and Scribe">
   <meta property="og:description" content="書籍、日記本、計畫本和從免費到 $10 的列印品，還有我們用心挑選的「我們喜歡的好物」，都在 Sigil and Scribe。">
   <meta property="og:image" content="https://sigilandscribe.net/images/site/social-share-new.jpg">
-  <link rel="canonical" href="https://sigilandscribe.net/gift-shop.html">  <link rel="stylesheet" href="house.css?v=12">
+  <link rel="canonical" href="https://sigilandscribe.net/gift-shop.html">  <link rel="stylesheet" href="house.css?v=13">
+<style id="gift-shop-clickability-fix">
+/* Late page layer: house.css main-link color must never wash out shop buttons. */
+main a.button,main a.sc-btn{position:relative;z-index:3;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:rgba(183,122,31,.25);display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:13px 20px;background:var(--gold-deep)!important;color:var(--button-text)!important;font-size:1.05rem;font-weight:900;line-height:1.2;text-decoration:none!important;cursor:pointer}
+main a.button:hover,main a.button:focus-visible,main a.sc-btn:hover,main a.sc-btn:focus-visible{background:var(--gold-deep)!important;color:var(--button-text)!important}
+.product,.love-card{position:relative}
+.product img,.love-card img{pointer-events:none}
+.product:has(>a.button:only-of-type)>a.button::after,.love-card:has(>a.button:only-of-type)>a.button::after{content:"";position:absolute;inset:0;z-index:1}
+.product p:has(>a[href*="peek-inside"]){position:relative;z-index:4;margin-top:8px!important}
+.product p>a[href*="peek-inside"]{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;color:var(--gold-deep);font-weight:900;text-decoration:underline;text-underline-offset:3px;touch-action:manipulation}
+.product .price{align-self:flex-start;display:inline-block;margin:10px 0 18px;padding:7px 12px;background:var(--paper-soft);border:2px solid var(--line);border-radius:999px;color:var(--walnut-deep)!important;font-size:1.35rem;font-weight:900;line-height:1.25;letter-spacing:.01em}
+.bh-card{background:#fffdf7!important;color:#38220f!important}
+.bh-card h3{color:#38220f!important;font-size:2rem!important;font-weight:900}
+.bh-card p{color:#4a3423!important;font-size:1.02rem}
+a.bh-card{cursor:pointer;touch-action:manipulation}
+a.bh-card:hover,a.bh-card:focus-visible{background:#fff3d6!important;border-color:#b77a1f!important}
+.bh-pills a{min-height:52px;font-size:1rem;touch-action:manipulation}
+.carousel-row,.love-row{touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
+.carousel-nav button,.love-nav button{min-width:52px;min-height:52px;touch-action:manipulation;cursor:pointer}
+.product>a.button,.love-card>a.button{position:static;transform:none}.product>a.button:hover,.love-card>a.button:hover{transform:none}
+@media(max-width:600px){main a.button,main a.sc-btn{width:100%;font-size:1.08rem}.product .price{font-size:1.42rem}}
+</style>
+
   <style>
     :root {
       color-scheme: light dark;
