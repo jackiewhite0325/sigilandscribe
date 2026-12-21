@@ -5,6 +5,12 @@
  * All tools free. No paywall.
  */
 
+
+// Safe storage: private or blocked-storage browsers keep working for the session.
+function safeGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function safeSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function safeRemove(k){try{localStorage.removeItem(k);}catch(e){}}
+
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => document.querySelectorAll(sel);
 
@@ -35,7 +41,7 @@ function uid() {
 
 function loadProjects() {
   try {
-    const raw = localStorage.getItem(PROJECTS_KEY);
+    const raw = safeGet(PROJECTS_KEY);
     return raw ? JSON.parse(raw) : [];
   } catch {
     return [];
@@ -44,7 +50,7 @@ function loadProjects() {
 
 function saveProjects(list) {
   try {
-    localStorage.setItem(PROJECTS_KEY, JSON.stringify(list));
+    safeSet(PROJECTS_KEY, JSON.stringify(list));
   } catch (e) {
     setStatus("Save failed", "saving");
     console.error(e);
@@ -52,11 +58,11 @@ function saveProjects(list) {
 }
 
 function getCurrentProjectId() {
-  return localStorage.getItem(CURRENT_PROJECT_KEY) || null;
+  return safeGet(CURRENT_PROJECT_KEY) || null;
 }
 
 function setCurrentProjectId(id) {
-  localStorage.setItem(CURRENT_PROJECT_KEY, id);
+  safeSet(CURRENT_PROJECT_KEY, id);
 }
 
 /** Namespaced key for the active project */
@@ -70,7 +76,7 @@ function ensureProjectsMigrated() {
   let current = getCurrentProjectId();
 
   // Migrate legacy (un-namespaced) data into a default project
-  const hasLegacy = MODULE_KEYS.some((k) => localStorage.getItem(k) != null);
+  const hasLegacy = MODULE_KEYS.some((k) => safeGet(k) != null);
 
   if (projects.length === 0) {
     const id = uid();
@@ -82,10 +88,10 @@ function ensureProjectsMigrated() {
 
     if (hasLegacy) {
       MODULE_KEYS.forEach((k) => {
-        const val = localStorage.getItem(k);
+        const val = safeGet(k);
         if (val != null) {
-          localStorage.setItem(`${k}::${id}`, val);
-          // keep legacy key for safety; optional: localStorage.removeItem(k);
+          safeSet(`${k}::${id}`, val);
+          // keep legacy key for safety; optional: safeRemove(k);
         }
       });
     }
@@ -131,7 +137,7 @@ function deleteProject(id) {
   if (!confirm("Delete this project and all its data? This cannot be undone.")) return false;
 
   // Remove namespaced data
-  MODULE_KEYS.forEach((k) => localStorage.removeItem(`${k}::${id}`));
+  MODULE_KEYS.forEach((k) => safeRemove(`${k}::${id}`));
   projects = projects.filter((p) => p.id !== id);
   saveProjects(projects);
 
@@ -155,7 +161,7 @@ function isProUnlocked() {
 
 function unlockPro() {
   try {
-    localStorage.setItem(PRO_UNLOCK_KEY, "1");
+    safeSet(PRO_UNLOCK_KEY, "1");
   } catch (_) {}
 }
 
@@ -296,7 +302,7 @@ function collectProjectBackup() {
   const project = getCurrentProject();
   const data = {};
   MODULE_KEYS.forEach((k) => {
-    const raw = localStorage.getItem(sk(k));
+    const raw = safeGet(sk(k));
     if (raw != null) {
       try {
         data[k] = JSON.parse(raw);
@@ -396,9 +402,9 @@ function applyProjectBackup(backup, { asNewProject = false } = {}) {
 
   MODULE_KEYS.forEach((k) => {
     if (payload[k] == null) {
-      localStorage.removeItem(sk(k));
+      safeRemove(sk(k));
     } else {
-      localStorage.setItem(sk(k), JSON.stringify(payload[k]));
+      safeSet(sk(k), JSON.stringify(payload[k]));
     }
   });
 
@@ -504,7 +510,7 @@ function renderProjectSwitcher() {
 // ============================================================
 function getProjectMeta() {
   try {
-    const raw = localStorage.getItem(sk("author-os-metadata-vault"));
+    const raw = safeGet(sk("author-os-metadata-vault"));
     return raw ? JSON.parse(raw) : null;
   } catch {
     return null;
@@ -730,7 +736,7 @@ let calendarSelectedDate = null;
 
 function loadChecklistDates() {
   try {
-    const raw = localStorage.getItem(sk(CHECKLIST_DATES_KEY));
+    const raw = safeGet(sk(CHECKLIST_DATES_KEY));
     return raw ? JSON.parse(raw) : {};
   } catch {
     return {};
@@ -739,7 +745,7 @@ function loadChecklistDates() {
 
 function saveChecklistDates(dates) {
   try {
-    localStorage.setItem(sk(CHECKLIST_DATES_KEY), JSON.stringify(dates));
+    safeSet(sk(CHECKLIST_DATES_KEY), JSON.stringify(dates));
   } catch (e) {
     console.error(e);
   }
@@ -948,7 +954,7 @@ function initNavGroups() {
     const id = group.dataset.group;
     const header = group.querySelector(".nav-group-header");
     if (!header) return;
-    const stored = localStorage.getItem(`author-os-nav-group-${id}`);
+    const stored = safeGet(`author-os-nav-group-${id}`);
     const open = stored === null ? true : stored === "open";
 
     group.classList.toggle("open", open);
@@ -957,7 +963,7 @@ function initNavGroups() {
     header.addEventListener("click", () => {
       const isOpen = group.classList.toggle("open");
       header.setAttribute("aria-expanded", String(isOpen));
-      localStorage.setItem(`author-os-nav-group-${id}`, isOpen ? "open" : "closed");
+      safeSet(`author-os-nav-group-${id}`, isOpen ? "open" : "closed");
     });
   });
 }
@@ -1102,7 +1108,7 @@ const CHECKLIST_DATA = [
 
 function loadChecklistState() {
   try {
-    const raw = localStorage.getItem(sk(CHECKLIST_KEY));
+    const raw = safeGet(sk(CHECKLIST_KEY));
     return raw ? JSON.parse(raw) : {};
   } catch {
     return {};
@@ -1111,7 +1117,7 @@ function loadChecklistState() {
 
 function saveChecklistState(state) {
   try {
-    localStorage.setItem(sk(CHECKLIST_KEY), JSON.stringify(state));
+    safeSet(sk(CHECKLIST_KEY), JSON.stringify(state));
     setStatus("Checklist saved", "saved");
   } catch (e) {
     setStatus("Save failed", "saving");
@@ -1232,7 +1238,7 @@ function updateProgress() {
 
 function resetChecklist() {
   if (!confirm("Reset the entire checklist? All progress will be lost.")) return;
-  localStorage.removeItem(sk(CHECKLIST_KEY));
+  safeRemove(sk(CHECKLIST_KEY));
   renderChecklist();
   setStatus("Checklist reset", "saved");
 }
@@ -1304,7 +1310,7 @@ function setFormData(data) {
 
 function saveMetadata() {
   try {
-    localStorage.setItem(sk(META_KEY), JSON.stringify(getFormData()));
+    safeSet(sk(META_KEY), JSON.stringify(getFormData()));
     setStatus("Metadata saved · " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }), "saved");
     updateProjectTitles(); // cross-link: show title in all module headers
     return true;
@@ -1317,7 +1323,7 @@ function saveMetadata() {
 
 function loadMetadata() {
   try {
-    const raw = localStorage.getItem(sk(META_KEY));
+    const raw = safeGet(sk(META_KEY));
     return raw ? JSON.parse(raw) : null;
   } catch {
     return null;
@@ -1327,7 +1333,7 @@ function loadMetadata() {
 function clearMetadata() {
   if (!confirm("Clear all metadata fields? This cannot be undone.")) return;
   form()?.reset();
-  localStorage.removeItem(sk(META_KEY));
+  safeRemove(sk(META_KEY));
   setStatus("Metadata cleared", "saved");
 }
 
@@ -1376,7 +1382,7 @@ function initFormWizard(formEl, { storageKey, toggleBtn, encouragements = [], on
 
   const footer = formEl.querySelector(".form-footer");
   const modeKey = `${storageKey}-mode`;
-  let mode = localStorage.getItem(modeKey) || (window.innerWidth <= 640 ? "guided" : "full");
+  let mode = safeGet(modeKey) || (window.innerWidth <= 640 ? "guided" : "full");
   let step = 0;
 
   const nav = document.createElement("div");
@@ -1446,7 +1452,7 @@ function initFormWizard(formEl, { storageKey, toggleBtn, encouragements = [], on
       // Last step: save, then drop into full-form view so they can review everything at once.
       if (typeof onFinish === "function") onFinish();
       mode = "full";
-      localStorage.setItem(modeKey, mode);
+      safeSet(modeKey, mode);
       step = 0;
       render();
       formEl.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1463,7 +1469,7 @@ function initFormWizard(formEl, { storageKey, toggleBtn, encouragements = [], on
 
   toggleBtn?.addEventListener("click", () => {
     mode = mode === "guided" ? "full" : "guided";
-    localStorage.setItem(modeKey, mode);
+    safeSet(modeKey, mode);
     step = 0;
     render();
     formEl.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1562,7 +1568,7 @@ function setQData(data) {
 
 function saveQuestionnaire() {
   try {
-    localStorage.setItem(sk(Q_KEY), JSON.stringify(getQData()));
+    safeSet(sk(Q_KEY), JSON.stringify(getQData()));
     setStatus("Questionnaire saved · " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }), "saved");
     renderPlanningContext($("#planningQContext"));
     applyQuestionnaireAutoChecks();
@@ -1576,7 +1582,7 @@ function saveQuestionnaire() {
 
 function loadQuestionnaire() {
   try {
-    const raw = localStorage.getItem(sk(Q_KEY));
+    const raw = safeGet(sk(Q_KEY));
     return raw ? JSON.parse(raw) : null;
   } catch {
     return null;
@@ -1586,7 +1592,7 @@ function loadQuestionnaire() {
 function clearQuestionnaire() {
   if (!confirm("Clear all questionnaire answers?")) return;
   $("#questionnaireForm")?.reset();
-  localStorage.removeItem(sk(Q_KEY));
+  safeRemove(sk(Q_KEY));
   setStatus("Questionnaire cleared", "saved");
 }
 
@@ -1692,7 +1698,7 @@ const STATUS_LABELS = {
 
 function loadAssets() {
   try {
-    const raw = localStorage.getItem(sk(ASSETS_KEY));
+    const raw = safeGet(sk(ASSETS_KEY));
     return raw ? JSON.parse(raw) : [];
   } catch {
     return [];
@@ -1701,7 +1707,7 @@ function loadAssets() {
 
 function saveAssets(list) {
   try {
-    localStorage.setItem(sk(ASSETS_KEY), JSON.stringify(list));
+    safeSet(sk(ASSETS_KEY), JSON.stringify(list));
     setStatus("Assets saved", "saved");
   } catch (e) {
     setStatus("Save failed", "saving");
@@ -1996,7 +2002,7 @@ const SALES_PLATFORM_LABELS = {
 
 function loadSales() {
   try {
-    const raw = localStorage.getItem(sk(SALES_KEY));
+    const raw = safeGet(sk(SALES_KEY));
     return raw ? JSON.parse(raw) : [];
   } catch {
     return [];
@@ -2005,7 +2011,7 @@ function loadSales() {
 
 function saveSales(list) {
   try {
-    localStorage.setItem(sk(SALES_KEY), JSON.stringify(list));
+    safeSet(sk(SALES_KEY), JSON.stringify(list));
     setStatus("Sales saved", "saved");
   } catch (e) {
     setStatus("Save failed", "saving");
@@ -2232,7 +2238,7 @@ const DIST_STATUS_LABELS = {
 
 function loadDistribution() {
   try {
-    const raw = localStorage.getItem(sk(DIST_KEY));
+    const raw = safeGet(sk(DIST_KEY));
     return raw ? JSON.parse(raw) : [];
   } catch {
     return [];
@@ -2241,7 +2247,7 @@ function loadDistribution() {
 
 function saveDistribution(list) {
   try {
-    localStorage.setItem(sk(DIST_KEY), JSON.stringify(list));
+    safeSet(sk(DIST_KEY), JSON.stringify(list));
     setStatus("Distribution saved", "saved");
   } catch (e) {
     setStatus("Save failed", "saving");
@@ -2430,7 +2436,7 @@ const ADS_PLATFORM_LABELS = {
 
 function loadAds() {
   try {
-    const raw = localStorage.getItem(sk(ADS_KEY));
+    const raw = safeGet(sk(ADS_KEY));
     return raw ? JSON.parse(raw) : [];
   } catch {
     return [];
@@ -2439,7 +2445,7 @@ function loadAds() {
 
 function saveAds(list) {
   try {
-    localStorage.setItem(sk(ADS_KEY), JSON.stringify(list));
+    safeSet(sk(ADS_KEY), JSON.stringify(list));
     setStatus("Ad spend saved", "saved");
   } catch (e) {
     setStatus("Save failed", "saving");
@@ -2448,19 +2454,19 @@ function saveAds(list) {
 }
 
 function getRoiToggle() {
-  return localStorage.getItem(sk(ADS_ROI_TOGGLE_KEY)) === "on";
+  return safeGet(sk(ADS_ROI_TOGGLE_KEY)) === "on";
 }
 
 function setRoiToggle(on) {
-  localStorage.setItem(sk(ADS_ROI_TOGGLE_KEY), on ? "on" : "off");
+  safeSet(sk(ADS_ROI_TOGGLE_KEY), on ? "on" : "off");
 }
 
 function roiExplainerSeen() {
-  return localStorage.getItem(sk(ADS_ROI_EXPLAINED_KEY)) === "1";
+  return safeGet(sk(ADS_ROI_EXPLAINED_KEY)) === "1";
 }
 
 function markRoiExplainerSeen() {
-  localStorage.setItem(sk(ADS_ROI_EXPLAINED_KEY), "1");
+  safeSet(sk(ADS_ROI_EXPLAINED_KEY), "1");
 }
 
 // Formats a spend/attributed ratio, or a dash on partial data — never a zero or an assumed value.
@@ -2597,7 +2603,7 @@ function initAds() {
   // Quick add
   const qaPlatform = $("#qaAdPlatform");
   if (qaPlatform) {
-    const lastPlatform = localStorage.getItem(sk(ADS_LAST_PLATFORM_KEY));
+    const lastPlatform = safeGet(sk(ADS_LAST_PLATFORM_KEY));
     if (lastPlatform) qaPlatform.value = lastPlatform;
   }
 
@@ -2607,7 +2613,7 @@ function initAds() {
     const attributed = $("#qaAdAttributed").value;
     if (spend === "" && attributed === "") return; // nothing to log
 
-    localStorage.setItem(sk(ADS_LAST_PLATFORM_KEY), platform);
+    safeSet(sk(ADS_LAST_PLATFORM_KEY), platform);
 
     const list = loadAds();
     const now = new Date().toISOString();
@@ -2713,7 +2719,7 @@ const EDIT_STATUS_LABELS = {
 
 function loadEditing() {
   try {
-    const raw = localStorage.getItem(sk(EDITING_KEY));
+    const raw = safeGet(sk(EDITING_KEY));
     return raw ? JSON.parse(raw) : [];
   } catch {
     return [];
@@ -2722,7 +2728,7 @@ function loadEditing() {
 
 function saveEditing(list) {
   try {
-    localStorage.setItem(sk(EDITING_KEY), JSON.stringify(list));
+    safeSet(sk(EDITING_KEY), JSON.stringify(list));
     setStatus("Editing vendors saved", "saved");
   } catch (e) {
     setStatus("Save failed", "saving");
@@ -2911,7 +2917,7 @@ const PROMO_STATUS_LABELS = {
 
 function loadPromo() {
   try {
-    const raw = localStorage.getItem(sk(PROMO_KEY));
+    const raw = safeGet(sk(PROMO_KEY));
     return raw ? JSON.parse(raw) : [];
   } catch {
     return [];
@@ -2920,7 +2926,7 @@ function loadPromo() {
 
 function savePromo(list) {
   try {
-    localStorage.setItem(sk(PROMO_KEY), JSON.stringify(list));
+    safeSet(sk(PROMO_KEY), JSON.stringify(list));
     setStatus("Promo submissions saved", "saved");
   } catch (e) {
     setStatus("Save failed", "saving");
@@ -3115,7 +3121,7 @@ const ARC_PLATFORM_LABELS = {
 
 function loadArcs() {
   try {
-    const raw = localStorage.getItem(sk(ARCS_KEY));
+    const raw = safeGet(sk(ARCS_KEY));
     return raw ? JSON.parse(raw) : [];
   } catch {
     return [];
@@ -3124,7 +3130,7 @@ function loadArcs() {
 
 function saveArcs(list) {
   try {
-    localStorage.setItem(sk(ARCS_KEY), JSON.stringify(list));
+    safeSet(sk(ARCS_KEY), JSON.stringify(list));
     setStatus("ARCs saved", "saved");
   } catch (e) {
     setStatus("Save failed", "saving");
@@ -3364,7 +3370,7 @@ const REVIEW_PLATFORM_LABELS = {
 
 function loadReviews() {
   try {
-    const raw = localStorage.getItem(sk(REVIEWS_KEY));
+    const raw = safeGet(sk(REVIEWS_KEY));
     return raw ? JSON.parse(raw) : [];
   } catch {
     return [];
@@ -3373,7 +3379,7 @@ function loadReviews() {
 
 function saveReviews(list) {
   try {
-    localStorage.setItem(sk(REVIEWS_KEY), JSON.stringify(list));
+    safeSet(sk(REVIEWS_KEY), JSON.stringify(list));
     setStatus("Reviews saved", "saved");
   } catch (e) {
     setStatus("Save failed", "saving");
