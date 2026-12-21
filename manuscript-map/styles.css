@@ -7,9 +7,9 @@
   --border-focus: #5b8def;
   --text: #e8eaed;
   --text-muted: #9aa3b2;
-  --text-dim: #6b7280;
-  --accent: #5b8def;
-  --accent-hover: #4a7de0;
+  --text-dim: #a7b0bf;
+  --accent: #2456b8;
+  --accent-hover: #1d489c;
   --accent-soft: rgba(91, 141, 239, 0.12);
   --danger: #e05c5c;
   --danger-soft: rgba(224, 92, 92, 0.12);
@@ -1956,3 +1956,9 @@ form.wizard-mode > section.card {
 .house-nav-links a:hover {
   color: var(--accent);
 }
+/* Button readability safety layer (2026-12-21) */
+button,input[type="button"],input[type="submit"],.btn,.filter-chip,.menu-btn{min-height:44px;pointer-events:auto!important;touch-action:manipulation;cursor:pointer}
+.btn-primary{background:#2456b8!important;color:#ffffff!important}
+.btn-primary:hover{background:#1d489c!important;color:#ffffff!important}
+.price-input,.modal-pro-price{color:#ffffff!important;font-weight:800}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #8fb4ff!important;outline-offset:3px!important}
