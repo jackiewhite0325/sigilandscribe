@@ -29,7 +29,50 @@
     .doors a.ghost { background:transparent; color:var(--walnut); border-color:var(--sage-deep); }
     footer { text-align:center; padding:24px; color:var(--walnut); opacity:.8; font-size:.9rem; }
   </style>
-</head>
+<style id="button-readability-safety">
+/* Site-wide button, card, and price readability safety layer (2026-12-21).
+   Inline page styles load in different orders, and dark-mode variables can
+   flip gold/walnut light under white text. These rules keep every action
+   visibly clickable and readable in light and dark mode. */
+a.button,a.btn,a[class*="btn"],button[class*="btn"],a.door-card,a.bh-card,a.tool-card,a.play-card,a.card,a.book-card,a.gallery-card,a.note-card,a.preview-link,.bh-pills a,.bh-pills button,.filter-chip,.age-pill,.link-chip,.chip,button,input[type="button"],input[type="submit"],input[type="reset"],summary{
+  pointer-events:auto!important;touch-action:manipulation;
+}
+button:not(:disabled),input[type="button"],input[type="submit"],input[type="reset"],a.button,a.btn,a[class*="btn"],.bh-pills a,.bh-pills button,.filter-chip,.age-pill,.link-chip{
+  min-height:44px;cursor:pointer;
+}
+a.button:not(.button-secondary):not(.button-outline),a.btn:not(.btn-ghost):not(.btn-secondary):not(.ghost),button.btn:not(.btn-ghost):not(.btn-secondary):not(.ghost),.btn-primary,.button-primary,.sc-btn:not(.sc-btn-secondary),.buy-btn:not(.ghost),.big-btn,.pull,.start-btn,.restart-btn,.reveal-btn,.check-btn,.contribute-btn,.mode-btn[aria-pressed="true"],.puzzle-tab[aria-selected="true"],.filter-chip[aria-pressed="true"],.chip[aria-pressed="true"],.quest-tab[aria-selected="true"]{
+  background:#5f3a12!important;color:#fffaf0!important;border-color:#3f270c!important;text-decoration:none!important;
+}
+a.button:not(.button-secondary):not(.button-outline):hover,a.btn:not(.btn-ghost):not(.btn-secondary):not(.ghost):hover,button.btn:not(.btn-ghost):not(.btn-secondary):not(.ghost):hover,.btn-primary:hover,.button-primary:hover,.buy-btn:not(.ghost):hover,.big-btn:hover,.start-btn:hover,.restart-btn:hover,.reveal-btn:hover,.check-btn:hover{
+  background:#472b0d!important;color:#fffaf0!important;
+}
+.btn-ghost,.btn-secondary,.button-secondary,.button-outline,.sc-btn-secondary,.buy-btn.ghost,.btn.ghost,.bh-pills a,.bh-pills button,.filter-chip:not([aria-pressed="true"]),.age-pill,.link-chip{
+  background:#fffdf7!important;color:#38220f!important;border-color:#8a6a2f!important;text-decoration:none!important;
+}
+.btn-ghost:hover,.btn-secondary:hover,.button-secondary:hover,.button-outline:hover,.sc-btn-secondary:hover,.buy-btn.ghost:hover,.btn.ghost:hover,.bh-pills a:hover,.filter-chip:not([aria-pressed="true"]):hover{
+  background:#fff3d6!important;color:#38220f!important;
+}
+.bh-card,.door-card,.tool-card,.play-card,.foyer a.card,.shelf-card,.note-card,.spotlight,.gallery-card,.preview-row figure{
+  background:#fffdf7!important;color:#38220f!important;
+}
+.bh-card h1,.bh-card h2,.bh-card h3,.bh-card p,.door-card h1,.door-card h2,.door-card h3,.door-card p,.tool-card h2,.tool-card p,.play-card h2,.play-card p,.shelf-card h2,.shelf-card h3,.shelf-card p,.note-card h2,.note-card h3,.note-card p,.spotlight h2,.spotlight h3,.spotlight p,.gallery-card h2,.gallery-card h3,.gallery-card p{
+  color:#38220f!important;
+}
+.bh-price,.price,.product-price,.book-price{
+  color:#38220f!important;font-size:1.18rem!important;font-weight:900!important;line-height:1.35!important;
+}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
+  outline:3px solid #b77a1f!important;outline-offset:3px!important;
+}
+@media (prefers-color-scheme:dark){
+  .bh-card,.door-card,.tool-card,.play-card,.foyer a.card,.shelf-card,.note-card,.spotlight,.gallery-card,.preview-row figure{background:#fffdf7!important;color:#38220f!important}
+  .house-nav{background:#241b17!important;border-color:#70573e!important}
+  .house-nav .brand,.house-nav .nav-links a{color:#f7ead0!important}
+  .house-nav .nav-toggle{color:#f7ead0!important;border-color:#a98a68!important;background:#31241d!important}
+  .house-nav .nav-links{background:#31241d!important;border-color:#70573e!important}
+  .lang-menu summary{color:#f7ead0!important}
+}
+</style></head>
 <body>
   <nav class="house-nav" aria-label="Primary">
     <div class="nav-inner"><a class="brand" href="../index.html">Sigil <span>&amp;</span> Scribe</a></div>
