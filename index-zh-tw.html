@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Sigil and Scribe | Books, Play, and Tools for Every Age">
   <meta name="twitter:description" content="一個安放完整自我的地方。書籍、安靜的音訊和免費的作者工具。">
-  <meta name="twitter:image" content="https://sigilandscribe.net/images/site/social-share-new.jpg">  <link rel="stylesheet" href="house.css?v=10">  <style>
+  <meta name="twitter:image" content="https://sigilandscribe.net/images/site/social-share-new.jpg">  <link rel="stylesheet" href="house.css?v=12">  <style>
     .whimsy-home .foyer { font-family: 'Nunito', system-ui, sans-serif; }
     .whimsy-home .foyer h1,
     .whimsy-home .card-title { font-family: 'Fraunces', 'Playfair Display', Georgia, serif; }
@@ -106,9 +106,9 @@
       <h2 style="font-family:Fraunces,Georgia,serif;margin:0 0 10px;">訂閱電子報</h2>
       <p style="font-family:Nunito,system-ui,sans-serif;margin:0 0 16px;color:#5b5347;">新書、新的遊樂區，以及小屋裡的悄悄話。每月一封，不寄垃圾信。</p>
       <p style="margin:0;">
-        <a href="https://sigil-and-scribe.kit.com/d0dcda3bf2" target="_blank" rel="noopener" style="display:inline-block;background:#5a3827;color:#fbf6e9;padding:12px 28px;border-radius:10px;text-decoration:none;font-family:Nunito,system-ui,sans-serif;font-weight:600;">訂閱電子報</a>
+        <a href="https://sigil-and-scribe.kit.com/d0dcda3bf2" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#5a3827;color:#fbf6e9;padding:12px 28px;border-radius:10px;text-decoration:none;font-family:Nunito,system-ui,sans-serif;font-weight:600;">訂閱電子報</a>
       </p>
-      <p style="margin:12px 0 0;font-size:14px;"><a href="https://sigil-and-scribe.kit.com/0ae0deb218" target="_blank" rel="noopener" style="color:#5a3827;">或者訂閱給孩子的 Muffin 信箱</a></p>
+      <p style="margin:12px 0 0;font-size:14px;"><a href="https://sigil-and-scribe.kit.com/0ae0deb218" target="_blank" rel="noopener noreferrer" style="color:#5a3827;">或者訂閱給孩子的 Muffin 信箱</a></p>
     </section>
 
     <section class="st-jude-badge">
@@ -163,8 +163,8 @@
         <div class="footer-col">
           <h3>Newsletter</h3>
           <ul>
-            <li><a href="https://sigil-and-scribe.kit.com/0ae0deb218" target="_blank" rel="noopener">Muffin's Mailbox</a></li>
-            <li><a href="https://sigil-and-scribe.kit.com/d0dcda3bf2" target="_blank" rel="noopener">Sigil and Scribe Newsletter</a></li>
+            <li><a href="https://sigil-and-scribe.kit.com/0ae0deb218" target="_blank" rel="noopener noreferrer">Muffin's Mailbox</a></li>
+            <li><a href="https://sigil-and-scribe.kit.com/d0dcda3bf2" target="_blank" rel="noopener noreferrer">Sigil and Scribe Newsletter</a></li>
           </ul>
         </div>
       </div>
@@ -187,15 +187,18 @@
   </div>
 </div>
 <script>
+  function safeGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  function safeSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+  function safeRemove(k){try{localStorage.removeItem(k);}catch(e){}}
 (function() {
-  if (localStorage.getItem('cookie-consent')) return;
+  if (safeGet('cookie-consent')) return;
   document.getElementById('cookie-banner').style.display = 'block';
   window.acceptCookies = function() {
-    localStorage.setItem('cookie-consent', 'accepted');
+    safeSet('cookie-consent', 'accepted');
     document.getElementById('cookie-banner').style.display = 'none';
   };
   window.declineCookies = function() {
-    localStorage.setItem('cookie-consent', 'declined');
+    safeSet('cookie-consent', 'declined');
     document.getElementById('cookie-banner').style.display = 'none';
   };
 })();
