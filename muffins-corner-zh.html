@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-Hans">
 <head>
 <meta charset="UTF-8">
 <link rel="alternate" hreflang="en" href="https://sigilandscribe.net/muffins-corner.html" />
@@ -9,14 +9,15 @@
 <link rel="alternate" hreflang="x-default" href="https://sigilandscribe.net/muffins-corner.html" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Muffin 的小角落，3 至 7 岁免费游戏和故事 | Sigil and Scribe</title>
-<meta name="description" content="Muffin 的小角落是 Sigil and Scribe 为 3 至 7 岁儿童准备的免费游戏房：字母、数数、感受、故事和温柔的小游戏。">
+  <meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Muffin 的小角落是为 3 至 7 岁小朋友准备的免费游戏学习室，有游戏、故事、拼图、歌曲和涂色，里面没有账号、没有表格、也没有购物。">
 <link rel="canonical" href="https://sigilandscribe.net/muffins-corner.html">
 <link rel="icon" href="images/site/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="muffins-corner.webmanifest">
   <meta name="theme-color" content="#8a5a2b">
   <link rel="apple-touch-icon" href="images/muffin-corner/muffin-world-icon-192.png">
-<meta property="og:title" content="Muffin 的小角落，3 至 7 岁免费游戏和故事 | Sigil and Scribe">
-<meta property="og:description" content="Muffin 的小角落是 Sigil and Scribe 为 3 至 7 岁儿童准备的免费游戏房：字母、数数、感受、故事和温柔的小游戏。">
+<meta property="og:title" content="Muffin 的小角落 | 3 至 7 岁">
+<meta property="og:description" content="来看看 Muffin。为小朋友准备的免费启蒙游戏。3 至 7 岁。">
 <meta property="og:url" content="https://sigilandscribe.net/muffins-corner.html">
 <meta property="og:image" content="https://sigilandscribe.net/images/muffin-corner/muffin-hero.webp">
 <link rel="stylesheet" href="book.css?v=2">
@@ -777,22 +778,97 @@
     -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
   .body-zone { animation: zoneInvite 2.2s ease-in-out infinite; }
   @keyframes zoneInvite { 0%,100% { box-shadow: 0 0 0 0 rgba(232,184,74,0.55); } 50% { box-shadow: 0 0 0 10px rgba(232,184,74,0); } }
-  body.mc-calm .body-zone { animation: none; }
+  body.calm .body-zone { animation: none; }
+
+  /* --- 2026-12-20 modernize: playroom, not a document --- */
+  .corner { padding-top: 14px; }
+  .hero { padding: 16px 16px 18px; margin-bottom: 18px; }
+  .hero-photo { width: min(190px, 48vw); }
+  .world-scene { min-width: 680px; }
+  .place-btn { min-width: 88px; min-height: 88px; }
+  .place-btn img { width: 62px; height: 62px; }
+  .room { padding-top: 10px; }
+  .room-top { position: sticky; top: 0; z-index: 20; background: var(--mc-cream); padding: 8px 0 10px; }
+  .room-back { min-height: 58px; font-size: 1.08rem; box-shadow: 0 6px 18px rgba(107,74,52,.16); }
+  .room-art { max-height: 158px; }
+  .tap-first { animation: tapFirst 1.6s ease-in-out 3; }
+  @keyframes tapFirst { 0%,100% { box-shadow: 0 0 0 0 rgba(232,184,74,.0); } 50% { box-shadow: 0 0 0 9px rgba(232,184,74,.45); } }
+  body.calm .tap-first { animation: none; outline: 4px solid var(--mc-sun); outline-offset: 3px; }
+  .grownup-gate-wrap { text-align: center; margin-top: 12px; }
+  .grownup-gate { position: relative; overflow: hidden; font-family: system-ui,sans-serif; font-weight: 700; min-height: 52px; padding: 10px 20px; border-radius: 999px; border: 2px dashed var(--mc-amber-deep); background: #fff; color: var(--mc-muted); cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .grownup-gate .gate-fill { position: absolute; inset: 0; width: 0; background: rgba(232,184,74,.45); pointer-events: none; }
+  .grownup-gate .gate-label { position: relative; }
+  .grownup-panel { margin-top: 14px; border-top: 2px dashed var(--mc-amber); padding-top: 14px; }
+  .grownup-panel[hidden] { display: none; }
+  .grownup-links { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: center; margin-top: 14px; font-family: system-ui,sans-serif; font-weight: 700; }
+  .grownup-links a { color: var(--mc-amber-ink); min-height: 44px; display: inline-flex; align-items: center; }
+  .gated-out { display: none !important; }
+  .sticker-card { background: var(--mc-paper); border: 2px solid #e4dcc9; border-radius: 20px; padding: 18px 16px 20px; margin: 0 0 24px; text-align: center; box-shadow: 0 8px 24px rgba(107,74,52,.06); }
+  .sticker-card h2 { font-family: 'Playfair Display', Georgia, serif; margin: 0 0 6px; font-size: 1.45rem; }
+  .sticker-scene { position: relative; min-height: 190px; border-radius: 18px; overflow: hidden; border: 3px solid var(--mc-sage); background: linear-gradient(#bfe3f2 0 58%, #9fbf8a 58% 100%); margin: 12px 0; }
+  .sticker-scene .scene-sun { position: absolute; left: 16px; top: 12px; font-size: 2.4rem; }
+  .sticker-scene .scene-house { position: absolute; right: 14px; bottom: 34px; font-size: 3rem; }
+  .sticker-scene .scene-tree { position: absolute; left: 18px; bottom: 38px; font-size: 3rem; }
+  .scene-sticker { position: absolute; font-size: 2.5rem; filter: drop-shadow(0 3px 3px rgba(58,46,36,.25)); }
+  .sticker-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .sticker-btn { width: 76px; min-height: 76px; border-radius: 18px; border: 2px solid #e4dcc9; background: #fff; cursor: pointer; font-family: system-ui,sans-serif; font-weight: 700; color: var(--mc-muted); padding: 6px 4px; }
+  .sticker-btn .sticker-emoji { display: block; font-size: 1.9rem; line-height: 1.15; filter: grayscale(1); opacity: .28; }
+  .sticker-btn.earned { border-color: var(--mc-amber-deep); color: var(--mc-ink); background: #fdf6ec; }
+  .sticker-btn.earned .sticker-emoji { filter: none; opacity: 1; }
+  .sticker-btn.placed { box-shadow: 0 0 0 3px var(--mc-sage); }
+  .sparkle-layer { position: fixed; inset: 0; pointer-events: none; z-index: 400; overflow: hidden; }
+  .sparkle-bit { position: absolute; font-size: 1.5rem; animation: sparkleFly 1.15s ease-out forwards; }
+  @keyframes sparkleFly { 0% { transform: translate(-50%,-50%) scale(.5); opacity: 0; } 25% { opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.25) rotate(35deg); opacity: 0; } }
+  body.calm .sparkle-bit { animation: none; opacity: 1; }
+  .treat-stage { position: relative; display: flex; align-items: end; justify-content: center; gap: 18px; min-height: 132px; margin: 4px 0 8px; }
+  .treat-muffin { width: 118px; height: 118px; object-fit: cover; border-radius: 50%; border: 3px solid var(--mc-amber-deep); }
+  .treat-muffin.wagging { animation: muffinWag .45s ease-in-out 4; }
+  @keyframes muffinWag { 0%,100% { transform: rotate(0); } 30% { transform: rotate(-4deg) translateY(-3px); } 70% { transform: rotate(4deg) translateY(-3px); } }
+  .treat-bowl { font-size: 3.4rem; line-height: 1; }
+  .flying-treat { position: fixed; z-index: 410; font-size: 2rem; pointer-events: none; transition: transform .65s cubic-bezier(.2,.8,.3,1), opacity .65s ease; }
+  body.calm .flying-treat { transition: none; }
+  .vet-tools { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 14px 0 6px; }
+  .vet-tool { min-width: 92px; min-height: 82px; border-radius: 18px; border: 2px solid var(--mc-sky); background: #fff; cursor: grab; font-family: system-ui,sans-serif; font-weight: 700; color: var(--mc-ink); padding: 8px; touch-action: manipulation; }
+  .vet-tool .tool-emoji { display: block; font-size: 2rem; line-height: 1.2; }
+  .vet-tool.picked { background: #eef6fd; box-shadow: 0 0 0 3px var(--mc-sky); }
+  .vet-tool.used { border-color: var(--mc-sage); background: #eef5ea; }
+  .patient-stage { border-radius: 18px; padding: 8px; }
+  .patient-stage.tool-ready { outline: 4px dashed var(--mc-sky); outline-offset: 3px; }
+  .patient-pop.healed { animation: healedBounce .7s ease; }
+  @keyframes healedBounce { 0% { transform: scale(1); } 40% { transform: scale(1.18) rotate(-3deg); } 70% { transform: scale(1.08) rotate(3deg); } 100% { transform: scale(1); } }
+  .flower-pic { transform-origin: 50% 100%; transition: transform .55s ease; }
+  .wiggle-count { min-height: 44px; font-family: system-ui,sans-serif; font-size: 1.35rem; font-weight: 800; color: var(--mc-amber-ink); margin: 4px 0; }
+  .wiggle-pic.move-stretch { animation: moveStretch 1.4s ease-in-out 3; }
+  .wiggle-pic.move-shake { animation: moveShake .45s ease-in-out 8; }
+  .wiggle-pic.move-freeze { filter: saturate(.75); }
+  .wiggle-pic.move-march { animation: moveMarch .7s ease-in-out 6; }
+  .wiggle-pic.move-tiptoe { animation: moveTiptoe 1s ease-in-out 4; }
+  .wiggle-pic.move-breath { animation: breathe 3s ease-in-out 2; }
+  @keyframes moveStretch { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(1.09) translateY(-6px); } }
+  @keyframes moveShake { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+  @keyframes moveMarch { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-9px) rotate(2deg); } }
+  @keyframes moveTiptoe { 0%,100% { transform: translateX(-7px) translateY(-4px); } 50% { transform: translateX(7px) translateY(-4px); } }
+  body.calm .wiggle-pic, body.calm .treat-muffin.wagging, body.calm .patient-pop.healed { animation: none !important; }
+  @media (max-width: 560px) {
+    .lead { font-size: .98rem; }
+    .room-art { max-height: 128px; }
+    .place-btn { min-width: 82px; min-height: 82px; }
+  }
 </style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "LearningResource",
-  "name": "Muffin's Corner",
-  "description": "A free interactive playroom for ages 3 to 7: phonics, counting, feelings, movement, pretend play, stories, and movies. Built for all children, including chronically ill and disabled kids. No accounts, no ads, no data collected.",
+  "name": "Muffin 的小角落",
+  "description": "为 3 至 7 岁小朋友准备的免费互动游戏室：字母发音、数数、心情、运动、假装游戏、故事和电影。为所有小朋友而建，包括长期生病和有残疾的小朋友。没有账号，没有广告，不收集资料。",
   "url": "https://sigilandscribe.net/muffins-corner.html",
-  "inLanguage": "en",
+  "inLanguage": "zh-Hans",
   "teaches": [
-    "Phonics",
-    "Counting",
-    "Feelings",
-    "Movement",
-    "Health awareness"
+    "字母发音",
+    "数数",
+    "心情",
+    "运动",
+    "健康小知识"
   ],
   "audience": {
     "@type": "PeopleAudience",
@@ -808,28 +884,36 @@
 </script>
 </head>
 <body>
-<a class="skip-link" href="#rooms">Skip to the playrooms</a>
+<nav class="house-nav book-house-nav" aria-label="主要导航"><div class="nav-inner"><a class="brand" href="index-zh.html">Sigil <span>&amp;</span> Scribe</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">菜单</button><ul class="nav-links" id="primary-nav"><li><a href="muffins-corner-zh.html" aria-current="page">Muffin 的小角落</a></li><li><a href="kids-and-teens.html">年龄门</a></li><li><a href="index-zh.html">书屋首页</a></li></ul></div></nav><nav class="book-breadcrumb" aria-label="页面路径"><a href="index-zh.html">首页</a> <span aria-hidden="true">›</span> <a href="kids-and-teens.html">儿童与青少年</a> <span aria-hidden="true">›</span> <span aria-current="page">Muffin 的小角落 | 3-7 岁</span></nav>
+<a class="skip-link" href="#rooms">跳到游戏室</a>
 <!-- Playroom: no house nav. The only way out is "Back to Play Area" below. -->
 
 <main class="corner">
-  <p class="eyebrow">Play Area · Visit Muffin</p>
+  <p class="eyebrow">游戏区 · 来看看 Muffin</p>
   <h1>Muffin 的小角落</h1>
-  <p class="lead">小朋友的游乐室。来探索 Muffin 的世界吧！点一点喜欢的地方，就可以开始玩啦：字母、零食、扭一扭、心情、动物医生、故事和电影。</p>
-  <button type="button" class="age-pill" id="age-pill" aria-label="About this playroom">3 至 7 岁</button>
+<p>欢迎来到 Muffin 的小角落。这间免费的小屋是为 3 至 7 岁小朋友，和陪他们读书玩耍的大人准备的。小朋友可以玩简单游戏、听故事和歌曲、玩温和的拼图，还可以和 Muffin 跟她的朋友一起涂色。这里的一切都免费，小屋不会向小朋友要资料，也不会把他们送去商店。</p>
+  <p class="lead">小朋友的游戏室。逛逛 Muffin 的世界，点一个地方来玩，试试字母、零食、扭扭、心情、假装游戏、故事和电影。</p>
+  <button type="button" class="age-pill" id="age-pill" aria-label="关于这个游戏室">3 至 7 岁</button>
 
   <!-- HERO -->
-  <section class="hero" aria-label="Welcome from Muffin">
-    <img class="hero-photo tap-photo" role="button" tabindex="0" title="Say hi, Muffin" aria-label="Say hi to Muffin. Muffin says wooh hi." src="images/muffin-corner/muffin-hero.webp" width="220" height="220" alt="Muffin the pitbull puppy sitting and looking at you">
-    <p class="hero-hello"><strong>汪汪！你好呀！</strong>我是 Muffin。来探索我的世界吧。想玩多久都可以。想休息一下，也没关系哦。</p>
+  <section class="hero" aria-label="Muffin 的欢迎">
+    <img class="hero-photo tap-photo" role="button" tabindex="0" title="跟 Muffin 打招呼" aria-label="跟 Muffin 打招呼。Muffin 说呜，你好。" src="images/muffin-corner/muffin-hero.webp" width="220" height="220" alt="小狗 Muffin 坐着看着你">
+    <p class="hero-hello"><strong>呜！你好呀！</strong> 我是 Muffin。来和我玩吧！你想玩多久都可以。如果你想休息，也没关系。</p>
+    <div class="grownup-gate-wrap">
+      <button type="button" class="grownup-gate" id="grownup-gate" aria-expanded="false" aria-controls="grownup-panel" aria-label="大人角落。按住两秒，打开设置和给大人的链接。">
+        <span class="gate-fill" aria-hidden="true"></span><span class="gate-label">🔒 大人：按住 2 秒</span>
+      </button>
+    </div>
+    <div class="grownup-panel" id="grownup-panel" hidden>
     <div class="sound-bar">
       <button type="button" class="sound-btn" id="sound-toggle" aria-pressed="true">
         <span id="sound-icon" aria-hidden="true">🔊</span>
         <span id="sound-label">声音开</span>
       </button>
-      <span class="sound-hint">点击开关声音</span>
+      <span class="sound-hint">点我来开或关声音</span>
       <button type="button" class="sound-btn" id="calm-toggle" aria-pressed="false">
         <span aria-hidden="true">🍃</span>
-        <span id="calm-label">舒缓动作关</span>
+        <span id="calm-label">安静动作关</span>
       </button>
       <button type="button" class="sound-btn" id="soft-toggle" aria-pressed="false">
         <span aria-hidden="true">🎨</span>
@@ -841,71 +925,92 @@
       </button>
       <button type="button" class="sound-btn" id="quiet-toggle" aria-pressed="false">
         <span aria-hidden="true">🔇</span>
-        <span id="quiet-label">静音关</span>
+        <span id="quiet-label">小声模式关</span>
       </button>
       <button type="button" class="sound-btn" id="cozy-toggle" aria-pressed="false">
         <span aria-hidden="true">🌙</span>
-        <span id="cozy-label">舒适模式关</span>
+        <span id="cozy-label">舒服日关</span>
       </button>
+    </div>
+    <p class="how">设置放在这里，小手就不会不小心改掉。贴纸只存在这台机器里。没有账号，没有广告，不收集资料。</p>
+    <nav class="grownup-links" aria-label="给大人的链接">
+      <a href="kids-and-teens.html">回到儿童与青少年，给大人看</a>
+      <a href="muffin-teaches-nutrition-zh.html">营养学校</a>
+      <a href="privacy-zh.html">隐私</a>
+      <a href="terms-zh.html">条款</a>
+      <button type="button" class="mc-btn ghost" id="sticker-clear">清掉这台机器里的贴纸</button>
+    </nav>
     </div>
   </section>
 
   <!-- WORLD MAP -->
-  <p class="doors-label">Muffin 的世界：点一点，去看看吧。按住按钮，听听介绍。</p>
-  <section class="world" aria-label="Muffin's world map">
+  <p class="doors-label">Muffin 的世界：点一个地方去看看。按住按钮，听听它是做什么的。</p>
+  <section class="world" aria-label="Muffin 世界的地图">
     <div class="world-scroll">
       <div class="world-scene">
-        <img class="world-img" src="images/muffin-corner/muffin-world.webp" alt="Muffin’s sunny backyard world: a letter garden, a treat stand, a wiggle meadow, a cozy porch, a little vet clinic, and a story nook under a big tree.">
-        <button type="button" class="place-btn" style="left:7%;top:60%" data-station="letters" aria-label="Visit the Letter Garden">
-          <img src="images/muffin-corner/door-letters.webp" alt="Door to the Letter Garden, where Muffin helps little ones learn letters" loading="lazy">
+        <img class="world-img" src="images/muffin-corner/muffin-world.webp" alt="Muffin 阳光满满的后院世界：字母花园、零食摊、扭扭草地、舒服的门廊、小小的动物诊所，还有大树下的故事小角落。">
+        <button type="button" class="place-btn" style="left:7%;top:60%" data-station="letters" aria-label="去字母花园">
+          <img src="images/muffin-corner/door-letters.webp" alt="去字母花园的门，Muffin 在那里陪小朋友学字母" loading="lazy">
           <span>字母</span>
         </button>
-        <button type="button" class="place-btn" style="left:24%;top:58%" data-station="numbers" aria-label="Visit the Treat Stand">
-          <img src="images/muffin-corner/door-treats.webp" alt="Door to Treats, where Muffin helps little ones practice counting" loading="lazy">
+        <button type="button" class="place-btn" style="left:24%;top:58%" data-station="numbers" aria-label="去零食摊">
+          <img src="images/muffin-corner/door-treats.webp" alt="去零食的门，Muffin 在那里陪小朋友练习数数" loading="lazy">
           <span>零食</span>
         </button>
-        <button type="button" class="place-btn" style="left:47%;top:62%" data-station="wiggles" aria-label="Visit the Wiggle Meadow">
-          <img src="images/muffin-corner/door-wiggles.webp" alt="Door to Wiggles, where Muffin leads movement and dance breaks" loading="lazy">
-          <span>扭一扭</span>
+        <button type="button" class="place-btn" style="left:47%;top:62%" data-station="wiggles" aria-label="去扭扭草地">
+          <img src="images/muffin-corner/door-wiggles.webp" alt="去扭扭的门，Muffin 在那里带大家活动和跳舞休息" loading="lazy">
+          <span>扭扭</span>
         </button>
-        <button type="button" class="place-btn" style="left:67%;top:58%" data-station="feelings" aria-label="Visit the Feelings Porch">
-          <img src="images/muffin-corner/door-feelings.webp" alt="Door to Feelings, where Muffin helps little ones name their emotions" loading="lazy">
+        <button type="button" class="place-btn" style="left:67%;top:58%" data-station="feelings" aria-label="去心情门廊">
+          <img src="images/muffin-corner/door-feelings.webp" alt="去心情的门，Muffin 在那里陪小朋友说出自己的感受" loading="lazy">
           <span>心情</span>
         </button>
-        <button type="button" class="place-btn" style="left:80%;top:58%" data-station="pretend" aria-label="Visit the Vet Clinic">
-          <img src="images/muffin-corner/door-vet.webp" alt="Door to the Vet, where Muffin teaches little ones about health and checkups" loading="lazy">
-          <span>动物医生</span>
+        <button type="button" class="place-btn" style="left:80%;top:58%" data-station="pretend" aria-label="去动物诊所">
+          <img src="images/muffin-corner/door-vet.webp" alt="去动物医生的门，Muffin 在那里教小朋友健康和检查身体" loading="lazy">
+          <span>动物诊所</span>
         </button>
-        <button type="button" class="place-btn" style="left:93%;top:60%" data-station="story" aria-label="Visit the Story Nook">
-          <img src="images/muffin-corner/door-story.webp" alt="Door to Stories, where Muffin shares gentle tales" loading="lazy">
+        <button type="button" class="place-btn" style="left:93%;top:60%" data-station="story" aria-label="去故事小角落">
+          <img src="images/muffin-corner/door-story.webp" alt="去故事的门，Muffin 在那里讲温柔的故事" loading="lazy">
           <span>故事</span>
         </button>
-        <button type="button" class="place-btn" style="left:106%;top:60%" data-station="movies" aria-label="Visit Muffin's Movies">
-          <img src="images/muffin-corner/door-movies.webp" alt="Door to Movies, where Muffin shows short films with narration" loading="lazy">
+        <button type="button" class="place-btn" style="left:106%;top:60%" data-station="movies" aria-label="去 Muffin 的电影">
+          <img src="images/muffin-corner/door-movies.webp" alt="去电影的门，Muffin 在那里放有旁白的短片" loading="lazy">
           <span>电影</span>
         </button>
       </div>
-      <button type="button" class="map-arrow map-prev" id="map-prev" aria-label="Look left on the map">‹</button>
-      <button type="button" class="map-arrow map-next" id="map-next" aria-label="Look right on the map">›</button>
+      <button type="button" class="map-arrow map-prev" id="map-prev" aria-label="在地图上往左看">‹</button>
+      <button type="button" class="map-arrow map-next" id="map-next" aria-label="在地图上往右看">›</button>
     </div>
     <div class="world-foot">
-      <span class="world-hint">滑动看看，然后点一点喜欢的地方。</span>
-      <button type="button" class="mc-btn ghost" id="world-hello">👋 Say hi, Muffin</button>
-      <a class="mc-btn ghost" href="muffin-teaches-nutrition.html">🍎 Nutrition school</a>
+      <span class="world-hint">滑一滑看看四周，再点一个地方。</span>
+      <button type="button" class="mc-btn ghost" id="world-hello">👋 跟 Muffin 打招呼</button>
+      <a class="mc-btn ghost gated-out" href="muffin-teaches-nutrition-zh.html" tabindex="-1" aria-hidden="true">🍎 营养学校</a>
     </div>
+  </section>
+
+  <section class="sticker-card" aria-labelledby="stickers-h">
+    <h2 id="stickers-h">⭐ Muffin 的贴纸书</h2>
+    <p class="how">在 Muffin 的世界里玩，就能得到贴纸。点一张已经得到的贴纸，把它放进院子，再点一次就拿下来。</p>
+    <div class="sticker-scene" id="sticker-scene" aria-label="你的贴纸院子">
+      <span class="scene-sun" aria-hidden="true">☀️</span>
+      <span class="scene-tree" aria-hidden="true">🌳</span>
+      <span class="scene-house" aria-hidden="true">🏠</span>
+    </div>
+    <div class="sticker-row" id="sticker-row" role="group" aria-label="贴纸"></div>
+    <p class="play-feedback" id="sticker-feedback" aria-live="polite">你的第一张贴纸在院子里等你。</p>
   </section>
 
   <!-- LETTERS -->
   <section class="station" id="letters" aria-labelledby="letters-h">
-    <h2 id="letters-h">字母爪印</h2>
-    <p class="how">点一个字母。听它的发音。跟 Muffin 一起大声说出来。</p>
+    <h2 id="letters-h">字母爪爪</h2>
+    <p class="how">点一个字母。听听它的声音。跟 Muffin 一起大声念出来。</p>
     <div class="letter-stage"><span class="letter-pop" id="letter-pop" aria-hidden="true">🐾</span></div>
-    <div class="letter-row" id="letter-row" role="group" aria-label="字母 A 到 Z"></div>
+    <div class="letter-row" id="letter-row" role="group" aria-label="A 到 Z 的字母"></div>
     <p class="play-feedback" id="letter-feedback" aria-live="polite"></p>
     <div class="water-break" aria-labelledby="water-h">
-      <h3 id="water-h">喝水时间</h3>
-      <p class="how">有些花渴了。点水滴给它们浇水。</p>
-      <button type="button" class="mc-btn ghost" id="water-hear" aria-label="听听怎么玩喝水时间">🔊 怎么玩</button>
+      <h3 id="water-h">浇水休息</h3>
+      <p class="how">有些花口渴了。点一点水滴，给它们喝水。</p>
+      <button type="button" class="mc-btn ghost" id="water-hear" aria-label="听听浇水休息怎么玩">🔊 怎么玩</button>
       <div class="flower-row" id="flower-row"></div>
       <p class="play-feedback" id="water-feedback" aria-live="polite"></p>
       <button type="button" class="mc-btn" id="water-again" hidden>🌸 新的花</button>
@@ -914,11 +1019,15 @@
 
   <!-- NUMBERS -->
   <section class="station" id="numbers" aria-labelledby="numbers-h">
-    <h2 id="numbers-h">数零食</h2>
-    <p class="how">加一块零食，或者拿走一块。点每一块零食来数数。</p>
+    <h2 id="numbers-h">数一数零食</h2>
+    <p class="how">加一块零食，或者拿走一块。点每一块零食来数。</p>
     <div class="count-stage">
+      <div class="treat-stage" id="treat-stage">
+        <img class="treat-muffin" id="treat-muffin" src="images/muffin-corner/muffin-hero.webp" alt="Muffin 在等一块零食">
+        <span class="treat-bowl" id="treat-bowl" aria-hidden="true">🥣</span>
+      </div>
       <p class="count-num" id="count-num" aria-live="polite">0</p>
-      <div class="treat-row" id="treat-row" role="group" aria-label="零食。点每一块零食来数数。"></div>
+      <div class="treat-row" id="treat-row" role="group" aria-label="零食。点每一块零食来数。"></div>
     </div>
     <div class="count-controls">
       <button type="button" class="mc-btn" id="count-add">+ 一块零食</button>
@@ -926,43 +1035,44 @@
       <button type="button" class="mc-btn ghost" id="count-reset">重新开始</button>
       <button type="button" class="mc-btn" id="count-with-me">跟我一起数</button>
       <button type="button" class="mc-btn ghost" id="count-feed">喂 Muffin</button>
+      <button type="button" class="mc-btn" id="count-toss">🦴 丢一块给 Muffin</button>
     </div>
     <p class="play-feedback" id="count-feedback" aria-live="polite"></p>
   </section>
 
   <!-- WIGGLES -->
   <section class="station" id="wiggles" aria-labelledby="wiggles-h">
-    <h2 id="wiggles-h">扭一扭休息</h2>
-    <p class="how">选一个动作。用你的身体做出来。大人也可以加入。</p>
-    <div class="wiggle-stage"><img class="wiggle-pic" id="wiggle-pic" alt="Muffin 在做动作" aria-hidden="true"></div>
+    <h2 id="wiggles-h">扭扭休息</h2>
+    <p class="how">选一个动作。用你的身体做。大人也可以一起。</p>
+    <div class="wiggle-stage"><img class="wiggle-pic show" id="wiggle-pic" src="images/muffin-corner/wiggle-stretch.webp" alt="Muffin 伸得高高的"><p class="wiggle-count" id="wiggle-count" aria-live="polite"></p></div>
     <div class="wiggle-moves" role="group" aria-label="动作选择">
-      <button type="button" class="wiggle-btn" data-move="像早上伸懒腰一样伸得高高的。">伸得高高</button>
-      <button type="button" class="wiggle-btn" data-move="把爪子里的扭扭抖出来。">抖掉扭扭</button>
-      <button type="button" class="wiggle-btn" data-move="定住！像小雕像一样一动不动。">定住</button>
+      <button type="button" class="wiggle-btn" data-move="伸得高高的，像早上伸懒腰一样。">伸高高</button>
+      <button type="button" class="wiggle-btn" data-move="抖抖你的爪爪，把扭扭抖出来。">抖一抖</button>
+      <button type="button" class="wiggle-btn" data-move="定住！像小狗雕像一样一动不动。">定住</button>
       <button type="button" class="wiggle-btn" data-move="原地踏步：左，右，左，右。">原地踏步</button>
-      <button type="button" class="wiggle-btn" data-move="轻轻踮着脚在房间里走。">踮脚走</button>
-      <button type="button" class="wiggle-btn" data-move="肚子大大吸一口气…再慢慢呼出来。">肚子呼吸</button>
+      <button type="button" class="wiggle-btn" data-move="轻轻踮着脚，在屋里走。">踮脚走</button>
+      <button type="button" class="wiggle-btn" data-move="用肚子吸一大口气……再慢慢呼出来。">肚子呼吸</button>
       <button type="button" class="wiggle-btn wiggle-with-me" id="wiggle-with-me">跟我一起扭</button>
     </div>
     <div class="cozy-panel" id="cozy-panel" hidden>
       <div class="breath-circle" aria-hidden="true"></div>
-      <p class="cozy-words"><strong>Muffin 说：</strong>舒服的一天。我们休息，我们呼吸，我们软软的。</p>
+      <p class="cozy-words"><strong>Muffin 说：</strong> 舒服日。我们休息，我们呼吸，我们软软的。</p>
       <button type="button" class="mc-btn" id="cozy-breath" aria-label="跟 Muffin 一起呼吸">🌙 跟我一起呼吸</button>
     </div>
     <div class="energy-game" aria-labelledby="energy-h">
       <h3 id="energy-h">能量骨头</h3>
-      <p class="how">Muffin 有 5 根能量骨头。把它们花在好玩的事情上。用完了就休息！</p>
-      <button type="button" class="mc-btn ghost" id="energy-hear" aria-label="听听怎么玩能量骨头">🔊 怎么玩</button>
+      <p class="how">Muffin 有 5 块能量骨头。用它们做有趣的事。用完了，就休息！</p>
+      <button type="button" class="mc-btn ghost" id="energy-hear" aria-label="听听能量骨头怎么玩">🔊 怎么玩</button>
       <div><img class="energy-muffin" id="energy-muffin" src="images/muffin-corner/feel-happy.webp" alt="Muffin" aria-hidden="true"></div>
-      <div class="bones-row" id="bones-row" role="img" aria-label="5 根能量骨头，还剩 5 根"></div>
-      <div class="energy-stage"><img class="energy-moment" id="energy-moment" alt="Muffin having her moment" aria-hidden="true"></div>
+      <div class="bones-row" id="bones-row" role="img" aria-label="5 块能量骨头里的 5 块"></div>
+      <div class="energy-stage"><img class="energy-moment show" id="energy-moment" src="images/muffin-corner/story-sunny.webp" alt="Muffin 在有太阳的地方休息"></div>
       <p class="energy-line" id="energy-line" aria-live="polite"></p>
       <p class="day-label">今天的冒险</p>
       <div class="day-stars" id="day-stars" role="img" aria-label="今天还没有冒险"></div>
       <div class="energy-acts" role="group" aria-label="用能量骨头做的事">
-        <button type="button" class="mc-btn ghost energy-act" data-cost="2" data-act="wiggle" aria-label="扭一扭，花 2 根骨头">🤸 扭一扭 (2)</button>
-        <button type="button" class="mc-btn ghost energy-act" data-cost="1" data-act="story" aria-label="故事，花 1 根骨头">📖 故事 (1)</button>
-        <button type="button" class="mc-btn ghost energy-act" data-cost="1" data-act="movie" aria-label="电影，花 1 根骨头">🎬 电影 (1)</button>
+        <button type="button" class="mc-btn ghost energy-act" data-cost="2" data-act="wiggle" aria-label="扭扭，要 2 块骨头">🤸 扭扭 (2)</button>
+        <button type="button" class="mc-btn ghost energy-act" data-cost="1" data-act="story" aria-label="故事，要 1 块骨头">📖 故事 (1)</button>
+        <button type="button" class="mc-btn ghost energy-act" data-cost="1" data-act="movie" aria-label="电影，要 1 块骨头">🎬 电影 (1)</button>
         <button type="button" class="mc-btn" id="energy-rest" aria-label="休息，把骨头拿回来">🌙 休息</button>
       </div>
       <p class="play-feedback" id="energy-feedback" aria-live="polite"></p>
@@ -972,44 +1082,44 @@
 
   <!-- FEELINGS -->
   <section class="station" id="feelings" aria-labelledby="feelings-h">
-    <h2 id="feelings-h">Muffin 现在什么心情？</h2>
-    <p class="how">点一种心情。你也可以有这种心情。所有的心情在这里都受欢迎。</p>
-    <div class="feel-stage"><img class="feel-pic" id="feel-pic" alt="Muffin 在展示心情" aria-hidden="true"></div>
+    <h2 id="feelings-h">Muffin 感觉怎么样？</h2>
+    <p class="how">点一种心情。你也可以有这种感觉。所有心情在这里都受欢迎。</p>
+    <div class="feel-stage"><img class="feel-pic show" id="feel-pic" src="images/muffin-corner/feel-happy.webp" alt="Muffin 感到开心"></div>
     <div class="feel-row" role="group" aria-label="心情">
-      <button type="button" class="feel-btn" data-feel="Happy: tail wags and warm sun. When you feel happy, share it with someone you love."><span class="emoji" aria-hidden="true">😊</span>开心</button>
-      <button type="button" class="feel-btn" data-feel="Tired: soft stretch and a cozy nap. When you feel tired, rest. Rest helps bodies grow."><span class="emoji" aria-hidden="true">😴</span>累了</button>
-      <button type="button" class="feel-btn" data-feel="Brave: a small step is still a step. When you want to feel brave, take one small step."><span class="emoji" aria-hidden="true">💪</span>勇敢</button>
-      <button type="button" class="feel-btn" data-feel="Still: quiet body, quiet heart. When you want to feel still, take a big belly breath."><span class="emoji" aria-hidden="true">🌿</span>安静</button>
-      <button type="button" class="feel-btn" data-feel="Silly: giggles and goofy faces allowed. Feeling silly is for giggling. Giggle away."><span class="emoji" aria-hidden="true">🤪</span>调皮</button>
-      <button type="button" class="feel-btn" data-feel="Curious: what happens if we look closer? When you feel curious, look closer and ask why."><span class="emoji" aria-hidden="true">🔍</span>好奇</button>
-      <button type="button" class="feel-btn" data-feel="Sad: hugs help. You are not alone. When you feel sad, ask for a hug."><span class="emoji" aria-hidden="true">💙</span>难过</button>
-      <button type="button" class="feel-btn" data-feel="Proud: you tried, and that matters. When you feel proud, tell someone what you did."><span class="emoji" aria-hidden="true">⭐</span>骄傲</button>
+      <button type="button" class="feel-btn" data-feel="开心: 尾巴摇摇，太阳暖暖。当你开心的时候，和你爱的人分享吧。"><span class="emoji" aria-hidden="true">😊</span>开心</button>
+      <button type="button" class="feel-btn" data-feel="累了: 轻轻伸懒腰，舒服地睡一觉。当你累的时候，休息吧。休息帮助身体长大。"><span class="emoji" aria-hidden="true">😴</span>累了</button>
+      <button type="button" class="feel-btn" data-feel="勇敢: 一小步也是一步。当你想勇敢的时候，迈出一小步。"><span class="emoji" aria-hidden="true">💪</span>勇敢</button>
+      <button type="button" class="feel-btn" data-feel="安静: 身体安静，心也安静。当你想安静的时候，用肚子吸一大口气。"><span class="emoji" aria-hidden="true">🌿</span>安静</button>
+      <button type="button" class="feel-btn" data-feel="傻乎乎: 可以咯咯笑，可以做鬼脸。傻乎乎就是用来笑的。尽情笑吧。"><span class="emoji" aria-hidden="true">🤪</span>傻乎乎</button>
+      <button type="button" class="feel-btn" data-feel="好奇: 如果我们看近一点，会发生什么？当你好奇的时候，看近一点，问一问为什么。"><span class="emoji" aria-hidden="true">🔍</span>好奇</button>
+      <button type="button" class="feel-btn" data-feel="难过: 抱抱有帮助。你不是一个人。当你难过的时候，请人抱抱你。"><span class="emoji" aria-hidden="true">💙</span>难过</button>
+      <button type="button" class="feel-btn" data-feel="自豪: 你试过了，这很重要。当你自豪的时候，告诉别人你做了什么。"><span class="emoji" aria-hidden="true">⭐</span>自豪</button>
     </div>
     <p class="play-feedback" id="feel-feedback" aria-live="polite"></p>
-    <h3 class="signs-h" id="signs-h">小手也会说话</h3>
-    <p class="how">Luna 的爪子手势。点一个来学。</p>
-    <div class="sign-stage"><img class="sign-pic" id="sign-pic" alt="Luna 在展示爪子手势" aria-hidden="true"></div>
-    <div class="sign-row" role="group" aria-label="Luna 的爪子手势">
-      <button type="button" class="mc-btn ghost sign-btn" data-sign="more" aria-label="学"还要"的手势">🐾 还要</button>
-      <button type="button" class="mc-btn ghost sign-btn" data-sign="help" aria-label="学"帮忙"的手势">🐾 帮忙</button>
-      <button type="button" class="mc-btn ghost sign-btn" data-sign="rest" aria-label="学"休息"的手势">🐾 休息</button>
-      <button type="button" class="mc-btn ghost sign-btn" data-sign="water" aria-label="学"喝水"的手势">🐾 喝水</button>
-      <button type="button" class="mc-btn ghost sign-btn" data-sign="love" aria-label="学"爱"的手势">🐾 爱</button>
+    <h3 class="signs-h" id="signs-h">手也可以说话</h3>
+    <p class="how">Luna 的爪爪手势。点一个来学。</p>
+    <div class="sign-stage"><img class="sign-pic show" id="sign-pic" src="images/muffin-corner/sign-love.webp" alt="Luna 在做表示爱的爪爪手势"></div>
+    <div class="sign-row" role="group" aria-label="Luna 的爪爪手势">
+      <button type="button" class="mc-btn ghost sign-btn" data-sign="more" aria-label="学表示还要的手势">🐾 还要</button>
+      <button type="button" class="mc-btn ghost sign-btn" data-sign="help" aria-label="学表示帮忙的手势">🐾 帮忙</button>
+      <button type="button" class="mc-btn ghost sign-btn" data-sign="rest" aria-label="学表示休息的手势">🐾 休息</button>
+      <button type="button" class="mc-btn ghost sign-btn" data-sign="water" aria-label="学表示水的手势">🐾 水</button>
+      <button type="button" class="mc-btn ghost sign-btn" data-sign="love" aria-label="学表示爱的手势">🐾 爱</button>
     </div>
     <p class="play-feedback" id="sign-feedback" aria-live="polite"></p>
     <div class="body-game" aria-labelledby="body-h">
       <h3 id="body-h">Muffin 哪里不舒服？</h3>
-      <p class="how">Muffin 身上某个地方不舒服。点 Muffin 身上的位置找出来。</p>
-      <button type="button" class="mc-btn ghost" id="body-hear" aria-label="听听怎么玩找不舒服的地方">🔊 怎么玩</button>
+      <p class="how">Muffin 有个地方不舒服。点一点 Muffin 身上的地方，把它找出来。</p>
+      <button type="button" class="mc-btn ghost" id="body-hear" aria-label="听听 Muffin 哪里不舒服怎么玩">🔊 怎么玩</button>
       <div class="body-map">
-        <img src="images/muffin-corner/muffin-body.webp" alt="Muffin 站着，等你来检查" loading="lazy">
+        <img src="images/muffin-corner/muffin-body.webp" alt="Muffin 站着，准备好检查了" loading="lazy">
         <button type="button" class="body-zone" data-zone="head" style="left:50%;top:16%" aria-label="Muffin 的头">✋</button>
         <button type="button" class="body-zone" data-zone="ear" style="left:71%;top:21%" aria-label="Muffin 的耳朵">✋</button>
         <button type="button" class="body-zone" data-zone="throat" style="left:50%;top:38%" aria-label="Muffin 的喉咙">✋</button>
         <button type="button" class="body-zone" data-zone="tummy" style="left:50%;top:61%" aria-label="Muffin 的肚子">✋</button>
-        <button type="button" class="body-zone" data-zone="paw" style="left:39%;top:87%" aria-label="Muffin 的爪子">✋</button>
+        <button type="button" class="body-zone" data-zone="paw" style="left:39%;top:87%" aria-label="Muffin 的爪爪">✋</button>
       </div>
-      <div class="body-stars" id="body-stars" role="img" aria-label="还没有找到位置"></div>
+      <div class="body-stars" id="body-stars" role="img" aria-label="还没有找到地方"></div>
       <p class="play-feedback" id="body-feedback" aria-live="polite"></p>
       <button type="button" class="mc-btn" id="body-again" hidden>🔍 再玩一次</button>
     </div>
@@ -1017,23 +1127,32 @@
 
   <!-- PRETEND / VET -->
   <section class="station" id="pretend" aria-labelledby="pretend-h">
-    <h2 id="pretend-h">兽医诊所</h2>
-    <p class="how">用你的毛绒朋友、娃娃，或者你的小手。按每一步，听听要做什么。</p>
-    <p class="how">今天谁来看病呀？</p>
+    <h2 id="pretend-h">动物诊所</h2>
+    <p class="how">用一个毛绒朋友、一个娃娃，或者你的手。按每一步，听听要做什么。</p>
+    <p class="how">今天谁来诊所？</p>
     <div class="patient-pick" role="group" aria-label="选今天的病人">
-      <button type="button" class="patient-btn is-active" data-patient="Bear"><span class="emoji" aria-hidden="true">🧸</span>小熊</button>
-      <button type="button" class="patient-btn" data-patient="Bunny"><span class="emoji" aria-hidden="true">🐰</span>小兔</button>
-      <button type="button" class="patient-btn" data-patient="Dino"><span class="emoji" aria-hidden="true">🦕</span>小恐龙</button>
+      <button type="button" class="patient-btn is-active" data-patient="熊熊"><span class="emoji" aria-hidden="true">🧸</span>熊熊</button>
+      <button type="button" class="patient-btn" data-patient="小兔子"><span class="emoji" aria-hidden="true">🐰</span>小兔子</button>
+      <button type="button" class="patient-btn" data-patient="小恐龙"><span class="emoji" aria-hidden="true">🦕</span>小恐龙</button>
     </div>
     <div class="patient-stage"><span class="patient-pop pop" id="patient-pop" aria-hidden="true">🧸</span></div>
-    <p class="play-feedback" id="patient-feedback" aria-live="polite">今天的病人：小熊</p>
+    <p class="play-feedback" id="patient-feedback" aria-live="polite">今天的病人：熊熊</p>
+    <p class="how">选一个照顾工具，再点一点病人。大人帮忙的时候，也可以把工具拖到病人身上。</p>
+    <div class="vet-tools" role="group" aria-label="照顾工具">
+      <button type="button" class="vet-tool" draggable="true" data-vet-tool="listen" aria-label="用听诊器轻轻听"><span class="tool-emoji" aria-hidden="true">🩺</span>听一听</button>
+      <button type="button" class="vet-tool" draggable="true" data-vet-tool="bandage" aria-label="贴一个假装的创可贴"><span class="tool-emoji" aria-hidden="true">🩹</span>创可贴</button>
+      <button type="button" class="vet-tool" draggable="true" data-vet-tool="water" aria-label="给它喝一口水"><span class="tool-emoji" aria-hidden="true">💧</span>水</button>
+      <button type="button" class="vet-tool" draggable="true" data-vet-tool="blanket" aria-label="盖上软软的毯子"><span class="tool-emoji" aria-hidden="true">🧶</span>毯子</button>
+      <button type="button" class="vet-tool" draggable="true" data-vet-tool="hug" aria-label="给一个谢谢的抱抱"><span class="tool-emoji" aria-hidden="true">🤗</span>抱抱</button>
+    </div>
+    <p class="play-feedback" id="vet-tool-feedback" aria-live="polite">选一个工具，帮助熊熊感觉好一点。</p>
         <div class="vet-steps">
-      <button type="button" class="vet-step-btn" data-vet-step="1"><span class="step">1</span><span>温柔的声音："你好呀，朋友。今天我是小帮手。"</span></button>
-      <button type="button" class="vet-step-btn" data-vet-step="2"><span class="step">2</span><span>轻轻检查：耳朵、爪子、肚子，一个一个来。</span></button>
-      <button type="button" class="vet-step-btn" data-vet-step="3"><span class="step">3</span><span>假装贴个创可贴，或者盖上软软的毯子。</span></button>
-      <button type="button" class="vet-step-btn" data-vet-step="4"><span class="step">4</span><span>喝水，休息。"你很安全。"</span></button>
-      <button type="button" class="vet-step-btn" data-vet-step="5"><span class="step">5</span><span>一个感谢的抱抱，或者击个掌。</span></button>
-      <button type="button" class="vet-step-btn vet-courage" data-vet-step="courage"><span class="step">♥</span><span>照顾也是一种勇敢。</span></button>
+      <button type="button" class="vet-step-btn" data-vet-step="1"><span class="step">1</span><span>轻轻说话：“你好，朋友。今天我是小帮手。”</span></button>
+      <button type="button" class="vet-step-btn" data-vet-step="2"><span class="step">2</span><span>轻轻检查：耳朵、爪爪、肚子，一次一个。</span></button>
+      <button type="button" class="vet-step-btn" data-vet-step="3"><span class="step">3</span><span>一个假装的创可贴，或者一条软软的毯子。</span></button>
+      <button type="button" class="vet-step-btn" data-vet-step="4"><span class="step">4</span><span>喝水和休息。“你很安全。”</span></button>
+      <button type="button" class="vet-step-btn" data-vet-step="5"><span class="step">5</span><span>一个谢谢的抱抱，或者击掌。</span></button>
+      <button type="button" class="vet-step-btn vet-courage" data-vet-step="courage"><span class="step">♥</span><span>照顾别人，也是一种勇敢。</span></button>
     </div>
 
   </section>
@@ -1041,10 +1160,10 @@
   <!-- STORY -->
   <section class="station" id="story" aria-labelledby="story-h">
     <h2 id="story-h">故事时间</h2>
-    <p class="how">可以听的小小故事。选一个，或者按一下换一个。</p>
-    <div class="story-stage"><img class="story-pic" id="story-pic" alt="故事的配图" aria-hidden="true"></div>
+    <p class="how">一个可以听出声音的小故事。选一个，或者按一下换一个。</p>
+    <div class="story-stage"><img class="story-pic show" id="story-pic" src="images/muffin-corner/story-pillow.webp" alt="Muffin 和她的枕头"></div>
     <div class="story-box" id="story-box" aria-live="polite">
-      <span class="who">Muffin：</span>从前有一只小灰狗，爱枕头，也爱人。扭扭来的时候，家人一直陪着她。这就够了。
+      <span class="who">Muffin：</span> 从前有一只灰色的小狗，她爱枕头，也爱人。扭扭来的时候，家人一直陪着她。这就够了。
     </div>
     <div class="story-pick" role="group" aria-label="选一个故事">
       <button type="button" class="story-pick-btn" data-story-pick="0">枕头小狗</button>
@@ -1052,112 +1171,112 @@
       <button type="button" class="story-pick-btn" data-story-pick="2">大大的心情</button>
       <button type="button" class="story-pick-btn" data-story-pick="3">追泡泡</button>
       <button type="button" class="story-pick-btn" data-story-pick="4">拔河</button>
-      <button type="button" class="story-pick-btn" data-story-pick="5">阳光下的小窝</button>
-      <button type="button" class="story-pick-btn" data-story-pick="6">Luna 打招呼</button>
+      <button type="button" class="story-pick-btn" data-story-pick="5">有太阳的地方</button>
+      <button type="button" class="story-pick-btn" data-story-pick="6">Luna 说你好</button>
     </div>
-    <button type="button" class="mc-btn" id="story-btn">再讲一个小故事</button>
+    <button type="button" class="mc-btn" id="story-btn">换一个小故事</button>
     <button type="button" class="mc-btn ghost" id="story-speak" style="margin-left:8px;">听这个故事</button>
   </section>
 
   <!-- MOVIES -->
   <section class="station" id="movies" aria-labelledby="movies-h">
     <h2 id="movies-h">Muffin 看电影</h2>
-    <p class="how">水管蛇的传说。十根水管，全军覆没。</p>
+    <p class="how">水管蛇的传说。十根水管，没有一个留下。</p>
     <div class="movie-list">
       <figure class="movie">
-        <video controls preload="none" src="images/muffin-corner/movies-two-hoses.mp4" aria-label="电影：Muffin 大战两根水管"></video>
-        <figcaption>两根水管。她讨回了公道。</figcaption>
-        <button type="button" class="mc-btn ghost narrate-btn" data-narrate="images/muffin-corner/audio/movie-narrate-hoses.mp3" aria-label="听 Muffin 讲两根水管的电影">🔊 Muffin 讲</button>
+        <video controls preload="none" src="images/muffin-corner/movies-two-hoses.mp4" aria-label="电影：Muffin 攻击两根水管"></video>
+        <figcaption>两根水管。她把账收回来了。</figcaption>
+        <button type="button" class="mc-btn ghost narrate-btn" data-narrate="images/muffin-corner/audio/movie-narrate-hoses.mp3" aria-label="听 Muffin 讲两根水管的电影">🔊 Muffin 来讲</button>
       </figure>
       <figure class="movie">
         <img src="images/muffin-corner/movies-metal-showdown.webp" alt="Muffin 在咬金属水管" loading="lazy">
-        <figcaption>金属的那根。连金属也不放过。</figcaption>
-        <button type="button" class="mc-btn ghost narrate-btn" data-narrate="images/muffin-corner/audio/movie-narrate-metal.mp3" aria-label="听 Muffin 讲金属水管大战">🔊 Muffin 讲</button>
+        <figcaption>金属的那根。连金属也不怕。</figcaption>
+        <button type="button" class="mc-btn ghost narrate-btn" data-narrate="images/muffin-corner/audio/movie-narrate-metal.mp3" aria-label="听 Muffin 讲金属水管大决战">🔊 Muffin 来讲</button>
       </figure>
       <figure class="movie">
-        <video controls preload="none" src="images/muffin-corner/movies-victory.mp4" aria-label="电影：Muffin 胜利"></video>
-        <figcaption>胜利。她拯救了这一天。</figcaption>
-        <button type="button" class="mc-btn ghost narrate-btn" data-narrate="images/muffin-corner/audio/movie-narrate-victory.mp3" aria-label="听 Muffin 讲胜利的电影">🔊 Muffin 讲</button>
+        <video controls preload="none" src="images/muffin-corner/movies-victory.mp4" aria-label="电影：Muffin 赢啦"></video>
+        <figcaption>赢啦。她拯救了这一天。</figcaption>
+        <button type="button" class="mc-btn ghost narrate-btn" data-narrate="images/muffin-corner/audio/movie-narrate-victory.mp3" aria-label="听 Muffin 讲胜利的电影">🔊 Muffin 来讲</button>
       </figure>
     </div>
   </section>
 
   <!-- ROOMS: places open full-screen; stations move inside via script -->
   <div class="rooms" id="rooms">
-    <section class="room" data-place="letters" aria-label="Letter Garden" hidden>
+    <section class="room" data-place="letters" aria-label="字母花园" hidden>
       <div class="room-inner">
         <div class="room-top">
-          <button type="button" class="room-back" data-close-room>← Back to the world</button>
+          <button type="button" class="room-back" data-close-room>← 回到世界</button>
           <h2 class="room-title">字母花园</h2>
         </div>
-        <img class="room-art tap-photo" role="button" tabindex="0" title="Hear Muffin again" aria-label="Hear Muffin’s welcome again." src="images/muffin-corner/door-letters.webp" alt="Picture of the Letter Garden" loading="lazy">
-        <p class="room-say"><strong>Muffin says:</strong> Welcome to the Letter Garden! Tap a letter, and say it with me.</p>
+        <img class="room-art tap-photo" role="button" tabindex="0" title="再听一次 Muffin" aria-label="再听一次 Muffin 的欢迎。" src="images/muffin-corner/door-letters.webp" alt="字母花园的图画" loading="lazy">
+        <p class="room-say"><strong>Muffin 说：</strong> 欢迎来到字母花园！点一个字母，跟我一起念。</p>
         <div data-room-play="letters"></div>
       </div>
     </section>
-    <section class="room" data-place="numbers" aria-label="Treat Stand" hidden>
+    <section class="room" data-place="numbers" aria-label="零食摊" hidden>
       <div class="room-inner">
         <div class="room-top">
-          <button type="button" class="room-back" data-close-room>← Back to the world</button>
-          <h2 class="room-title">零食小摊</h2>
+          <button type="button" class="room-back" data-close-room>← 回到世界</button>
+          <h2 class="room-title">零食摊</h2>
         </div>
-        <img class="room-art tap-photo" role="button" tabindex="0" title="Hear Muffin again" aria-label="Hear Muffin’s welcome again." src="images/muffin-corner/door-treats.webp" alt="Picture of the Treat Stand" loading="lazy">
-        <p class="room-say"><strong>Muffin says:</strong> Welcome to the Treat Stand! Add a treat, then count with me.</p>
+        <img class="room-art tap-photo" role="button" tabindex="0" title="再听一次 Muffin" aria-label="再听一次 Muffin 的欢迎。" src="images/muffin-corner/door-treats.webp" alt="零食摊的图画" loading="lazy">
+        <p class="room-say"><strong>Muffin 说：</strong> 欢迎来到零食摊！加一块零食，跟我一起数。</p>
         <div data-room-play="numbers"></div>
       </div>
     </section>
-    <section class="room" data-place="wiggles" aria-label="Wiggle Meadow" hidden>
+    <section class="room" data-place="wiggles" aria-label="扭扭草地" hidden>
       <div class="room-inner">
         <div class="room-top">
-          <button type="button" class="room-back" data-close-room>← Back to the world</button>
-          <h2 class="room-title" id="wiggles-room-title">扭一扭草地</h2>
+          <button type="button" class="room-back" data-close-room>← 回到世界</button>
+          <h2 class="room-title" id="wiggles-room-title">扭扭草地</h2>
         </div>
-        <img class="room-art tap-photo" role="button" tabindex="0" title="Hear Muffin again" aria-label="Hear Muffin’s welcome again." src="images/muffin-corner/door-wiggles.webp" alt="Picture of the Wiggle Meadow" loading="lazy">
-        <p class="room-say" id="wiggles-room-say"><strong>Muffin says:</strong> Welcome to the Wiggle Meadow! Pick a move, and wiggle with me.</p>
+        <img class="room-art tap-photo" role="button" tabindex="0" title="再听一次 Muffin" aria-label="再听一次 Muffin 的欢迎。" src="images/muffin-corner/door-wiggles.webp" alt="扭扭草地的图画" loading="lazy">
+        <p class="room-say" id="wiggles-room-say"><strong>Muffin 说：</strong> 欢迎来到扭扭草地！选一个动作，跟我一起扭。</p>
         <div data-room-play="wiggles"></div>
       </div>
     </section>
-    <section class="room" data-place="feelings" aria-label="Feelings Porch" hidden>
+    <section class="room" data-place="feelings" aria-label="心情门廊" hidden>
       <div class="room-inner">
         <div class="room-top">
-          <button type="button" class="room-back" data-close-room>← Back to the world</button>
-          <h2 class="room-title">心情小屋</h2>
+          <button type="button" class="room-back" data-close-room>← 回到世界</button>
+          <h2 class="room-title">心情门廊</h2>
         </div>
-        <img class="room-art tap-photo" role="button" tabindex="0" title="Hear Muffin again" aria-label="Hear Muffin’s welcome again." src="images/muffin-corner/door-feelings.webp" alt="Picture of the Feelings Porch" loading="lazy">
-        <p class="room-say"><strong>Muffin says:</strong> Welcome to the Feelings Porch! Tap a feeling. All feelings are welcome here.</p>
+        <img class="room-art tap-photo" role="button" tabindex="0" title="再听一次 Muffin" aria-label="再听一次 Muffin 的欢迎。" src="images/muffin-corner/door-feelings.webp" alt="心情门廊的图画" loading="lazy">
+        <p class="room-say"><strong>Muffin 说：</strong> 欢迎来到心情门廊！点一种心情。所有心情在这里都受欢迎。</p>
         <div data-room-play="feelings"></div>
       </div>
     </section>
-    <section class="room" data-place="pretend" aria-label="Vet Clinic" hidden>
+    <section class="room" data-place="pretend" aria-label="动物诊所" hidden>
       <div class="room-inner">
         <div class="room-top">
-          <button type="button" class="room-back" data-close-room>← Back to the world</button>
-          <h2 class="room-title">动物医生</h2>
+          <button type="button" class="room-back" data-close-room>← 回到世界</button>
+          <h2 class="room-title">动物诊所</h2>
         </div>
-        <img class="room-art tap-photo" role="button" tabindex="0" title="Hear Muffin again" aria-label="Hear Muffin’s welcome again." src="images/muffin-corner/door-vet.webp" alt="Picture of the Vet Clinic" loading="lazy">
-        <p class="room-say"><strong>Muffin says:</strong> Welcome to the Vet Clinic! Let us take gentle care of a friend.</p>
+        <img class="room-art tap-photo" role="button" tabindex="0" title="再听一次 Muffin" aria-label="再听一次 Muffin 的欢迎。" src="images/muffin-corner/door-vet.webp" alt="动物诊所的图画" loading="lazy">
+        <p class="room-say"><strong>Muffin 说：</strong> 欢迎来到动物诊所！我们一起温柔地照顾一个朋友。</p>
         <div data-room-play="pretend"></div>
       </div>
     </section>
-    <section class="room" data-place="story" aria-label="Story Nook" hidden>
+    <section class="room" data-place="story" aria-label="故事小角落" hidden>
       <div class="room-inner">
         <div class="room-top">
-          <button type="button" class="room-back" data-close-room>← Back to the world</button>
-          <h2 class="room-title">故事角落</h2>
+          <button type="button" class="room-back" data-close-room>← 回到世界</button>
+          <h2 class="room-title">故事小角落</h2>
         </div>
-        <img class="room-art tap-photo" role="button" tabindex="0" title="Hear Muffin again" aria-label="Hear Muffin’s welcome again." src="images/muffin-corner/door-story.webp" alt="Picture of the Story Nook" loading="lazy">
-        <p class="room-say"><strong>Muffin says:</strong> Welcome to the Story Nook! Snuggle in for a tiny story.</p>
+        <img class="room-art tap-photo" role="button" tabindex="0" title="再听一次 Muffin" aria-label="再听一次 Muffin 的欢迎。" src="images/muffin-corner/door-story.webp" alt="故事小角落的图画" loading="lazy">
+        <p class="room-say"><strong>Muffin 说：</strong> 欢迎来到故事小角落！窝好，听一个小故事。</p>
         <div data-room-play="story"></div>
       </div>
     </section>
-    <section class="room" data-place="movies" aria-label="Muffin's Movies" hidden>
+    <section class="room" data-place="movies" aria-label="Muffin 的电影" hidden>
       <div class="room-inner">
         <div class="room-top">
-          <button type="button" class="room-back" data-close-room>← Back to the world</button>
-          <h2 class="room-title">Muffin 的小影院</h2>
+          <button type="button" class="room-back" data-close-room>← 回到世界</button>
+          <h2 class="room-title">Muffin 的电影</h2>
         </div>
-        <img class="room-art tap-photo" role="button" tabindex="0" title="Hear Muffin again" aria-label="Hear Muffin’s welcome again." src="images/muffin-corner/door-movies.webp" alt="Picture of Muffin's Movies" loading="lazy">
-        <p class="room-say"><strong>Muffin says:</strong> Welcome to my movies! The legend of the hose snake!</p>
+        <img class="room-art tap-photo" role="button" tabindex="0" title="再听一次 Muffin" aria-label="再听一次 Muffin 的欢迎。" src="images/muffin-corner/door-movies.webp" alt="Muffin 电影的图画" loading="lazy">
+        <p class="room-say"><strong>Muffin 说：</strong> 欢迎来到我的电影！水管蛇的传说！</p>
         <div data-room-play="movies"></div>
       </div>
     </section>
@@ -1165,14 +1284,14 @@
 
 
 
-  <p class="grownup-note">Grown-ups: free. Out of love. Built by a caregiver. Not medical advice.</p>
-  <p class="back-row">
-    <a href="play-zh.html">← Back to Play Area</a>
+  <p class="grownup-note gated-out">大人看：免费。出于爱。由一位照顾者建成。不是医疗建议。</p>
+  <p class="back-row gated-out">
+    <a href="kids-and-teens.html">← 回到儿童与青少年，给大人看</a>
   </p>
 <div id="caption-bar" aria-hidden="true"></div>
 </main>
 
-<footer class="house-footer book-house-footer"><div class="footer-inner"><div class="footer-grid"><div class="footer-col"><h3>儿童与青少年</h3><ul><li><a href="kids-and-teens.html">年轻读者的房间</a></li><li><a href="index-zh.html">Sigil and Scribe</a></li><li><a href="privacy-zh.html">Privacy</a></li></ul></div></div><div class="footer-bottom"><span>© 2026 Sigil and Scribe, LLC</span><span>J. White，创意建筑师；Petra Seward，共同所有者与催眠疗法负责人。我们一起守护这个家。</span></div></div></footer>
+<footer class="house-footer book-house-footer"><div class="footer-inner"><div class="footer-grid"><div class="footer-col"><h3>小读者</h3><ul><li><a href="kids-and-teens.html">年龄门</a></li><li><a href="muffins-corner-zh.html">3 至 7 岁</a></li><li><a href="adventure-zone.html">7 至 12 岁</a></li><li><a href="off-leash.html">13 至 17 岁</a></li></ul></div><div class="footer-col"><h3>大人</h3><ul><li><a href="privacy-zh.html">隐私</a></li></ul></div></div><div class="footer-crisis"><strong>如果今晚很难熬：</strong> 请打电话或发短信到 <a href="tel:988">988</a> 在美国，发 HOME 到 <a href="sms:741741">741741</a>，或者打 <a href="tel:911">911</a> 如果有马上发生的危险。</div><div class="footer-bottom"><span>© 2026 Sigil and Scribe, LLC · J. White，创意建筑师，和 Petra Seward，共同所有者与催眠疗法负责人</span><span>爱，永远排第一。</span></div></div></footer>
 
 <script>
 (function () {
@@ -1283,62 +1402,63 @@
   var captionsOn = false;
   var captionTimer = null;
   var captionBar = document.getElementById('caption-bar');
-  var NUMBER_WORDS = ['zero','one','two','three','four','five','six','seven','eight','nine','ten'];
-  var WIGGLE_WORDS = { wiggleStretch: 'Stretch tall', wiggleShake: 'Shake the wiggles', wiggleFreeze: 'Freeze!', wiggleMarch: 'March in place', wiggleTiptoe: 'Tip-toe walk', wiggleBreath: 'Belly breath' };
+  var NUMBER_WORDS = ['零','一','二','三','四','五','六','七','八','九','十'];
+  var WIGGLE_WORDS = { wiggleStretch: '伸高高', wiggleShake: '抖一抖', wiggleFreeze: '定住！', wiggleMarch: '原地踏步', wiggleTiptoe: '踮脚走', wiggleBreath: '肚子呼吸' };
   var EXPLICIT_CAPTIONS = [
-    ['movie-narrate-hoses.mp3', 'I see TWO hoses! Chomp! Chomp! The yard is safe!'],
-    ['movie-narrate-metal.mp3', 'This one is made of METAL. Even metal is no match for Muffin!'],
-    ['movie-narrate-victory.mp3', 'Ten hoses, zero survivors. Time for a nap. Heroes need naps.'],
-    ['place-letters.mp3', 'Welcome to the Letter Garden!'],
-    ['place-treats.mp3', 'Welcome to the Treat Stand!'],
-    ['place-wiggles.mp3', 'Welcome to the Wiggle Meadow!'],
-    ['place-feelings.mp3', 'Welcome to the Feelings Porch!'],
-    ['place-vet.mp3', 'Welcome to the Vet Clinic!'],
-    ['place-story.mp3', 'Welcome to the Story Nook!'],
-    ['place-movies.mp3', "Welcome to Muffin's Movies!"],
-    ['room-goodbye.mp3', 'Bye for now!'],
-    ['sound-on.mp3', '声音开.'],
-    ['sound-off.mp3', 'Sound off.'],
-    ['hero-wooh-hi.mp3', "Woof! Hi! I'm Muffin."],
-    ['world-welcome.mp3', "Welcome to Muffin's Corner!"],
-    ['age-pill.mp3', '3 至 7 岁.'],
-    ['vet-step1.mp3', 'Soft voice: Hello, friend. I am the helper today.'],
-    ['vet-step2.mp3', 'Gentle check: ears, paws, tummy, one at a time.'],
-    ['vet-step3.mp3', 'A pretend bandage or a soft blanket.'],
-    ['vet-step4.mp3', 'Water and rest. You are safe.'],
-    ['vet-step5.mp3', 'A thank-you hug or high-five.'],
-    ['vet-courage.mp3', 'Care is a kind of courage.'],
-    ['feed-yum.mp3', 'Yum!'],
-    ['body-intro.mp3', 'Muffin feels funny somewhere! Can you find where? Tap the spot on Muffin!'],
-    ['body-tummy-ask.mp3', 'My tummy feels rumbly. Where is my tummy?'],
-    ['body-tummy-yes.mp3', 'Yes! My tummy! A warm hug helps rumbly tummies.'],
-    ['body-ear-ask.mp3', 'My ear feels buzzy. Where is my ear?'],
-    ['body-ear-yes.mp3', 'Yes! My ear! Being still and quiet helps buzzy ears.'],
-    ['body-head-ask.mp3', 'My head feels hurty. Where is my head?'],
-    ['body-head-yes.mp3', 'Yes! My head! Rest and water help hurty heads.'],
-    ['body-paw-ask.mp3', 'My paw feels ouchy. Where is my paw?'],
-    ['body-paw-yes.mp3', 'Yes! My paw! A soft bandage helps ouchy paws.'],
-    ['body-throat-ask.mp3', 'My throat feels scratchy. Where is my throat?'],
-    ['body-throat-yes.mp3', 'Yes! My throat! Warm water helps scratchy throats.'],
-    ['body-alldone.mp3', 'You found them all! You are such a good friend!'],
-    ['body-tryagain.mp3', 'Hmm, not there. Try again!'],
-    ['energy-day.mp3', 'What a wonderful day! You took such good care of Muffin!'],
-    ['energy-intro.mp3', 'Muffin has five energy bones! Spend them on fun things. When they run out, we rest.'],
-    ['energy-wiggle.mp3', 'Wiggle time! That took two bones!'],
-    ['energy-story.mp3', 'Story time! That took one bone!'],
-    ['energy-movie.mp3', 'Movie time! That took one bone!'],
-    ['energy-empty.mp3', 'All out of bones! Time to rest. Resting is a kind of playing!'],
-    ['energy-rested.mp3', 'Mmm, all rested! The bones are back!'],
-    ['water-intro.mp3', 'Some flowers are thirsty! Tap the water drops to give them a drink. Count with me!'],
-    ['water-bloom.mp3', 'Beautiful! The flower bloomed! Drinking water helps you grow, just like flowers!'],
-    ['place-cozy.mp3', 'Welcome to the Cozy Corner. Today we rest and breathe.'],
-    ['cozy-breath.mp3', 'Breathe in... and breathe out. Good.'],
-    ['sign-more.mp3', "This is 'more' in Luna's paw signs! Paw up high means more!"],
-    ['sign-help.mp3', "This is 'help' in Luna's paw signs! Paws together means help!"],
-    ['sign-rest.mp3', "This is 'rest' in Luna's paw signs! Paw tucked in means rest!"],
-    ['sign-water.mp3', "This is 'water' in Luna's paw signs! Paw down means water, please!"],
-    ['sign-love.mp3', "This is 'love' in Luna's paw signs! Paws make a heart for love!"]
+    ['movie-narrate-hoses.mp3', '我看见两根水管！咔嚓！咔嚓！院子安全啦！'],
+    ['movie-narrate-metal.mp3', '这根是金属的。连金属也打不过 Muffin！'],
+    ['movie-narrate-victory.mp3', '十根水管，没有一个留下。睡觉时间到。英雄也需要睡觉。'],
+    ['place-letters.mp3', '欢迎来到字母花园！点一个字母，跟我一起念。'],
+    ['place-treats.mp3', '欢迎来到零食摊！加一块零食，跟我一起数。'],
+    ['place-wiggles.mp3', '欢迎来到扭扭草地！选一个动作，跟我一起扭。'],
+    ['place-feelings.mp3', '欢迎来到心情门廊！点一种心情。所有心情在这里都受欢迎。'],
+    ['place-vet.mp3', '欢迎来到动物诊所！我们一起温柔地照顾一个朋友。'],
+    ['place-story.mp3', '欢迎来到故事小角落！窝好，听一个小故事。'],
+    ['place-movies.mp3', "欢迎来到 Muffin 的电影！水管蛇的传说。"],
+    ['room-goodbye.mp3', '谢谢你跟我玩。很快再见！'],
+    ['sound-on.mp3', '声音开。'],
+    ['sound-off.mp3', '声音关。'],
+    ['hero-wooh-hi.mp3', "呜！你好呀！我是 Muffin。来跟我玩吧！"],
+    ['world-welcome.mp3', "欢迎来到我的世界！滑一滑逛一逛，再点一个地方，我们一起玩。"],
+    ['age-pill.mp3', "Muffin 的小角落是给 3 至 7 岁小朋友的，而且免费。"],
+    ['vet-step1.mp3', '第一步。轻轻说话。说：你好，朋友。今天我是小帮手。'],
+    ['vet-step2.mp3', '第二步。轻轻检查：耳朵、爪爪、肚子，一次一个。'],
+    ['vet-step3.mp3', '第三步。一个假装的创可贴，或者一条软软的毯子。'],
+    ['vet-step4.mp3', '第四步。喝水和休息。你很安全。'],
+    ['vet-step5.mp3', '第五步。一个谢谢的抱抱，或者击掌。'],
+    ['vet-courage.mp3', '照顾别人，也是一种勇敢。'],
+    ['feed-yum.mp3', '啊呜啊呜！谢谢你的零食！太好吃啦！'],
+    ['body-intro.mp3', 'Muffin 有个地方不舒服！你能找到在哪里吗？点一点 Muffin 身上的地方！'],
+    ['body-tummy-ask.mp3', '我的肚子咕噜咕噜。我的肚子在哪里？'],
+    ['body-tummy-yes.mp3', '对啦！我的肚子！暖暖的抱抱能帮咕噜咕噜的肚子。'],
+    ['body-ear-ask.mp3', '我的耳朵嗡嗡响。我的耳朵在哪里？'],
+    ['body-ear-yes.mp3', '对啦！我的耳朵！安安静静的，能帮嗡嗡响的耳朵。'],
+    ['body-head-ask.mp3', '我的头疼。我的头在哪里？'],
+    ['body-head-yes.mp3', '对啦！我的头！休息和喝水能帮疼疼的头。'],
+    ['body-paw-ask.mp3', '我的爪爪疼。我的爪爪在哪里？'],
+    ['body-paw-yes.mp3', '对啦！我的爪爪！软软的创可贴能帮疼疼的爪爪。'],
+    ['body-throat-ask.mp3', '我的喉咙痒痒的。我的喉咙在哪里？'],
+    ['body-throat-yes.mp3', '对啦！我的喉咙！暖暖的水能帮痒痒的喉咙。'],
+    ['body-alldone.mp3', '你全找到啦！你真是个好朋友！'],
+    ['body-tryagain.mp3', '嗯，不在那里。再试一次！'],
+    ['energy-day.mp3', '多么美好的一天！你把 Muffin 照顾得真好！'],
+    ['energy-intro.mp3', 'Muffin 有五块能量骨头！用它们做有趣的事。用完了，我们就休息。休息也是一种玩。'],
+    ['energy-wiggle.mp3', '扭扭时间！用了两块骨头！'],
+    ['energy-story.mp3', '故事时间！用了一块骨头！'],
+    ['energy-movie.mp3', '电影时间！用了一块骨头！'],
+    ['energy-empty.mp3', '骨头用完啦！休息时间到。休息也是一种玩！'],
+    ['energy-rested.mp3', '嗯，休息好啦！骨头回来了！'],
+    ['water-intro.mp3', '有些花口渴了！点一点水滴，给它们喝水。跟我一起数！'],
+    ['water-bloom.mp3', '真漂亮！花开啦！喝水帮助你长大，就像花一样！'],
+    ['place-cozy.mp3', '欢迎来到舒服小角落。今天我们休息和呼吸。休息也是一种玩。'],
+    ['cozy-breath.mp3', '吸气，呼气。很好。再来一次。吸气，呼气。轻轻的，慢慢的。你做得真好。'],
+    ['sign-more.mp3', "这是 Luna 表示还要的爪爪手势！爪爪举高高，就是还要！"],
+    ['sign-help.mp3', "这是 Luna 表示帮忙的爪爪手势！爪爪合在一起，就是帮忙！"],
+    ['sign-rest.mp3', "这是 Luna 表示休息的爪爪手势！爪爪收起来，就是休息！"],
+    ['sign-water.mp3', "这是 Luna 表示水的爪爪手势！爪爪向下，就是请给我水！"],
+    ['sign-love.mp3', "这是 Luna 表示爱的爪爪手势！爪爪做成爱心，就是爱！"]
   ];
+  var FEEL_WORDS = { happy: '开心', tired: '累了', brave: '勇敢', still: '安静', silly: '傻乎乎', curious: '好奇', sad: '难过', proud: '自豪' };
   function captionFor(src) {
     if (!src) return '';
     for (var i = 0; i < EXPLICIT_CAPTIONS.length; i++) {
@@ -1348,19 +1468,19 @@
     if ((m = src.match(/letter-([a-z])\.mp3/))) {
       var L = m[1].toUpperCase();
       if (typeof letterNames !== 'undefined' && letterNames[L]) return letterNames[L] + '.';
-      return 'Letter ' + L + '.';
+      return '字母 ' + L + '.';
     }
     if ((m = src.match(/(?:number|count)-(\d+)\.mp3/))) {
       var n = parseInt(m[1], 10);
-      if (n >= 0 && n <= 10) return 'Number ' + NUMBER_WORDS[n] + '.';
+      if (n >= 0 && n <= 10) return '数字 ' + NUMBER_WORDS[n] + '.';
     }
     if ((m = src.match(/feel-([a-z]+)\.mp3/))) {
-      return 'Feeling: ' + m[1].charAt(0).toUpperCase() + m[1].slice(1) + '.';
+      return '心情：' + (FEEL_WORDS[m[1]] || m[1]) + '。';
     }
     if ((m = src.match(/(wiggle[A-Za-z]+)\.mp3/))) {
-      if (WIGGLE_WORDS[m[1]]) return 'Move: ' + WIGGLE_WORDS[m[1]] + '.';
+      if (WIGGLE_WORDS[m[1]]) return '动作：' + WIGGLE_WORDS[m[1]] + '.';
     }
-    if (/story(title)?-\d\.mp3/.test(src)) return 'Story time!';
+    if (/story(title)?-\d\.mp3/.test(src)) return '故事时间！';
     return '';
   }
   function showCaption(text) {
@@ -1376,7 +1496,7 @@
     captionsOn = !captionsOn;
     document.body.classList.toggle('captions', captionsOn);
     captionsToggle.setAttribute('aria-pressed', captionsOn ? 'true' : 'false');
-    if (captionsLabel) captionsLabel.textContent = captionsOn ? 'Captions on' : '字幕关';
+    if (captionsLabel) captionsLabel.textContent = captionsOn ? '字幕开' : '字幕关';
     if (!captionsOn && captionBar) captionBar.classList.remove('show');
   });
   var quietEffects = false;
@@ -1386,24 +1506,78 @@
   if (quietToggle) quietToggle.addEventListener('click', function () {
     quietEffects = !quietEffects;
     quietToggle.setAttribute('aria-pressed', quietEffects ? 'true' : 'false');
-    if (quietLabel) quietLabel.textContent = quietEffects ? 'Quiet sounds on' : '静音关';
+    if (quietLabel) quietLabel.textContent = quietEffects ? '小声模式开' : '小声模式关';
   });
 
+  var audioCache = {};
+  var audioUnlocked = false;
+  var fxContext = null;
+  function unlockAudio() {
+    if (audioUnlocked) return;
+    audioUnlocked = true;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) { fxContext = fxContext || new AC(); if (fxContext.resume) fxContext.resume(); }
+    } catch (e) {}
+    [AUDIO.heroWoohHi, AUDIO.worldWelcome,
+     'images/muffin-corner/audio/place-letters.mp3', 'images/muffin-corner/audio/place-treats.mp3',
+     'images/muffin-corner/audio/place-wiggles.mp3', 'images/muffin-corner/audio/place-feelings.mp3',
+     'images/muffin-corner/audio/place-vet.mp3', 'images/muffin-corner/audio/place-story.mp3',
+     'images/muffin-corner/audio/place-movies.mp3'].forEach(function (src) {
+      try {
+        var a = new Audio(src + '?v=' + AUDIO_VERSION);
+        a.preload = 'auto';
+        audioCache[src] = a;
+      } catch (e) {}
+    });
+    if ('speechSynthesis' in window) { try { window.speechSynthesis.getVoices(); } catch (e) {} }
+  }
+  document.addEventListener('pointerdown', unlockAudio, { once: true });
+  document.addEventListener('keydown', unlockAudio, { once: true });
+  function playTone(freq, seconds, type, gainValue, delay) {
+    if (!soundOn || quietEffects) return;
+    unlockAudio();
+    if (!fxContext) return;
+    try {
+      var t = fxContext.currentTime + (delay || 0);
+      var osc = fxContext.createOscillator();
+      var gain = fxContext.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(gainValue || 0.05, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + seconds);
+      osc.connect(gain); gain.connect(fxContext.destination);
+      osc.start(t); osc.stop(t + seconds + 0.02);
+    } catch (e) {}
+  }
+  function crunchSound() {
+    playTone(180, 0.09, 'square', 0.035, 0);
+    playTone(120, 0.11, 'square', 0.03, 0.13);
+    playTone(220, 0.08, 'square', 0.025, 0.27);
+  }
+  function chimeSound(step) { playTone(520 + (step || 1) * 90, 0.35, 'sine', 0.045, 0); }
   function playAudio(src) {
     if (!soundOn || !src) return;
     if (quietEffects && EFFECT_RE.test(src)) return;
-    showCaption(captionFor(src));
+    unlockAudio();
+    var caption = captionFor(src);
+    showCaption(caption);
     try {
       if (currentAudio) {
         currentAudio.pause();
         currentAudio.currentTime = 0;
       }
       var url = src + (src.indexOf('?') === -1 ? '?' : '&') + 'v=' + AUDIO_VERSION;
-      currentAudio = new Audio(url);
-      currentAudio.play().catch(function () {
-        // File not present yet or autoplay blocked; silent fail is intentional
+      currentAudio = audioCache[src] || new Audio(url);
+      audioCache[src] = currentAudio;
+      var thisAudio = currentAudio;
+      var p = thisAudio.play();
+      if (p && p.catch) p.catch(function () {
+        if (caption && currentAudio === thisAudio) speakLabel(caption);
       });
-    } catch (e) {}
+    } catch (e) {
+      if (caption) speakLabel(caption);
+    }
   }
 
   function stopAudio() {
@@ -1425,7 +1599,7 @@
         soundToggle.setAttribute('aria-pressed', 'false');
         soundToggle.classList.toggle('is-muted', true);
         soundIcon.textContent = '🔇';
-        soundLabel.textContent = 'Sound off';
+        soundLabel.textContent = '声音关';
         stopAudio();
       }, 1200);
     } else {
@@ -1444,7 +1618,7 @@
   function setCalm(on) {
     document.body.classList.toggle('calm', on);
     if (calmToggle) calmToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
-    if (calmLabel) calmLabel.textContent = on ? 'Calm motion on' : '舒缓动作关';
+    if (calmLabel) calmLabel.textContent = on ? '安静动作开' : '安静动作关';
   }
   var osReduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var manualCalm = osReduced;
@@ -1476,17 +1650,17 @@
     document.body.classList.toggle('cozy', on);
     refreshCalm();
     if (cozyToggle) cozyToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
-    if (cozyLabel) cozyLabel.textContent = on ? 'Cozy day on' : '舒适模式关';
+    if (cozyLabel) cozyLabel.textContent = on ? '舒服日开' : '舒服日关';
     PLACE_WELCOME.wiggles = on ? 'images/muffin-corner/audio/place-cozy.mp3' : 'images/muffin-corner/audio/place-wiggles.mp3';
-    if (wigglesRoomTitle) wigglesRoomTitle.textContent = on ? 'Cozy Corner' : origRoomTitle;
-    if (wigglesRoomSay) wigglesRoomSay.innerHTML = on ? '<strong>Muffin says:</strong> Welcome to the Cozy Corner. Today we rest and breathe. Resting is a kind of playing.' : origRoomSay;
-    if (wigglesDoorSpan) wigglesDoorSpan.textContent = on ? 'Cozy' : 'Wiggles';
-    if (wigglesDoorBtn) wigglesDoorBtn.setAttribute('aria-label', on ? 'Visit the Cozy Corner' : 'Visit the Wiggle Meadow');
-    if (wigglesH) wigglesH.textContent = on ? 'Cozy corner' : origH;
-    if (wigglesHow) wigglesHow.textContent = on ? 'Cozy day. Rest your body. Breathe with Muffin.' : origHow;
+    if (wigglesRoomTitle) wigglesRoomTitle.textContent = on ? '舒服小角落' : origRoomTitle;
+    if (wigglesRoomSay) wigglesRoomSay.innerHTML = on ? '<strong>Muffin 说：</strong>欢迎来到舒服小角落。今天我们休息和呼吸。休息也是一种玩。' : origRoomSay;
+    if (wigglesDoorSpan) wigglesDoorSpan.textContent = on ? '舒服' : '扭扭';
+    if (wigglesDoorBtn) wigglesDoorBtn.setAttribute('aria-label', on ? '去舒服小角落' : '去扭扭草地');
+    if (wigglesH) wigglesH.textContent = on ? '舒服小角落' : origH;
+    if (wigglesHow) wigglesHow.textContent = on ? '舒服日。让身体休息。跟 Muffin 一起呼吸。' : origHow;
     document.querySelectorAll('.wiggle-btn').forEach(function (b) { b.hidden = on; });
     if (cozyPanel) cozyPanel.hidden = !on;
-    if (heroHello) heroHello.innerHTML = on ? '<strong>Woof. Hi.</strong> Cozy day. We are resting and breathing today. That is a kind of playing.' : origHero;
+    if (heroHello) heroHello.innerHTML = on ? '<strong>汪。你好。</strong>舒服日。今天我们休息和呼吸。这也是一种玩。' : origHero;
   }
   if (cozyToggle) cozyToggle.addEventListener('click', function () { setCozy(!cozyOn); });
   var cozyBreath = document.getElementById('cozy-breath');
@@ -1506,6 +1680,7 @@
     try {
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-CN';
       u.rate = 0.95; u.pitch = 1.1;
       window.speechSynthesis.speak(u);
       showCaption(text);
@@ -1518,7 +1693,7 @@
   document.addEventListener('pointerdown', function (e) {
     var btn = e.target && e.target.closest ? e.target.closest('button') : null;
     if (!btn) return;
-    if (btn.closest('.water-break,.energy-game,.body-game')) return; // game buttons: every press plays
+    if (btn.closest('.water-break,.energy-game,.body-game') || btn.id === 'grownup-gate') return; // game + gate buttons handle their own press
     holdFired = false; holdBtn = btn;
     holdTimer = setTimeout(function () {
       holdFired = true;
@@ -1535,13 +1710,171 @@
   });
   document.addEventListener('click', function (e) {
     var btn = e.target && e.target.closest ? e.target.closest('button') : null;
-    if (!btn) return;
+    if (!btn || btn.id === 'grownup-gate') return;
     if (holdFired) { holdFired = false; e.stopPropagation(); e.preventDefault(); return; }
     var now = Date.now();
     var last = parseInt(btn.getAttribute('data-last-tap') || '0', 10);
     if (now - last < 700) { e.stopPropagation(); e.preventDefault(); return; }
     btn.setAttribute('data-last-tap', String(now));
   }, true);
+
+
+  // --- Gentle rewards: sparkles + a sticker book kept only on this device ---
+  var STICKERS = [
+    { id: 'letter', emoji: '🐾', label: '字母爪爪', x: 18, y: 62 },
+    { id: 'treat', emoji: '🦴', label: '零食骨头', x: 34, y: 72 },
+    { id: 'flower', emoji: '🌸', label: '浇水花花', x: 52, y: 66 },
+    { id: 'wiggle', emoji: '☀️', label: '扭扭太阳', x: 68, y: 24 },
+    { id: 'feeling', emoji: '💛', label: '心情爱心', x: 62, y: 74 },
+    { id: 'vet', emoji: '🩹', label: '照顾小帮手', x: 80, y: 62 },
+    { id: 'story', emoji: '⭐', label: '故事星星', x: 42, y: 28 }
+  ];
+  var stickerState = { earned: {}, placed: {} };
+  try {
+    var savedStickers = JSON.parse(window.localStorage.getItem('muffinCornerStickersV1') || '{}');
+    if (savedStickers && typeof savedStickers === 'object') {
+      stickerState.earned = savedStickers.earned || {};
+      stickerState.placed = savedStickers.placed || {};
+    }
+  } catch (e) {}
+  function saveStickers() {
+    try { window.localStorage.setItem('muffinCornerStickersV1', JSON.stringify(stickerState)); } catch (e) {}
+  }
+  function sparkleBurst(anchor, emoji) {
+    var layer = document.querySelector('.sparkle-layer');
+    if (!layer) {
+      layer = document.createElement('div');
+      layer.className = 'sparkle-layer';
+      layer.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(layer);
+    }
+    var r = anchor && anchor.getBoundingClientRect ? anchor.getBoundingClientRect() : null;
+    var cx = r ? r.left + r.width / 2 : window.innerWidth / 2;
+    var cy = r ? r.top + r.height / 2 : window.innerHeight / 2;
+    var calm = document.body.classList.contains('calm');
+    var bits = calm ? ['⭐'] : [emoji || '✨', '✨', '⭐', '💛', '✨', '⭐'];
+    bits.forEach(function (bit, i) {
+      var el = document.createElement('span');
+      el.className = 'sparkle-bit';
+      el.textContent = bit;
+      el.style.left = cx + 'px';
+      el.style.top = cy + 'px';
+      el.style.setProperty('--dx', ((i - 2.5) * 34) + 'px');
+      el.style.setProperty('--dy', (-46 - (i % 3) * 24) + 'px');
+      layer.appendChild(el);
+      setTimeout(function () { el.remove(); }, calm ? 1400 : 1250);
+    });
+  }
+  function renderStickers() {
+    var row = document.getElementById('sticker-row');
+    var scene = document.getElementById('sticker-scene');
+    if (!row || !scene) return;
+    row.innerHTML = '';
+    scene.querySelectorAll('.scene-sticker').forEach(function (el) { el.remove(); });
+    STICKERS.forEach(function (sticker) {
+      var earned = !!stickerState.earned[sticker.id];
+      var placed = earned && !!stickerState.placed[sticker.id];
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sticker-btn' + (earned ? ' earned' : '') + (placed ? ' placed' : '');
+      b.innerHTML = '<span class="sticker-emoji" aria-hidden="true">' + sticker.emoji + '</span>' + sticker.label;
+      b.setAttribute('aria-label', earned ? (placed ? '把贴纸拿下来：' + sticker.label + '' : '把贴纸放进院子：' + sticker.label + '') : sticker.label + ' 贴纸还没得到。继续玩吧。');
+      b.addEventListener('click', function () {
+        var fb = document.getElementById('sticker-feedback');
+        if (!stickerState.earned[sticker.id]) {
+          if (fb) fb.textContent = '那张贴纸还在等你。在 Muffin 的世界里玩，就能得到它。';
+          sparkleBurst(b, '⭐');
+          return;
+        }
+        stickerState.placed[sticker.id] = !stickerState.placed[sticker.id];
+        saveStickers();
+        renderStickers();
+        if (fb) fb.textContent = stickerState.placed[sticker.id] ? sticker.label + ' 在你的院子里啦！' : sticker.label + ' 回到书里了。';
+      });
+      row.appendChild(b);
+      if (placed) {
+        var s = document.createElement('span');
+        s.className = 'scene-sticker';
+        s.textContent = sticker.emoji;
+        s.style.left = sticker.x + '%';
+        s.style.top = sticker.y + '%';
+        s.setAttribute('aria-hidden', 'true');
+        scene.appendChild(s);
+      }
+    });
+  }
+  function awardSticker(id, anchor) {
+    var sticker = STICKERS.filter(function (x) { return x.id === id; })[0];
+    if (!sticker) return;
+    var first = !stickerState.earned[id];
+    stickerState.earned[id] = true;
+    if (first) stickerState.placed[id] = true;
+    saveStickers();
+    renderStickers();
+    sparkleBurst(anchor || document.getElementById('sticker-scene'), sticker.emoji);
+    var fb = document.getElementById('sticker-feedback');
+    if (fb && first) fb.textContent = '你得到了贴纸：' + sticker.label + '！它在你的院子里啦。';
+  }
+  renderStickers();
+  var stickerClear = document.getElementById('sticker-clear');
+  if (stickerClear) stickerClear.addEventListener('click', function () {
+    stickerState = { earned: {}, placed: {} };
+    saveStickers();
+    renderStickers();
+    var fb = document.getElementById('sticker-feedback');
+    if (fb) fb.textContent = '这台机器里的贴纸清掉了。新的贴纸在等你。';
+  });
+
+  // --- Grown-up gate: hold two seconds; keyboard grown-ups can press Enter ---
+  (function () {
+    var gate = document.getElementById('grownup-gate');
+    var panel = document.getElementById('grownup-panel');
+    if (!gate || !panel) return;
+    var fill = gate.querySelector('.gate-fill');
+    var label = gate.querySelector('.gate-label');
+    var timer = null, raf = null, start = 0, openedByHold = false;
+    function setOpen(open) {
+      panel.hidden = !open;
+      gate.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (label) label.textContent = open ? '🔓 大人角落打开了。点一下关上' : '🔒 大人：按住 2 秒';
+      if (fill) fill.style.width = open ? '100%' : '0';
+    }
+    function cancelHold() {
+      if (timer) { clearTimeout(timer); timer = null; }
+      if (raf) { cancelAnimationFrame(raf); raf = null; }
+      if (panel.hidden && fill) fill.style.width = '0';
+    }
+    function tick() {
+      var pct = Math.min(100, ((Date.now() - start) / 2000) * 100);
+      if (fill) fill.style.width = pct + '%';
+      if (pct < 100 && timer) raf = requestAnimationFrame(tick);
+    }
+    gate.addEventListener('pointerdown', function (e) {
+      if (!panel.hidden) return;
+      e.preventDefault();
+      openedByHold = false;
+      start = Date.now();
+      cancelHold();
+      timer = setTimeout(function () {
+        timer = null;
+        openedByHold = true;
+        setOpen(true);
+        sparkleBurst(gate, '⭐');
+      }, 2000);
+      tick();
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
+      gate.addEventListener(ev, function () { if (panel.hidden) cancelHold(); });
+    });
+    gate.addEventListener('click', function (e) {
+      if (openedByHold) { openedByHold = false; e.preventDefault(); return; }
+      if (!panel.hidden) setOpen(false);
+      else if (e.detail === 0) setOpen(true); // keyboard / assistive activation
+    });
+    gate.addEventListener('keydown', function (e) {
+      if ((e.key === 'Enter' || e.key === ' ') && panel.hidden) { e.preventDefault(); setOpen(true); }
+    });
+  })();
 
   // --- Muffin narrates: audio description for the movies ---
   document.querySelectorAll('[data-narrate]').forEach(function (btn) {
@@ -1571,7 +1904,7 @@
     var on = !document.body.classList.contains('soft');
     document.body.classList.toggle('soft', on);
     softToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
-    if (softLabel) softLabel.textContent = on ? 'Soft colors on' : '柔和颜色关';
+    if (softLabel) softLabel.textContent = on ? '柔和颜色开' : '柔和颜色关';
   });
 
   // --- Luna's paw signs ---
@@ -1590,11 +1923,11 @@
     love: 'images/muffin-corner/sign-love.webp'
   };
   var SIGN_WORDS = {
-    more: 'More: paw up high.',
-    help: 'Help: paws together.',
-    rest: 'Rest: paw tucked in.',
-    water: 'Water: paw down.',
-    love: 'Love: paws make a heart.'
+    more: '还要：爪爪举高高。',
+    help: '帮忙：爪爪合在一起。',
+    rest: '休息：爪爪收起来。',
+    water: '水：爪爪向下。',
+    love: '爱：爪爪做成爱心。'
   };
   document.querySelectorAll('.sign-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -1630,31 +1963,35 @@
       var fig = document.createElement('figure');
       fig.className = 'flower';
       var img = document.createElement('img');
-      img.src = THIRSTY_IMG; img.alt = 'A thirsty flower'; img.className = 'flower-pic'; img.setAttribute('aria-hidden', 'true');
+      img.src = THIRSTY_IMG; img.alt = '一朵口渴的花'; img.className = 'flower-pic'; img.setAttribute('aria-hidden', 'true');
       var cap = document.createElement('figcaption');
-      cap.textContent = 'Flower ' + (fi + 1) + ' needs ' + need + (need > 1 ? ' drops' : ' drop');
+      cap.textContent = '第 ' + (fi + 1) + ' 朵花需要 ' + need + (need > 1 ? ' 滴水' : ' 滴水');
       var dropRow = document.createElement('div');
       dropRow.className = 'drop-row';
       dropRow.setAttribute('role', 'group');
-      dropRow.setAttribute('aria-label', 'Water drops for flower ' + (fi + 1));
+      dropRow.setAttribute('aria-label', '水滴，花 ' + (fi + 1));
       var filled = 0;
       var bloomed = false;
       for (var d = 1; d <= need; d++) {
         (function (n) {
           var b = document.createElement('button');
           b.type = 'button'; b.className = 'drop';
-          b.setAttribute('aria-label', 'Give flower ' + (fi + 1) + ' drop ' + n + ' of ' + need);
+          b.setAttribute('aria-label', '给第 ' + (fi + 1) + ' 朵花第 ' + n + ' 滴，一共 ' + need);
           b.addEventListener('click', function () {
             if (b.classList.contains('filled') || bloomed) return;
             b.classList.add('filled'); b.textContent = '💧';
             filled++;
+            img.style.transform = 'scale(' + (0.78 + 0.3 * (filled / need)) + ')';
+            chimeSound(filled);
             playAudio(AUDIO['number' + filled]);
             if (filled >= need && !bloomed) {
               bloomed = true;
               img.src = BLOOM_IMG;
+              img.style.transform = 'scale(1.14)';
+              sparkleBurst(img, '🌸');
               img.classList.remove('pop'); void img.offsetWidth; img.classList.add('pop');
               playAudio('images/muffin-corner/audio/water-bloom.mp3');
-              if (waterFeedback) waterFeedback.textContent = 'Flower ' + (fi + 1) + ' bloomed!';
+              if (waterFeedback) waterFeedback.textContent = '第 ' + (fi + 1) + ' 朵花开啦！';
               checkAllBloomed();
             }
           });
@@ -1665,13 +2002,14 @@
       flowerRow.appendChild(fig);
     });
     if (waterAgain) waterAgain.hidden = true;
-    if (waterFeedback) waterFeedback.textContent = 'Tap the drops to water the flowers.';
+    if (waterFeedback) waterFeedback.textContent = '点一点水滴，给花浇水。';
   }
   function checkAllBloomed() {
     if (!flowerRow) return;
     var bloomed = flowerRow.querySelectorAll('.flower-pic.pop').length;
     if (bloomed >= 3) {
-      if (waterFeedback) waterFeedback.textContent = 'All flowers watered! Beautiful!';
+      if (waterFeedback) waterFeedback.textContent = '花都浇好啦！真漂亮！';
+      awardSticker('flower', flowerRow);
       if (waterAgain) waterAgain.hidden = false;
     }
   }
@@ -1692,9 +2030,9 @@
   var WIGGLE_IMGS = ['wiggle-stretch','wiggle-shake','wiggle-freeze','wiggle-march','wiggle-tiptoe','wiggle-breath'];
   var STORY_IMGS = ['story-pillow','story-sunny','story-luna'];
   var STORY_LINES = [
-    'Muffin found the sunniest spot and melted right into it.',
-    'Luna told a joke. It was not funny. They laughed anyway.',
-    'Muffin dreamed she was queen of the hose snakes.'
+    'Muffin 找到太阳最暖的地方，融化在那里了。',
+    'Luna 讲了一个笑话。不好笑。她们还是笑了。',
+    'Muffin 梦见自己是水管蛇的女王。'
   ];
   function showMoment(src, line) {
     if (energyMoment) {
@@ -1711,7 +2049,7 @@
     s.textContent = '⭐'; s.setAttribute('aria-hidden', 'true');
     dayStars.appendChild(s);
     var n = dayStars.querySelectorAll('span').length;
-    dayStars.setAttribute('aria-label', n + (n === 1 ? ' adventure' : ' adventures') + ' today');
+    dayStars.setAttribute('aria-label', n + (n === 1 ? ' 次冒险' : ' 次冒险') + '，就在今天');
   }
   function renderBones() {
     if (!bonesRow) return;
@@ -1723,7 +2061,7 @@
       s.setAttribute('aria-hidden', 'true');
       bonesRow.appendChild(s);
     }
-    bonesRow.setAttribute('aria-label', bones + ' of ' + BONE_MAX + ' energy bones');
+    bonesRow.setAttribute('aria-label', bones + ' 滴，一共 ' + BONE_MAX + ' 块能量骨头');
     if (energyMuffin) energyMuffin.src = 'images/muffin-corner/' + (bones >= 3 ? 'feel-happy.webp' : 'feel-tired.webp');
   }
   if (energyHear) energyHear.addEventListener('click', function () {
@@ -1734,7 +2072,7 @@
       var cost = parseInt(btn.getAttribute('data-cost'), 10);
       var act = btn.getAttribute('data-act');
       if (bones < cost) {
-        if (energyFeedback) energyFeedback.textContent = 'Not enough bones. Let Muffin rest first!';
+        if (energyFeedback) energyFeedback.textContent = '骨头不够。先让 Muffin 休息吧！';
         playAudio('images/muffin-corner/audio/energy-empty.mp3');
         return;
       }
@@ -1743,7 +2081,7 @@
       addStar();
       if (act === 'wiggle') {
         var w = WIGGLE_IMGS[Math.floor(Math.random() * WIGGLE_IMGS.length)];
-        showMoment('images/muffin-corner/' + w + '.webp', 'Wiggle time!');
+        showMoment('images/muffin-corner/' + w + '.webp', '扭扭时间！');
         playAudio('images/muffin-corner/audio/' + w + '.mp3');
         var moveAudio = currentAudio;
         if (moveAudio) {
@@ -1761,27 +2099,27 @@
         showMoment('images/muffin-corner/' + STORY_IMGS[si] + '.webp', STORY_LINES[si]);
         playAudio('images/muffin-corner/audio/energy-story.mp3');
       } else if (act === 'movie') {
-        showMoment('images/muffin-corner/movies-metal-showdown.webp', 'Muffin watches the legend of the hose snake!');
+        showMoment('images/muffin-corner/movies-metal-showdown.webp', 'Muffin 在看水管蛇的传说！');
         playAudio('images/muffin-corner/audio/energy-movie.mp3');
       }
-      if (energyFeedback) energyFeedback.textContent = bones + (bones === 1 ? ' bone' : ' bones') + ' left.';
+      if (energyFeedback) energyFeedback.textContent = bones + (bones === 1 ? ' 块骨头剩下来' : ' 块骨头剩下来') + '。';
       if (bones === 0) {
         setTimeout(function () {
           if (energyMuffin) energyMuffin.src = 'images/muffin-corner/feel-tired.webp';
           playAudio('images/muffin-corner/audio/energy-day.mp3');
-          if (energyFeedback) energyFeedback.textContent = 'Muffin is a puddle! What a wonderful day!';
-          if (energyLine) energyLine.textContent = 'Muffin flopped. She is a puddle now.';
+          if (energyFeedback) energyFeedback.textContent = 'Muffin 变成一滩啦！多么美好的一天！';
+          if (energyLine) energyLine.textContent = 'Muffin 趴下了。她现在是一滩。';
         }, 1800);
       }
     });
   });
   if (energyRest) energyRest.addEventListener('click', function () {
     if (bones >= BONE_MAX) {
-      if (energyFeedback) energyFeedback.textContent = 'Muffin is full of bones already!';
+      if (energyFeedback) energyFeedback.textContent = 'Muffin 的骨头已经满啦！';
       return;
     }
-    if (energyFeedback) energyFeedback.textContent = 'Resting...';
-    if (dayStars) { dayStars.innerHTML = ''; dayStars.setAttribute('aria-label', 'A new day begins'); }
+    if (energyFeedback) energyFeedback.textContent = '休息中……';
+    if (dayStars) { dayStars.innerHTML = ''; dayStars.setAttribute('aria-label', '新的一天开始了'); }
     var iv = setInterval(function () {
       bones++;
       renderBones();
@@ -1791,7 +2129,7 @@
           energyMuffin.classList.remove('pop'); void energyMuffin.offsetWidth; energyMuffin.classList.add('pop');
         }
         playAudio('images/muffin-corner/audio/energy-rested.mp3');
-        if (energyFeedback) energyFeedback.textContent = 'All rested! Bones are back! A brand-new day!';
+        if (energyFeedback) energyFeedback.textContent = '休息好啦！骨头回来了！全新的一天！';
         if (energyLine) energyLine.textContent = '';
       }
     }, 700);
@@ -1806,11 +2144,12 @@
   var bodyFeedback = document.getElementById('body-feedback');
   var bodyAgain = document.getElementById('body-again');
   var bodyHear = document.getElementById('body-hear');
+  var ZONE_WORDS = { tummy: '肚子', ear: '耳朵', head: '头', paw: '爪爪', throat: '喉咙' };
   function bodyAsk() {
     var zone = BODY_ROUNDS[bodyIdx];
     if (!zone) return;
     playAudio('images/muffin-corner/audio/body-' + zone + '-ask.mp3');
-    if (bodyFeedback) bodyFeedback.textContent = 'Where is Muffin\'s ' + zone + '? Tap it!';
+    if (bodyFeedback) bodyFeedback.textContent = 'Muffin 的' + (ZONE_WORDS[zone] || zone) + '在哪里？点一点它！';
   }
   function bodyZoneFromPoint(px, py) {
     var best = null, bestD = 30;
@@ -1832,13 +2171,13 @@
         var s = document.createElement('span');
         s.textContent = '\u2B50'; s.setAttribute('aria-hidden', 'true');
         bodyStars.appendChild(s);
-        bodyStars.setAttribute('aria-label', bodyStars.querySelectorAll('span').length + ' spots found');
+        bodyStars.setAttribute('aria-label', bodyStars.querySelectorAll('span').length + ' 个地方找到了');
       }
       bodyIdx++;
       if (bodyIdx >= BODY_ROUNDS.length) {
         setTimeout(function () {
           playAudio('images/muffin-corner/audio/body-alldone.mp3');
-          if (bodyFeedback) bodyFeedback.textContent = 'You found them all! You are such a good friend!';
+          if (bodyFeedback) bodyFeedback.textContent = '你全找到啦！你真是个好朋友！';
           if (bodyAgain) bodyAgain.hidden = false;
         }, 2600);
       } else {
@@ -1846,14 +2185,14 @@
       }
     } else {
       playAudio('images/muffin-corner/audio/body-tryagain.mp3');
-      if (bodyFeedback) bodyFeedback.textContent = 'Hmm, not there. Try again!';
+      if (bodyFeedback) bodyFeedback.textContent = '嗯，不在那里。再试一次！';
       setTimeout(bodyAsk, 3500);
     }
   }
   function bodyStart() {
     bodyIdx = 0;
     document.querySelectorAll('.body-zone').forEach(function (z) { z.classList.remove('found'); });
-    if (bodyStars) { bodyStars.innerHTML = ''; bodyStars.setAttribute('aria-label', 'No spots found yet'); }
+    if (bodyStars) { bodyStars.innerHTML = ''; bodyStars.setAttribute('aria-label', '还没有找到地方'); }
     if (bodyAgain) bodyAgain.hidden = true;
     playAudio('images/muffin-corner/audio/body-intro.mp3');
     setTimeout(bodyAsk, 5400);
@@ -1913,6 +2252,13 @@
     document.body.classList.add('is-room-open');
     var back = room.querySelector('[data-close-room]');
     if (back) back.focus();
+    var firstPlay = room.querySelector('[data-room-play] button:not([hidden]), [data-room-play] .tap-photo');
+    if (firstPlay) {
+      firstPlay.classList.remove('tap-first');
+      void firstPlay.offsetWidth;
+      firstPlay.classList.add('tap-first');
+      setTimeout(function () { firstPlay.classList.remove('tap-first'); }, 5200);
+    }
     playAudio(PLACE_WELCOME[place]);
   }
   function closeRoom(silent) {
@@ -1957,13 +2303,13 @@
 
   // --- Vet clinic: choose today's patient ---
   var patientFb = document.getElementById('patient-feedback');
-  var patientAudio = { Bear: 'patientBear', Bunny: 'patientBunny', Dino: 'patientDino' };
+  var patientAudio = { 熊熊: 'patientBear', 小兔子: 'patientBunny', 小恐龙: 'patientDino' };
   document.querySelectorAll('[data-patient]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       document.querySelectorAll('[data-patient]').forEach(function (b) { b.classList.remove('is-active'); });
       btn.classList.add('is-active');
       var p = btn.getAttribute('data-patient');
-      if (patientFb) patientFb.textContent = "Today's patient: " + p;
+      if (patientFb) patientFb.textContent = "今天的病人：" + p;
       var pop = document.getElementById('patient-pop');
       if (pop) {
         var em = btn.querySelector('.emoji');
@@ -1975,6 +2321,92 @@
       playAudio(AUDIO[patientAudio[p]]);
     });
   });
+
+
+  // --- Vet tools: tap a tool, tap the patient (or drag the tool) ---
+  (function () {
+    var pickedTool = null;
+    var usedTools = {};
+    var toolWords = {
+      listen: '听，听。咚，咚。一颗勇敢的小心脏。',
+      bandage: '创可贴贴好啦。软软的，贴得好好的。很快就会好。',
+      water: '小口，小口。水帮助身体好起来。',
+      blanket: '毯子盖好啦。舒服又安全。',
+      hug: '谢谢的抱抱。照顾别人，也是一种勇敢。'
+    };
+    var stage = document.querySelector('.patient-stage');
+    var pop = document.getElementById('patient-pop');
+    var fb = document.getElementById('vet-tool-feedback');
+    function patientName() {
+      var active = document.querySelector('.patient-btn.is-active');
+      return active ? active.getAttribute('data-patient') : '熊熊';
+    }
+    function useTool(tool, anchor) {
+      if (!toolWords[tool]) return;
+      usedTools[tool] = true;
+      document.querySelectorAll('[data-vet-tool]').forEach(function (b) {
+        b.classList.toggle('used', !!usedTools[b.getAttribute('data-vet-tool')]);
+        b.classList.remove('picked');
+      });
+      pickedTool = null;
+      if (stage) stage.classList.remove('tool-ready');
+      if (pop) {
+        pop.classList.remove('healed'); void pop.offsetWidth; pop.classList.add('healed');
+      }
+      var done = Object.keys(usedTools).length;
+      if (fb) fb.textContent = toolWords[tool] + ' ' + patientName() + ' 感觉被照顾了。（' + done + ' / 5 个照顾工具）';
+      chimeSound(done + 2);
+      sparkleBurst(anchor || pop, tool === 'hug' ? '💛' : '✨');
+      if (done >= 5) {
+        if (fb) fb.textContent = patientName() + ' 都照顾好啦！你是个温柔的小帮手。';
+        awardSticker('vet', pop);
+        playAudio('images/muffin-corner/audio/vet-courage.mp3');
+      }
+    }
+    document.querySelectorAll('[data-vet-tool]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        pickedTool = btn.getAttribute('data-vet-tool');
+        document.querySelectorAll('[data-vet-tool]').forEach(function (b) { b.classList.toggle('picked', b === btn); });
+        if (stage) stage.classList.add('tool-ready');
+        if (fb) fb.textContent = '现在点一点' + patientName() + '，用这个工具。';
+        sparkleBurst(btn, '✨');
+      });
+      btn.addEventListener('dragstart', function (e) {
+        pickedTool = btn.getAttribute('data-vet-tool');
+        if (e.dataTransfer) e.dataTransfer.setData('text/plain', pickedTool);
+      });
+    });
+    if (stage) {
+      stage.setAttribute('role', 'button');
+      stage.setAttribute('tabindex', '0');
+      stage.setAttribute('aria-label', '病人。选好照顾工具以后，点这里。');
+      stage.addEventListener('click', function () {
+        if (pickedTool) useTool(pickedTool, pop);
+        else if (fb) fb.textContent = '先选一个照顾工具，再点一点' + patientName() + '.';
+      });
+      stage.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (pickedTool) useTool(pickedTool, pop);
+          else if (fb) fb.textContent = '先选一个照顾工具，再点一点' + patientName() + '.';
+        }
+      });
+      stage.addEventListener('dragover', function (e) { e.preventDefault(); });
+      stage.addEventListener('drop', function (e) {
+        e.preventDefault();
+        var tool = (e.dataTransfer && e.dataTransfer.getData('text/plain')) || pickedTool;
+        useTool(tool, pop);
+      });
+    }
+    document.querySelectorAll('[data-patient]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        usedTools = {};
+        pickedTool = null;
+        document.querySelectorAll('[data-vet-tool]').forEach(function (b) { b.classList.remove('used'); b.classList.remove('picked'); });
+        if (fb) fb.textContent = '选一个工具，帮助' + btn.getAttribute('data-patient') + ' 感觉好一点。';
+      });
+    });
+  })();
 
   // --- World welcome from Muffin ---
   document.getElementById('world-hello').addEventListener('click', function () {
@@ -2007,15 +2439,15 @@
   var letterRow = document.getElementById('letter-row');
   var letterFb = document.getElementById('letter-feedback');
   var letterNames = {
-    A: 'A says ah, like apple', B: 'B says buh, like ball', C: 'C says kuh, like cat',
-    D: 'D says duh, like dog', E: 'E says eh, like egg', F: 'F says fff, like fun',
-    G: 'G says guh, like go', H: 'H says huh, like hug', I: 'I says ih, like in',
-    J: 'J says juh, like jump', K: 'K says kuh, like kite', L: 'L says luh, like Luna',
-    M: 'M says mmm, like Muffin', N: 'N says nnn, like nest', O: 'O says oh, like open',
-    P: 'P says puh, like pig', Q: 'Q says kwuh, like queen', R: 'R says rrr, like rabbit',
-    S: 'S says sss, like sun', T: 'T says tuh, like tiger', U: 'U says uh, like umbrella',
-    V: 'V says vvv, like vet', W: 'W says wuh, like whale', X: 'X says ex, like exit',
-    Y: 'Y says yuh, like yo-yo', Z: 'Z says zzz, like zebra'
+    A: 'A 读作 ah，像 apple（苹果）', B: 'B 读作 buh，像 ball（球）', C: 'C 读作 kuh，像 cat（猫）',
+    D: 'D 读作 duh，像 dog（狗）', E: 'E 读作 eh，像 egg（蛋）', F: 'F 读作 fff，像 fun（好玩）',
+    G: 'G 读作 guh，像 go（去）', H: 'H 读作 huh，像 hug（抱抱）', I: 'I 读作 ih，像 in（在里面）',
+    J: 'J 读作 juh，像 jump（跳）', K: 'K 读作 kuh，像 kite（风筝）', L: 'L 读作 luh，像 Luna',
+    M: 'M 读作 mmm，像 Muffin', N: 'N 读作 nnn，像 nest（鸟窝）', O: 'O 读作 oh，像 open（打开）',
+    P: 'P 读作 puh，像 pig（小猪）', Q: 'Q 读作 kwuh，像 queen（女王）', R: 'R 读作 rrr，像 rabbit（兔子）',
+    S: 'S 读作 sss，像 sun（太阳）', T: 'T 读作 tuh，像 tiger（老虎）', U: 'U 读作 uh，像 umbrella（雨伞）',
+    V: 'V 读作 vvv，像 vet（动物医生）', W: 'W 读作 wuh，像 whale（鲸鱼）', X: 'X 读作 ex，像 exit（出口）',
+    Y: 'Y 读作 yuh，像 yo-yo（悠悠球）', Z: 'Z 读作 zzz，像 zebra（斑马）'
   };
   var letterAudioKey = {
     A: 'letterA', B: 'letterB', C: 'letterC', D: 'letterD',
@@ -2039,17 +2471,17 @@
     b.type = 'button';
     b.className = 'letter-btn';
     b.textContent = L;
-    b.setAttribute('aria-label', 'Letter ' + L);
+    b.setAttribute('aria-label', '字母 ' + L);
     b.addEventListener('click', function () {
       letterRow.querySelectorAll('.letter-btn').forEach(function (x) { x.classList.remove('is-on'); });
       b.classList.add('is-on');
-      var phrase = letterNames[L] || ('Letter ' + L);
+      var phrase = letterNames[L] || ('字母 ' + L);
       letterFb.textContent = phrase;
       var lpop = document.getElementById('letter-pop');
       var letterPics = { M: 'images/muffin-corner/muffin-hero.webp', L: 'images/muffin-corner/luna.webp', V: 'images/muffin-corner/muffin-vet.webp' };
       if (lpop) {
         if (letterPics[L]) {
-          lpop.innerHTML = '<img src="' + letterPics[L] + '" alt="Illustration for the letter ' + L + '">';
+          lpop.innerHTML = '<img src="' + letterPics[L] + '" alt="字母的图画 ' + L + '">';
         } else {
           lpop.textContent = letterEmoji[L] || '';
         }
@@ -2057,12 +2489,13 @@
         void lpop.offsetWidth;
         lpop.classList.add('pop');
       }
+      awardSticker('letter', b);
       playAudio(AUDIO[letterAudioKey[L]]);
     });
     letterRow.appendChild(b);
   });
 
-  // --- Count 0-10 ---
+  // --- Count 0 to 10 ---
   var count = 0;
   var treatRow = document.getElementById('treat-row');
   var countNum = document.getElementById('count-num');
@@ -2075,22 +2508,25 @@
         var t = document.createElement('button');
         t.type = 'button';
         t.className = 'treat';
-        t.setAttribute('aria-label', 'Count treat ' + n);
+        t.setAttribute('aria-label', '数一数第 ' + n);
+        t.draggable = true;
+        t.title = '点一点来数。拖到 Muffin 那里丢给她。';
         t.addEventListener('click', function () { t.classList.toggle('counted'); playAudio(AUDIO['number' + n]); });
+        t.addEventListener('dragstart', function (e) { if (e.dataTransfer) e.dataTransfer.setData('text/plain', 'treat'); });
         treatRow.appendChild(t);
       })(i + 1);
     }
     var msg;
-    if (count === 0) msg = 'No treats yet. Add one!';
-    else if (count === 10) msg = 'Ten treats! High five!';
-    else msg = 'You have ' + count + (count === 1 ? ' treat.' : ' treats.');
+    if (count === 0) msg = '还没有零食。加一块吧！';
+    else if (count === 10) msg = '十块零食！击掌！';
+    else msg = '你有 ' + count + (count === 1 ? ' 块零食。' : ' 块零食。');
     countFb.textContent = msg;
     if (playSound) playAudio(AUDIO['count' + count]);
   }
   document.getElementById('count-add').addEventListener('click', function () {
     if (count < 10) { count++; renderCount(true); }
     else {
-      countFb.textContent = 'Ten is the top for now. Start over to play again.';
+      countFb.textContent = '现在最多十块。重新开始，再玩一次。';
     }
   });
   document.getElementById('count-sub').addEventListener('click', function () {
@@ -2103,17 +2539,17 @@
   // --- Count with me: Muffin leads, lighting each treat as she counts ---
   document.getElementById('count-with-me').addEventListener('click', function () {
     if (countBusy) return;
-    if (count === 0) { countFb.textContent = 'Add some treats first, then we will count together!'; return; }
+    if (count === 0) { countFb.textContent = '先加几块零食，然后我们一起数！'; return; }
     countBusy = true;
     var treats = Array.prototype.slice.call(treatRow.querySelectorAll('.treat'));
     treats.forEach(function (t) { t.classList.remove('counted'); t.classList.remove('lit'); });
-    countFb.textContent = 'Count with me!';
+    countFb.textContent = '跟我一起数！';
     var i = 0;
     function step() {
       if (i > 0) treats[i - 1].classList.remove('lit');
       if (i >= treats.length) {
         countBusy = false;
-        countFb.textContent = 'We counted to ' + count + '! High five!';
+        countFb.textContent = '我们数到了 ' + count + '！击掌！';
         playAudio(AUDIO['count' + count]);
         return;
       }
@@ -2124,18 +2560,67 @@
     }
     step();
   });
+
+  function muffinCatch(anchor) {
+    var muffin = document.getElementById('treat-muffin');
+    if (muffin) {
+      muffin.classList.remove('wagging'); void muffin.offsetWidth; muffin.classList.add('wagging');
+    }
+    crunchSound();
+    sparkleBurst(anchor || muffin, '🦴');
+  }
+  function tossOneTreat(fromEl) {
+    if (countBusy) return;
+    if (count === 0) { countFb.textContent = '先加一块零食，再丢给 Muffin！'; return; }
+    var muffin = document.getElementById('treat-muffin');
+    var treats = treatRow.querySelectorAll('.treat');
+    var source = fromEl || treats[treats.length - 1];
+    count--;
+    if (source && muffin && source.getBoundingClientRect) {
+      var a = source.getBoundingClientRect();
+      var b = muffin.getBoundingClientRect();
+      var fly = document.createElement('span');
+      fly.className = 'flying-treat';
+      fly.textContent = '🦴';
+      fly.setAttribute('aria-hidden', 'true');
+      fly.style.left = (a.left + a.width / 2) + 'px';
+      fly.style.top = (a.top + a.height / 2) + 'px';
+      document.body.appendChild(fly);
+      requestAnimationFrame(function () {
+        fly.style.transform = 'translate(' + (b.left + b.width / 2 - (a.left + a.width / 2)) + 'px,' + (b.top + b.height / 2 - (a.top + a.height / 2)) + 'px) rotate(260deg) scale(.65)';
+        fly.style.opacity = '0.25';
+      });
+      setTimeout(function () { fly.remove(); }, document.body.classList.contains('calm') ? 80 : 720);
+    }
+    renderCount(false);
+    countFb.textContent = 'Muffin 接住了！咔嚓，咔嚓。尾巴摇摇！';
+    setTimeout(function () { muffinCatch(muffin); }, document.body.classList.contains('calm') ? 30 : 560);
+    awardSticker('treat', muffin);
+  }
+  var tossBtn = document.getElementById('count-toss');
+  if (tossBtn) tossBtn.addEventListener('click', function () { tossOneTreat(tossBtn); });
+  var treatStage = document.getElementById('treat-stage');
+  if (treatStage) {
+    treatStage.addEventListener('dragover', function (e) { e.preventDefault(); });
+    treatStage.addEventListener('drop', function (e) {
+      e.preventDefault();
+      if (e.dataTransfer && e.dataTransfer.getData('text/plain') === 'treat') tossOneTreat(null);
+    });
+  }
   // --- Feed Muffin: she gobbles the treats one by one ---
   document.getElementById('count-feed').addEventListener('click', function () {
     if (countBusy) return;
-    if (count === 0) { countFb.textContent = 'No treats to share yet. Add some first!'; return; }
+    if (count === 0) { countFb.textContent = '还没有零食可以分享。先加几块吧！'; return; }
     countBusy = true;
     var total = count;
-    countFb.textContent = 'Nom nom nom...';
+    countFb.textContent = '啊呜啊呜啊呜……';
     function gobble() {
       var treats = treatRow.querySelectorAll('.treat:not(.gobbled)');
       if (treats.length === 0) {
         count = 0; countBusy = false; renderCount(false);
-        countFb.textContent = 'Yum! Muffin ate ' + total + (total === 1 ? ' treat!' : ' treats!');
+        countFb.textContent = '好吃！Muffin 吃了 ' + total + (total === 1 ? ' 块零食！' : ' 块零食！');
+        muffinCatch(document.getElementById('treat-muffin'));
+        awardSticker('treat', document.getElementById('treat-muffin'));
         playAudio(AUDIO.feedYum);
         return;
       }
@@ -2146,36 +2631,60 @@
   });
   // initial silent render
   countNum.textContent = '0';
-  countFb.textContent = 'No treats yet. Add one!';
+  countFb.textContent = '还没有零食。加一块吧！';
 
   // --- Wiggles ---
   var wiggleFb = document.getElementById('wiggle-feedback');
   var wiggleAudio = {
-    'Stretch tall like a morning stretch.': 'wiggleStretch',
-    'Shake the wiggles out of your paws.': 'wiggleShake',
-    'Freeze! Hold still like a statue puppy.': 'wiggleFreeze',
-    'March in place: left, right, left, right.': 'wiggleMarch',
-    'Soft tip-toes around the room.': 'wiggleTiptoe',
-    'Big belly breath in… and slow breath out.': 'wiggleBreath'
+    '伸得高高的，像早上伸懒腰一样。': 'wiggleStretch',
+    '抖抖你的爪爪，把扭扭抖出来。': 'wiggleShake',
+    '定住！像小狗雕像一样一动不动。': 'wiggleFreeze',
+    '原地踏步：左，右，左，右。': 'wiggleMarch',
+    '轻轻踮着脚，在屋里走。': 'wiggleTiptoe',
+    '用肚子吸一大口气……再慢慢呼出来。': 'wiggleBreath'
   };
   var wigglePics = {
-    'Stretch tall like a morning stretch.': 'images/muffin-corner/wiggle-stretch.webp',
-    'Shake the wiggles out of your paws.': 'images/muffin-corner/wiggle-shake.webp',
-    'Freeze! Hold still like a statue puppy.': 'images/muffin-corner/wiggle-freeze.webp',
-    'March in place: left, right, left, right.': 'images/muffin-corner/wiggle-march.webp',
-    'Soft tip-toes around the room.': 'images/muffin-corner/wiggle-tiptoe.webp',
-    'Big belly breath in… and slow breath out.': 'images/muffin-corner/wiggle-breath.webp'
+    '伸得高高的，像早上伸懒腰一样。': 'images/muffin-corner/wiggle-stretch.webp',
+    '抖抖你的爪爪，把扭扭抖出来。': 'images/muffin-corner/wiggle-shake.webp',
+    '定住！像小狗雕像一样一动不动。': 'images/muffin-corner/wiggle-freeze.webp',
+    '原地踏步：左，右，左，右。': 'images/muffin-corner/wiggle-march.webp',
+    '轻轻踮着脚，在屋里走。': 'images/muffin-corner/wiggle-tiptoe.webp',
+    '用肚子吸一大口气……再慢慢呼出来。': 'images/muffin-corner/wiggle-breath.webp'
   };
   var wigglePic = document.getElementById('wiggle-pic');
+  var wiggleCountTimer = null;
   function showWigglePic(move) {
     if (!wigglePic) return;
     var src = wigglePics[move];
     if (!src) return;
     wigglePic.src = src;
-    wigglePic.classList.add('show');
-    wigglePic.classList.remove('pop');
+    wigglePic.alt = 'Muffin 在做这个动作：' + move;
+    wigglePic.className = 'wiggle-pic show';
+    var moveClass = {
+      '伸得高高的，像早上伸懒腰一样。': 'move-stretch',
+      '抖抖你的爪爪，把扭扭抖出来。': 'move-shake',
+      '定住！像小狗雕像一样一动不动。': 'move-freeze',
+      '原地踏步：左，右，左，右。': 'move-march',
+      '轻轻踮着脚，在屋里走。': 'move-tiptoe',
+      '用肚子吸一大口气……再慢慢呼出来。': 'move-breath'
+    }[move];
     void wigglePic.offsetWidth;
-    wigglePic.classList.add('pop');
+    if (moveClass) wigglePic.classList.add(moveClass);
+    var countEl = document.getElementById('wiggle-count');
+    if (wiggleCountTimer) clearInterval(wiggleCountTimer);
+    var left = 5;
+    if (countEl) countEl.textContent = '跟 Muffin 一起动：' + left;
+    wiggleCountTimer = setInterval(function () {
+      left--;
+      if (left <= 0) {
+        clearInterval(wiggleCountTimer);
+        wiggleCountTimer = null;
+        if (countEl) countEl.textContent = '动得真好！休息一下，或者选另一个。';
+        awardSticker('wiggle', wigglePic);
+      } else if (countEl) {
+        countEl.textContent = '跟 Muffin 一起动：' + left;
+      }
+    }, 1000);
   }
   var wiggleMoves = Array.prototype.slice.call(document.querySelectorAll('.wiggle-btn[data-move]'));
   wiggleMoves.forEach(function (btn) {
@@ -2203,14 +2712,14 @@
     for (var s = 0; s < 3 && pool.length; s++) {
       seq.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
     }
-    wiggleFb.textContent = 'Wiggle with me! Copy Muffin!';
+    wiggleFb.textContent = '跟我一起扭！学 Muffin 的样子！';
     var i = 0;
     function step() {
       if (i > 0) seq[i - 1].classList.remove('doing');
       if (i >= seq.length) {
         wiggleBusy = false;
         btn.classList.remove('is-active');
-        wiggleFb.textContent = 'Great wiggling! Want to go again?';
+        wiggleFb.textContent = '扭得真好！想再来一次吗？';
         return;
       }
       var b = seq[i];
@@ -2229,14 +2738,14 @@
   // --- Feelings ---
   var feelFb = document.getElementById('feel-feedback');
   var feelAudio = {
-    'Happy: tail wags and warm sun. When you feel happy, share it with someone you love.': 'feelHappy',
-    'Tired: soft stretch and a cozy nap. When you feel tired, rest. Rest helps bodies grow.': 'feelTired',
-    'Brave: a small step is still a step. When you want to feel brave, take one small step.': 'feelBrave',
-    'Still: quiet body, quiet heart. When you want to feel still, take a big belly breath.': 'feelStill',
-    'Silly: giggles and goofy faces allowed. Feeling silly is for giggling. Giggle away.': 'feelSilly',
-    'Curious: what happens if we look closer? When you feel curious, look closer and ask why.': 'feelCurious',
-    'Sad: hugs help. You are not alone. When you feel sad, ask for a hug.': 'feelSad',
-    'Proud: you tried, and that matters. When you feel proud, tell someone what you did.': 'feelProud'
+    '开心: 尾巴摇摇，太阳暖暖。当你开心的时候，和你爱的人分享吧。': 'feelHappy',
+    '累了: 轻轻伸懒腰，舒服地睡一觉。当你累的时候，休息吧。休息帮助身体长大。': 'feelTired',
+    '勇敢: 一小步也是一步。当你想勇敢的时候，迈出一小步。': 'feelBrave',
+    '安静: 身体安静，心也安静。当你想安静的时候，用肚子吸一大口气。': 'feelStill',
+    '傻乎乎: 可以咯咯笑，可以做鬼脸。傻乎乎就是用来笑的。尽情笑吧。': 'feelSilly',
+    '好奇: 如果我们看近一点，会发生什么？当你好奇的时候，看近一点，问一问为什么。': 'feelCurious',
+    '难过: 抱抱有帮助。你不是一个人。当你难过的时候，请人抱抱你。': 'feelSad',
+    '自豪: 你试过了，这很重要。当你自豪的时候，告诉别人你做了什么。': 'feelProud'
   };
   document.querySelectorAll('.feel-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -2247,18 +2756,20 @@
       var feelName = feel.split(':')[0];
       var feelPic = document.getElementById('feel-pic');
       var feelSrc = {
-        Happy: 'images/muffin-corner/feel-happy.webp', Tired: 'images/muffin-corner/feel-tired.webp',
-        Brave: 'images/muffin-corner/feel-brave.webp', Still: 'images/muffin-corner/feel-still.webp',
-        Silly: 'images/muffin-corner/feel-silly.webp', Curious: 'images/muffin-corner/feel-curious.webp',
-        Sad: 'images/muffin-corner/feel-sad.webp', Proud: 'images/muffin-corner/feel-proud.webp'
+        开心: 'images/muffin-corner/feel-happy.webp', 累了: 'images/muffin-corner/feel-tired.webp',
+        勇敢: 'images/muffin-corner/feel-brave.webp', 安静: 'images/muffin-corner/feel-still.webp',
+        傻乎乎: 'images/muffin-corner/feel-silly.webp', 好奇: 'images/muffin-corner/feel-curious.webp',
+        难过: 'images/muffin-corner/feel-sad.webp', 自豪: 'images/muffin-corner/feel-proud.webp'
       }[feelName];
       if (feelPic && feelSrc) {
         feelPic.src = feelSrc;
+        feelPic.alt = 'Muffin 感到' + feelName.toLowerCase();
         feelPic.classList.add('show');
         feelPic.classList.remove('pop');
         void feelPic.offsetWidth;
         feelPic.classList.add('pop');
       }
+      awardSticker('feeling', btn);
       var key = feelAudio[feel];
       if (key) playAudio(AUDIO[key]);
     });
@@ -2266,13 +2777,13 @@
 
   // --- Stories ---
   var stories = [
-    { who: 'Muffin', title: 'The Pillow Pup', text: 'Once there was a small gray dog who loved pillows and people. When the wiggles came, her family stayed close. That was enough.' },
-    { who: 'Muffin', title: 'The Soft Sock', text: 'On a sunny morning Muffin found a soft sock. She did not need the whole world, just one cozy thing and a friend nearby.' },
-    { who: 'Friend', title: 'Big Feelings', text: '“Muffin,” said the child, “I feel big feelings today.” Muffin sat close. Sitting close is a kind of answer.' },
-    { who: 'Muffin', title: 'The Bubble Chase', text: 'Muffin saw a bubble floating by. She followed it, nose up, tail wagging, all the way to Luna. Pop! They laughed together and watched for the next one.' },
-    { who: 'Muffin', title: 'Tug-of-War', text: 'The pillow tug-of-war was serious business. Muffin dug in, then shared a victory nose-boop. Play can be fierce and kind.' },
-    { who: 'Muffin', title: 'The Sunny Spot', text: 'Muffin found a warm patch of sun on the porch. She flopped down, rolled over, and sighed the happiest sigh. Sometimes the best place is a sunny one.' },
-    { who: 'Luna', title: 'Luna Says Hello', text: 'Luna\u2019s hello was a bounce and a bark. One ear up, one ear flopped, all the way happy. Muffin bounced back. That is how friends say good morning.' }
+    { who: 'Muffin', title: '枕头小狗', text: '从前有一只灰色的小狗，她爱枕头，也爱人。扭扭来的时候，家人一直陪着她。这就够了。' },
+    { who: 'Muffin', title: '软软的袜子', text: '在一个有太阳的早上，Muffin 找到一只软软的袜子。她不需要整个世界，只要一样舒服的东西，和一个在旁边的朋友。' },
+    { who: '朋友', title: '大大的心情', text: '“Muffin，”小朋友说，“我今天的心情好大好大。”Muffin 坐得很近。坐得近，也是一种回答。' },
+    { who: 'Muffin', title: '追泡泡', text: 'Muffin 看见一个泡泡飘过去。她跟着它，鼻子朝上，尾巴摇摇，一直跟到 Luna 那里。啪！她们一起笑了，等着下一个泡泡。' },
+    { who: 'Muffin', title: '拔河', text: '枕头拔河可是正经事。Muffin 使劲拉，然后分享了一个胜利的鼻子碰碰。玩可以很用力，也可以很温柔。' },
+    { who: 'Muffin', title: '有太阳的地方', text: 'Muffin 在门廊上找到一小块暖暖的太阳。她趴下来，滚了一圈，叹了最开心的一口气。有时候，最好的地方就是有太阳的地方。' },
+    { who: 'Luna', title: 'Luna 说你好', text: 'Luna 的你好，是一个跳跳和一声汪。一只耳朵竖起来，一只耳朵垂下来，开心得不得了。Muffin 也跳了回去。朋友就是这样说早安的。' }
   ];
   var storyIdx = 0;
   var storyBox = document.getElementById('story-box');
@@ -2286,6 +2797,7 @@
     storyBox.innerHTML = '<span class="who">' + s.who + ':</span> ' + s.text;
     if (storyPic && storyPics[idx]) {
       storyPic.src = storyPics[idx];
+      storyPic.alt = '故事的图画：' + s.title;
       storyPic.classList.add('show');
       storyPic.classList.remove('pop');
       void storyPic.offsetWidth;
@@ -2298,6 +2810,7 @@
     });
   }
   function playStory(idx) {
+    awardSticker('story', storyPic || storyBox);
     var storySrc = AUDIO['story' + idx];
     playAudio(AUDIO['storyTitle' + idx]);
     var titleAudio = currentAudio;
@@ -2334,5 +2847,6 @@
   });
 })();
 </script>
+<script src="js/house-nav.js"></script>
 </body>
 </html>
