@@ -194,7 +194,14 @@
       .support { padding: 18px 16px; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *,*::before,*::after { transition: none !important; } }
-  </style>
+      .kicker { margin: 0 0 12px; color: var(--muted); font-weight: 800; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; }
+    .closing-note { margin: 34px 0 0; font-family: "Fraunces", Georgia, serif; font-size: 1.3rem; text-align: center; color: var(--muted); }
+    .season-toggle { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 18px 0 4px; }
+    .season-toggle .season-label { font-weight: 800; color: var(--muted); margin-right: 2px; }
+    .season-toggle button { min-height: 48px; padding: 10px 18px; border: 2px solid var(--line); border-radius: 999px; background: var(--card, transparent); color: inherit; font: inherit; font-weight: 800; cursor: pointer; }
+    .season-toggle button[aria-pressed="true"] { border-color: currentColor; text-decoration: underline; text-underline-offset: 4px; box-shadow: inset 0 0 0 2px currentColor; }
+    .season-toggle button:focus-visible { outline: 4px solid var(--gold, currentColor); outline-offset: 3px; }
+</style>
 <link rel="stylesheet" href="house.css?v=14">
 </head>
 <body>
@@ -210,12 +217,17 @@
     <symbol id="icon-heat" viewBox="0 0 48 48"><path d="M20 29V10a4 4 0 0 1 8 0v19a9 9 0 1 1-8 0Z"/><path d="M24 17v17M34 13h7M35 20h5"/></symbol>
     <symbol id="icon-mixed" viewBox="0 0 48 48"><path d="M24 7a10 10 0 0 0-9.5 13H12a7 7 0 0 0 0 14h24a7 7 0 0 0 2-13.7A14 14 0 0 0 24 7Z"/><path d="M11 41h11M28 41h9"/></symbol>
     <symbol id="icon-other" viewBox="0 0 48 48"><path d="M9 24h30M24 9v30"/><circle cx="24" cy="24" r="17"/></symbol>
+    <symbol id="icon-snowflake" viewBox="0 0 48 48"><path d="M24 5v38M9.8 16.5l28.4 15M38.2 16.5L9.8 31.5"/><path d="M19.5 10.5L24 6l4.5 4.5M19.5 37.5L24 42l4.5-4.5M14.5 13.5l.8 5M33.5 34.5l-.8-5M33.5 13.5l-.8 5M14.5 34.5l.8-5"/></symbol>
+    <symbol id="icon-blizzard" viewBox="0 0 48 48"><path d="M14 23h22a8 8 0 0 0 .3-16A12 12 0 0 0 15 10.5 6.4 6.4 0 0 0 14 23Z"/><path d="M6 31h20M12 38h26M30 31h12"/><path d="M34 36v3M42 29v3"/></symbol>
+    <symbol id="icon-slush" viewBox="0 0 48 48"><path d="M13 27h23a8 8 0 0 0 .3-16A12 12 0 0 0 14 14.5 6.4 6.4 0 0 0 13 27Z"/><path d="M8 38c5-4 9-4 14 0s9 4 14 0"/><path d="M15 44c4-3 7-3 11 0"/></symbol>
+    <symbol id="icon-clearcold" viewBox="0 0 48 48"><circle cx="19" cy="19" r="7"/><path d="M19 6v4M19 28v3M6 19h4M28 19h3M9.8 9.8l2.8 2.8M28.2 9.8l-2.8 2.8M12.6 25.4l-2.8 2.8"/><path d="M37 31v12M32.7 34.2l8.6 6.6M41.3 34.2l-8.6 6.6"/></symbol>
+    <symbol id="icon-house" viewBox="0 0 48 48"><path d="M7 25L24 10l17 15"/><path d="M13 22v19h22V22"/><path d="M20 41V31h8v10"/><path d="M33 13v-3"/></symbol>
+    <symbol id="icon-thaw" viewBox="0 0 48 48"><circle cx="24" cy="17" r="7"/><path d="M24 4v4M11 17H7M41 17h-4M14.8 7.8l2.8 2.8M33.2 7.8l-2.8 2.8"/><path d="M13 30h22"/><path d="M17 35l-2 5M24 35l-2 5M31 35l-2 5"/></symbol>
   </svg>
   <main class="shell">
         <p><a href="off-leash.html">&larr; Back to Off Leash</a></p>
-    <p><a href="off-leash-mood-journal-winter.html">New for winter: Mood Weather, Winter Edition &rarr;</a></p>
     <section class="intro" aria-labelledby="page-heading">
-      <div><h1 id="page-heading">What’s the weather in your head?</h1><p class="lede">This journal gives you a simple way to name how the day feels, using weather words instead of having to explain everything perfectly. You can write a little, skip what does not fit, and close the page whenever you like.</p></div>
+      <div><p class="kicker" id="seasonKicker" hidden>Mood Weather: Winter Edition</p><h1 id="page-heading">What’s the weather in your head?</h1><p class="lede" id="seasonLede">This journal gives you a simple way to name how the day feels, using weather words instead of having to explain everything perfectly. You can write a little, skip what does not fit, and close the page whenever you like.</p></div>
       <aside class="note-card" aria-label="A note before you begin"><strong>No perfect answers.</strong><p>Skip anything that feels annoying. One honest sentence is enough.</p></aside>
     </section>
     <p class="privacy">If this feels bigger than a journal prompt, you can stop here and reach out: in the U.S., <a href="tel:988">call or text 988</a>.</p>
@@ -224,7 +236,8 @@
       <section class="panel" id="pickPanel">
         <h2>Pick the closest forecast</h2>
         <p class="section-copy">It does not have to fit exactly. Choose the one that feels least wrong.</p>
-        <div class="mood-grid" id="moodGrid">
+        <div class="season-toggle" role="group" aria-label="Pick the set that fits today"><span class="season-label">Pick the set that fits today:</span><button type="button" id="seasonRegular" aria-pressed="true">Regular weather</button><button type="button" id="seasonWinter" aria-pressed="false">Winter weather</button></div>
+        <div class="mood-grid" id="moodGridRegular">
           <button class="mood" type="button" data-mood="clear" aria-pressed="false"><svg class="weather-icon"><use href="#icon-clear"></use></svg><strong>Clear-ish</strong><small>Okay, steady, content</small></button>
           <button class="mood" type="button" data-mood="sunny" aria-pressed="false"><svg class="weather-icon"><use href="#icon-sunny"></use></svg><strong>Sunbreak</strong><small>Happy, excited, playful</small></button>
           <button class="mood" type="button" data-mood="breeze" aria-pressed="false"><svg class="weather-icon"><use href="#icon-breeze"></use></svg><strong>Warm breeze</strong><small>Safe, proud, connected</small></button>
@@ -235,6 +248,14 @@
           <button class="mood" type="button" data-mood="heat" aria-pressed="false"><svg class="weather-icon"><use href="#icon-heat"></use></svg><strong>Heatwave</strong><small>Overloaded, done, too much</small></button>
           <button class="mood" type="button" data-mood="mixed" aria-pressed="false"><svg class="weather-icon"><use href="#icon-mixed"></use></svg><strong>Mixed sky</strong><small>A lot of things at once</small></button>
           <button class="mood" type="button" data-mood="other" aria-pressed="false"><svg class="weather-icon"><use href="#icon-other"></use></svg><strong>Something else</strong><small>My own forecast</small></button>
+        </div>
+        <div class="mood-grid" id="moodGridWinter" hidden>
+          <button class="mood" type="button" data-mood="snow" aria-pressed="false"><svg class="weather-icon"><use href="#icon-snowflake"></use></svg><strong>First Snow</strong><small>Quiet, new, a clean page</small></button>
+          <button class="mood" type="button" data-mood="blizzard" aria-pressed="false"><svg class="weather-icon"><use href="#icon-blizzard"></use></svg><strong>Blizzard</strong><small>Loud, hard to see far</small></button>
+          <button class="mood" type="button" data-mood="slush" aria-pressed="false"><svg class="weather-icon"><use href="#icon-slush"></use></svg><strong>Grey Slush</strong><small>Blah, in between</small></button>
+          <button class="mood" type="button" data-mood="clearcold" aria-pressed="false"><svg class="weather-icon"><use href="#icon-clearcold"></use></svg><strong>Clear Cold Morning</strong><small>Sharp, awake, honest</small></button>
+          <button class="mood" type="button" data-mood="cozy" aria-pressed="false"><svg class="weather-icon"><use href="#icon-house"></use></svg><strong>Cozy Indoors</strong><small>Warm, low lights, sheltered</small></button>
+          <button class="mood" type="button" data-mood="thaw" aria-pressed="false"><svg class="weather-icon"><use href="#icon-thaw"></use></svg><strong>Thaw</strong><small>Frozen, starting to loosen</small></button>
         </div>
         <div class="picker-actions"><button class="primary" id="continueButton" type="button" disabled>Sit with it</button></div>
       </section>
@@ -258,7 +279,8 @@
         <p class="save-note">Download or copy it if you want to keep it. This page does not store journal entries.</p>
       </section>
     </section>
-    <aside class="support" aria-labelledby="support-heading"><div class="support-mark" aria-hidden="true">!</div><div><h2 id="support-heading">If this feels bigger than a journal prompt</h2><p>If you might hurt yourself or someone else, tell a trusted adult now. In the U.S., call or text <a href="tel:988">988</a> for the Suicide &amp; Crisis Lifeline. If there is immediate danger, call emergency services.</p></div></aside>
+    <p class="closing-note" id="winterClosing" hidden>Weather changes. So does this. Come back whenever you want a fresh forecast.</p>
+    <aside class="support" aria-labelledby="support-heading"><div class="support-mark" aria-hidden="true">!</div><div><h2 id="support-heading">If this feels bigger than a journal prompt</h2><p>If you might hurt yourself or someone else, tell a trusted adult now. In the U.S., call or text <a href="tel:988">988</a> for the Suicide &amp; Crisis Lifeline. You can also text HOME to <a href="sms:741741">741741</a>. If there is immediate danger, call <a href="tel:911">911</a>.</p></div></aside>
   </main>
   <div class="toast" id="toast" role="status" hidden></div>
   <script>
@@ -273,9 +295,15 @@
         wind: { name: "High wind", icon: "wind", line: "Your thoughts or body might feel restless and on alert.", prompt: "What is your mind trying to prepare for?" },
         heat: { name: "Heatwave", icon: "heat", line: "Your system feels overloaded or completely done.", prompt: "What has been asking too much of you?" },
         mixed: { name: "Mixed sky", icon: "mixed", line: "More than one feeling is showing up at the same time.", prompt: "What feelings are sharing the sky right now?" },
-        other: { name: "My own forecast", icon: "other", line: "Your weather gets to have its own name.", prompt: "How would you describe what is happening inside?" }
+        other: { name: "My own forecast", icon: "other", line: "Your weather gets to have its own name.", prompt: "How would you describe what is happening inside?" },
+        snow: { name: "First Snow", icon: "snowflake", line: "Everything feels quiet and new, like the world just got a clean page.", prompt: "If one thing in your life got a clean page today, what would you want on it?", good: true },
+        blizzard: { name: "Blizzard", icon: "blizzard", line: "Everything is loud at once and it is hard to see far.", prompt: "What is one small thing you can still see clearly, right in front of you?" },
+        slush: { name: "Grey Slush", icon: "slush", line: "Not storming, not sunny. Just blah and in between.", prompt: "What is one tiny thing today that is not grey?" },
+        clearcold: { name: "Clear Cold Morning", icon: "clearcold", line: "Sharp, awake, honest air. Things look plain and true.", prompt: "What is clear right now that you want to keep? Good weather counts too.", good: true },
+        cozy: { name: "Cozy Indoors", icon: "house", line: "Outside can do what it wants. In here it is warm and the lights are low.", prompt: "Who or what is your shelter right now? A person, a place, a song, a blanket all count.", good: true },
+        thaw: { name: "Thaw", icon: "thaw", line: "Something that felt frozen solid is starting to loosen, just a little.", prompt: "What feels even a little softer than it did last week?" }
       };
-      const state = { mood: null, reportText: "" };
+      const state = { mood: null, reportText: "", season: "regular" };
       const moodButtons = Array.from(document.querySelectorAll(".mood"));
       const choiceButtons = Array.from(document.querySelectorAll(".choice"));
       const pickPanel = document.getElementById("pickPanel");
@@ -300,6 +328,34 @@
           continueButton.disabled = false;
         });
       });
+
+      const seasonCopy = {
+        regular: { heading: "What\u2019s the weather in your head?", lede: "This journal gives you a simple way to name how the day feels, using weather words instead of having to explain everything perfectly. You can write a little, skip what does not fit, and close the page whenever you like." },
+        winter: { heading: "What\u2019s the winter weather in your head?", lede: "Winter can change the feel of a day, so this version uses cold season weather words for the same simple journaling idea. Use it when it fits, and use the regular journal when it does not." }
+      };
+      function setSeason(season, updateHash) {
+        state.season = season;
+        const winter = season === "winter";
+        document.getElementById("seasonRegular").setAttribute("aria-pressed", String(!winter));
+        document.getElementById("seasonWinter").setAttribute("aria-pressed", String(winter));
+        document.getElementById("moodGridRegular").hidden = winter;
+        document.getElementById("moodGridWinter").hidden = !winter;
+        document.getElementById("seasonKicker").hidden = !winter;
+        document.getElementById("winterClosing").hidden = !winter;
+        document.getElementById("page-heading").textContent = seasonCopy[season].heading;
+        document.getElementById("seasonLede").textContent = seasonCopy[season].lede;
+        // Forecast sets do not overlap, so a picked forecast does not carry
+        // across seasons. Writing in the journal form is never touched here.
+        state.mood = null;
+        moodButtons.forEach(function (button) { button.classList.remove("selected"); button.setAttribute("aria-pressed", "false"); });
+        document.getElementById("continueButton").disabled = true;
+        if (updateHash && window.history && history.replaceState) {
+          history.replaceState(null, "", winter ? "#winter" : "#regular");
+        }
+      }
+      document.getElementById("seasonRegular").addEventListener("click", function () { setSeason("regular", true); });
+      document.getElementById("seasonWinter").addEventListener("click", function () { setSeason("winter", true); });
+      if (window.location.hash === "#winter") { setSeason("winter", false); }
       function setJournalCopy(mood) {
         document.getElementById("whyLabel").textContent = mood.prompt;
         document.getElementById("whyHelper").textContent = mood.good ? "A moment, a person, a thought, or a small surprise all count." : "A moment, a person, a thought, or “I honestly don’t know” all count.";
@@ -337,11 +393,11 @@
         const labels = mood.good ? { why: "What is making it feel good", body: "How it shows up", needs: "What could help me enjoy it", next: "What I want to do with it", steady: "What I want to remember" } : { why: "What is feeding it", body: "In my body", needs: "What might help", next: "My tiny next move", steady: "Something grateful or steady" };
         const closing = mood.good ? "You noticed something good and let it be real. You do not have to shrink it or wait for the other shoe to drop." : (Number(intensity.value) >= 8 ? "This is a lot to carry. Bringing in another person is a strong next move, not an overreaction." : "You noticed what is here. That counts, even if the weather does not change right away.");
         document.getElementById("report").innerHTML = '<p class="report-date">' + formatDate() + '</p><h2>' + iconMarkup(mood.icon) + escapeHtml(mood.name) + ', ' + intensity.value + '/10</h2><dl class="report-grid"><div class="report-item wide"><dt>' + labels.why + '</dt><dd>' + escapeHtml(values.why) + '</dd></div><div class="report-item"><dt>' + labels.body + '</dt><dd>' + escapeHtml(values.body) + '</dd></div><div class="report-item"><dt>' + labels.needs + '</dt><dd>' + escapeHtml(values.needs) + '</dd></div><div class="report-item wide"><dt>' + labels.next + '</dt><dd>' + escapeHtml(values.next) + '</dd></div><div class="report-item wide"><dt>' + labels.steady + '</dt><dd>' + escapeHtml(values.steady) + '</dd></div></dl><div class="closing">' + closing + '</div>';
-        state.reportText = ["MOOD WEATHER CHECK-IN",formatDate(),"","Forecast: " + mood.name,(mood.good ? "Presence: " : "Intensity: ") + intensity.value + "/10","",labels.why + ":",values.why,"",labels.body + ":",values.body,"",labels.needs + ":",values.needs,"",labels.next + ":",values.next,"",labels.steady + ":",values.steady,"",closing].join("\n");
+        state.reportText = [state.season === "winter" ? "MOOD WEATHER CHECK-IN: WINTER EDITION" : "MOOD WEATHER CHECK-IN",formatDate(),"","Forecast: " + mood.name,(mood.good ? "Presence: " : "Intensity: ") + intensity.value + "/10","",labels.why + ":",values.why,"",labels.body + ":",values.body,"",labels.needs + ":",values.needs,"",labels.next + ":",values.next,"",labels.steady + ":",values.steady,"",closing].join("\n");
         setStep("3", "Your weather report"); showOnly(reportPanel);
       });
       function showToast(message) { toast.textContent = message; toast.hidden = false; window.clearTimeout(showToast.timer); showToast.timer = window.setTimeout(function () { toast.hidden = true; }, 2400); }
-      document.getElementById("downloadButton").addEventListener("click", function () { const blob = new Blob([state.reportText], { type: "text/plain;charset=utf-8" }); const url = URL.createObjectURL(blob); const link = document.createElement("a"); link.href = url; link.download = "mood-weather-check-in.txt"; document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(url); showToast("Downloaded."); });
+      document.getElementById("downloadButton").addEventListener("click", function () { const blob = new Blob([state.reportText], { type: "text/plain;charset=utf-8" }); const url = URL.createObjectURL(blob); const link = document.createElement("a"); link.href = url; link.download = state.season === "winter" ? "mood-weather-winter-check-in.txt" : "mood-weather-check-in.txt"; document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(url); showToast("Downloaded."); });
       document.getElementById("copyButton").addEventListener("click", function () { if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(state.reportText).then(function () { showToast("Copied to your clipboard."); }).catch(function () { fallbackCopy(); }); } else { fallbackCopy(); } });
       function fallbackCopy() { const area = document.createElement("textarea"); area.value = state.reportText; area.style.position = "fixed"; area.style.opacity = "0"; document.body.appendChild(area); area.select(); const copied = document.execCommand("copy"); area.remove(); showToast(copied ? "Copied to your clipboard." : "Copy was not available. Try Download instead."); }
       resetButton.addEventListener("click", function () { form.reset(); intensityValue.textContent = "5"; intensity.setAttribute("aria-valuetext", "5 out of 10"); choiceButtons.forEach(function (button) { button.setAttribute("aria-pressed", "false"); }); moodButtons.forEach(function (button) { button.classList.remove("selected"); button.setAttribute("aria-pressed", "false"); }); state.mood = null; state.reportText = ""; continueButton.disabled = true; setStep("1", "Check the sky"); showOnly(pickPanel); });
