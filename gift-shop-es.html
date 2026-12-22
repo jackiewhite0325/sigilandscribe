@@ -14,33 +14,12 @@
   <meta name="theme-color" content="#241914" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href="data:," />
   <title>Tienda | Sigil and Scribe</title>
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="description" content="Compra libros, diarios, planificadores, registros y descargas imprimibles de Sigil and Scribe, con precios claros y enlaces a las tiendas que completan cada compra.">
-  <meta property="og:title" content="Tienda | Sigil and Scribe">
-  <meta property="og:description" content="Compra libros, diarios, planificadores, registros y descargas imprimibles de Sigil and Scribe, con precios claros y enlaces a las tiendas que completan cada compra.">
+  <meta property="og:title" content="La tienda de regalos de Muffin | Sigil and Scribe">
+  <meta property="og:description" content="Libros ilustrados para niños, diarios, planificadores y más, todo hecho con amor.">
   <meta property="og:image" content="https://sigilandscribe.net/images/site/social-share-new.jpg">
-  <link rel="canonical" href="https://sigilandscribe.net/gift-shop.html">  <link rel="stylesheet" href="house.css?v=14">
-<style id="gift-shop-clickability-fix">
-/* Late page layer: house.css main-link color must never wash out shop buttons. */
-main a.button,main a.sc-btn{position:relative;z-index:3;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:rgba(183,122,31,.25);display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:13px 20px;background:var(--gold-deep)!important;color:var(--button-text)!important;font-size:1.05rem;font-weight:900;line-height:1.2;text-decoration:none!important;cursor:pointer}
-main a.button:hover,main a.button:focus-visible,main a.sc-btn:hover,main a.sc-btn:focus-visible{background:var(--gold-deep)!important;color:var(--button-text)!important}
-.product,.love-card{position:relative}
-.product img,.love-card img{pointer-events:none}
-.product:has(>a.button:only-of-type)>a.button::after,.love-card:has(>a.button:only-of-type)>a.button::after{content:"";position:absolute;inset:0;z-index:1}
-.product p:has(>a[href*="peek-inside"]){position:relative;z-index:4;margin-top:8px!important}
-.product p>a[href*="peek-inside"]{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;color:var(--gold-deep);font-weight:900;text-decoration:underline;text-underline-offset:3px;touch-action:manipulation}
-.product .price{align-self:flex-start;display:inline-block;margin:10px 0 18px;padding:7px 12px;background:var(--paper-soft);border:2px solid var(--line);border-radius:999px;color:var(--walnut-deep)!important;font-size:1.35rem;font-weight:900;line-height:1.25;letter-spacing:.01em}
-.bh-card{background:#fffdf7!important;color:#38220f!important}
-.bh-card h3{color:#38220f!important;font-size:2rem!important;font-weight:900}
-.bh-card p{color:#4a3423!important;font-size:1.02rem}
-a.bh-card{cursor:pointer;touch-action:manipulation}
-a.bh-card:hover,a.bh-card:focus-visible{background:#fff3d6!important;border-color:#b77a1f!important}
-.bh-pills a{min-height:52px;font-size:1rem;touch-action:manipulation}
-.carousel-row,.love-row{touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
-.carousel-nav button,.love-nav button{min-width:52px;min-height:52px;touch-action:manipulation;cursor:pointer}
-.product>a.button,.love-card>a.button{position:static;transform:none}.product>a.button:hover,.love-card>a.button:hover{transform:none}
-@media(max-width:600px){main a.button,main a.sc-btn{width:100%;font-size:1.08rem}.product .price{font-size:1.42rem}}
-</style>
-
+  <link rel="canonical" href="https://sigilandscribe.net/gift-shop.html">
   <style>
     :root {
       color-scheme: light dark;
@@ -431,23 +410,182 @@ a.bh-card:hover,a.bh-card:focus-visible{background:#fff3d6!important;border-colo
       html { scroll-behavior: auto; }
       .button { transition: none; }
     }
+
+    .love-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .love-nav, .carousel-nav { display: flex; gap: 8px; }
+
+    .love-nav button, .carousel-nav button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      background: var(--paper);
+      color: var(--gold-deep);
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+
+    .love-nav button:hover, .carousel-nav button:hover { border-color: var(--gold); }
+
+    .love-nav button svg, .carousel-nav button svg { width: 20px; height: 20px; }
+
+    .love-row {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 6px 2px 16px;
+      scrollbar-width: thin;
+    }
+
+    .love-card {
+      position: relative;
+      flex: 0 0 242px;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      overflow: hidden;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 6px 22px 6px 22px;
+      box-shadow: 0 10px 28px var(--shadow);
+    }
+
+    .love-card img {
+      width: 100%;
+      height: 168px;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+
+    .love-card .eyeline {
+      margin: 0 0 8px;
+      color: var(--gold-deep);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .love-card h3 {
+      margin-bottom: 8px;
+      font-size: 1.18rem;
+      font-weight: 600;
+    }
+
+    .love-card p.desc {
+      margin: 0 0 16px;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+
+    .love-card .button {
+      margin-top: auto;
+      align-self: flex-start;
+    }
+
+    .love-sprig {
+      position: absolute;
+      right: -12px;
+      bottom: -16px;
+      width: 104px;
+      color: var(--gold);
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .love-disclosure {
+      margin: 4px 0 0;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 640px) {
+      .love-card { flex-basis: 208px; }
+    }
+
+    .section-heading.has-nav {
+      grid-template-columns: 1fr auto auto;
+    }
+
+    .carousel-row {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 6px 2px 16px;
+      scrollbar-width: thin;
+    }
+
+    .carousel-row > .product,
+    .carousel-row > .coming-soon {
+      flex: 0 0 300px;
+      scroll-snap-align: start;
+    }
+
+    @media (max-width: 640px) {
+      .carousel-row > .product,
+      .carousel-row > .coming-soon { flex-basis: 78vw; }
+    }
+
+    @media (max-width: 600px) {
+      .section-heading.has-nav { grid-template-columns: 1fr; }
+    }
   </style>
+<link rel="stylesheet" href="house.css?v=14">
+<style id="gift-shop-clickability-fix">
+/* Late page layer: house.css main-link color must never wash out shop buttons. */
+main a.button,main a.sc-btn{position:relative;z-index:3;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:rgba(183,122,31,.25);display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:13px 20px;background:var(--gold-deep)!important;color:var(--button-text)!important;font-size:1.05rem;font-weight:900;line-height:1.2;text-decoration:none!important;cursor:pointer}
+main a.button:hover,main a.button:focus-visible,main a.sc-btn:hover,main a.sc-btn:focus-visible{background:var(--gold-deep)!important;color:var(--button-text)!important}
+.product,.love-card{position:relative}
+.product img,.love-card img{pointer-events:none}
+.product:has(>a.button:only-of-type)>a.button::after,.love-card:has(>a.button:only-of-type)>a.button::after{content:"";position:absolute;inset:0;z-index:1}
+.product p:has(>a[href*="peek-inside"]){position:relative;z-index:4;margin-top:8px!important}
+.product p>a[href*="peek-inside"]{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;color:var(--gold-deep);font-weight:900;text-decoration:underline;text-underline-offset:3px;touch-action:manipulation}
+.product .price{align-self:flex-start;display:inline-block;margin:10px 0 18px;padding:7px 12px;background:var(--paper-soft);border:2px solid var(--line);border-radius:999px;color:var(--walnut-deep)!important;font-size:1.35rem;font-weight:900;line-height:1.25;letter-spacing:.01em}
+.bh-card{background:#fffdf7!important;color:#38220f!important}
+.bh-card h3{color:#38220f!important;font-size:2rem!important;font-weight:900}
+.bh-card p{color:#4a3423!important;font-size:1.02rem}
+a.bh-card{cursor:pointer;touch-action:manipulation}
+a.bh-card:hover,a.bh-card:focus-visible{background:#fff3d6!important;border-color:#b77a1f!important}
+.bh-pills a{min-height:52px;font-size:1rem;touch-action:manipulation}
+.carousel-row,.love-row{touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
+.carousel-nav button,.love-nav button{min-width:52px;min-height:52px;touch-action:manipulation;cursor:pointer}
+.product>a.button,.love-card>a.button{position:static;transform:none}.product>a.button:hover,.love-card>a.button:hover{transform:none}
+@media(max-width:600px){main a.button,main a.sc-btn{width:100%;font-size:1.08rem}.product .price{font-size:1.42rem}}
+</style>
+
 </head>
-<body><nav class="house-nav book-house-nav" aria-label="Primary"><div class="nav-inner"><a class="brand" href="index-es.html">Sigil <span>&amp;</span> Scribe</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button><ul class="nav-links" id="primary-nav"><li><a href="love-in-action-dare.html">Amor en Acción</a></li><li><a href="books.html">Libros</a></li><li><a href="toolbox-es.html">Herramientas gratuitas</a></li><li><a href="gift-shop-es.html">Tienda</a></li><li><a href="kids-and-teens.html">Niños y adolescentes</a></li><li><a href="about-es.html">Acerca de la casa</a></li><li><details class="lang-menu"><summary aria-label="Choose language">🌐 Language</summary><a href="gift-shop-zh.html" lang="zh-CN">中文</a><a href="gift-shop-zh-tw.html" lang="zh-TW">繁體中文</a><a href="gift-shop-es.html" lang="es">Español</a></details></li></ul></div></nav>
+<body>
+<nav class="house-nav book-house-nav" aria-label="Principal"><div class="nav-inner"><a class="brand" href="index-es.html">Sigil <span>&amp;</span> Scribe</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menú</button><ul class="nav-links" id="primary-nav"><li><a href="love-in-action-dare.html">Love in Action</a></li><li><a href="books.html">Libros</a></li><li><a href="toolbox-es.html">Herramientas gratis</a></li><li><a href="gift-shop-es.html" aria-current="page">Tienda</a></li><li><a href="kids-and-teens.html">Niños y adolescentes</a></li><li><a href="about-es.html">Conócenos</a></li><li><details class="lang-menu"><summary aria-label="Elige idioma">🌐 Idioma</summary><a href="gift-shop-zh.html" lang="zh-CN">中文</a><a href="gift-shop-zh-tw.html" lang="zh-TW">繁體中文</a><a href="gift-shop-es.html" lang="es">Español</a></details></li></ul></div></nav><nav class="book-breadcrumb" aria-label="Ruta de navegación"><a href="index-es.html">Inicio</a> <span aria-hidden="true">›</span> <span aria-current="page">Tienda</span></nav>
   <main class="page-shell">
-    <a class="back-link" href="https://sigilandscribe.net/" aria-label="Back to the Sigil and Scribe home page">
+    <a class="back-link" href="https://sigilandscribe.net/" aria-label="Volver a la página principal de Sigil and Scribe">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/><path d="M9 12h10"/></svg>
-      Back to home
+      Volver al inicio
     </a>
 
     <header class="intro">
       <div class="intro-copy">
-        <h1>La Tienda de Regalos de Muffin</h1>
-        <p class="lead">Esta página es para comprar. Los productos están organizados por tipo y precio para que puedas comparar opciones sin leer todo el catálogo de libros otra vez. Solo recomendamos productos que usamos nosotros o que con gusto daríamos a nuestra familia y amigos.</p>
+        <h1>La tienda de regalos de Muffin</h1>
+<p class="lead">Esta página es para comprar. Los productos están organizados por tipo y precio para comparar opciones sin leer otra vez todo el catálogo. Solo recomendamos productos que usamos o que daríamos con gusto a familia y amigos.</p>
         <p>Todo aquí fue hecho con amor. Libros para cada edad, diarios para cada día.</p>
-        <p class="order-help">¿Preguntas sobre un pedido? Escribe a <a href="mailto:hello@sigilandscribe.net">hello@sigilandscribe.net</a>. Consulta nuestra <a href="return-policy-es.html">política de devoluciones</a> para más detalles.</p>
+        <p class="order-help">¿Preguntas sobre un pedido? Escribe a hello@sigilandscribe.net. Consulta nuestra <a href="return-policy-es.html">política de devoluciones</a> para más detalles.</p>
       </div>
-      <svg class="bouquet" viewBox="0 0 220 270" role="img" aria-label="A soft bouquet of flowers and leaves">
+      <svg class="bouquet" viewBox="0 0 220 270" role="img" aria-label="Un ramo suave de flores y hojas">
         <path class="stem" d="M111 248C112 181 111 110 76 54M112 246c5-70 34-113 74-146M109 243c-11-62-35-96-74-123"/>
         <ellipse class="leaf" cx="89" cy="178" rx="18" ry="7" transform="rotate(35 89 178)"/>
         <ellipse class="leaf" cx="137" cy="170" rx="18" ry="7" transform="rotate(-37 137 170)"/>
@@ -462,144 +600,752 @@ a.bh-card:hover,a.bh-card:focus-visible{background:#fff3d6!important;border-colo
       </svg>
     </header>
 
-    <section class="section" aria-labelledby="ages-3-7">
-      <div class="section-heading">
-        <h2 id="ages-3-7">Children's Books</h2>
-        <p>Ages 3 to 7</p>
-      </div>
-      <div class="product-list">
-        <article class="product">
-          <img src="images/muffin-wiggles-cover.jpg" alt="Cover of Muffin no puede estarse quieta, Book 1 in the Muffin the Pitbull series" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
-          <p class="eyeline">Muffin the Pitbull, Book 1</p>
-          <h3>Muffin no puede estarse quieta</h3>
-          <p>A warm story from the Muffin the Pitbull series.</p>
-        </article>
-        <article class="product">
-          <img src="images/muffin-tired-cover.jpg" alt="Cover of Muffin siempre está cansada, Book 2 in the Muffin the Pitbull series" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
-          <p class="eyeline">Muffin the Pitbull, Book 2</p>
-          <h3>Muffin siempre está cansada</h3>
-          <p>Releases October 31, 2026.</p>
-        </article>
-      </div>
-      <p class="release-note"><strong>More Muffin stories are growing.</strong> Book 2 arrives October 31, 2026.</p>
-    </section>
-
-
-    <section class="section" aria-labelledby="teen-books">
-      <div class="section-heading">
-        <h2 id="teen-books">Books for Teens</h2>
-        <p>Ages 13 to 17</p>
-      </div>
-      <div class="coming-soon">
-        <h3>A new shelf is taking shape.</h3>
-        <p>Thoughtful stories for teens will have a home here. They are coming when they are ready.</p>
-        <svg class="sprig" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 91C38 58 64 33 93 10"/><path d="M37 62c-1-15 5-23 16-27 3 13-2 22-16 27ZM56 44c2-13 10-18 21-19-1 12-8 18-21 19ZM29 72c-14 1-21-4-25-14 12-3 21 2 25 14Z"/></svg>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="adult-books">
-      <div class="section-heading">
-        <h2 id="adult-books">Books for Adults</h2>
-        <p>Words to keep close</p>
-      </div>
-      <div class="product-list">
-        <article class="product">
-          <p class="eyeline">Próximamente</p>
-          <h3>Con amor, mamá: un diario sobre la vida</h3>
-          <p>A book of letters, love, and the lessons worth passing on.</p>
-        </article>
-        <article class="product">
-          <h3>Las muchas caras de la gracia</h3>
-          <p>A book about grace.</p>
-          <a aria-label="View details: Las muchas caras de la gracia" class="button" href="many-faces-of-grace.html">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </article>
-        <article class="product">
-          <h3>Bingo de la enfermedad crónica</h3>
-          <p>A book about living with chronic illness.</p>
-          <a aria-label="View details: Bingo de la enfermedad crónica" class="button" href="bingo-card-chronic-illness.html">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </article>
-        <article class="product">
-          <h3>Yo no dije eso: Cerebritos</h3>
-          <p>A humor book.</p>
-          <a aria-label="View details: Yo no dije eso: Cerebritos" class="button" href="dont-quote-me.html">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </article>
-        <div class="coming-soon">
-          <h3>There is room on the shelf.</h3>
-          <p>More books for adults will join the Gift Shop as they are created.</p>
-          <svg class="sprig" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 91C38 58 64 33 93 10"/><path d="M37 62c-1-15 5-23 16-27 3 13-2 22-16 27ZM56 44c2-13 10-18 21-19-1 12-8 18-21 19ZM29 72c-14 1-21-4-25-14 12-3 21 2 25 14Z"/></svg>
+    <nav class="bh-pills" id="shop-categories" aria-label="Categorías de la tienda de regalos"><a href="#ages-3-7">Niños</a><a href="#adult-books">Libros para adultos</a><a href="#journals">Diarios y planificadores</a><a href="#printables">Imprimibles</a><a href="#printable-prices">Free · $1 · $3 · $5 · $10</a><a href="#things-we-love">Cosas que amamos</a></nav><p class="bh-page-links"><a href="books.html">Catálogo de libros</a> &middot; <a href="free-things-es.html">Descargas gratis</a> &middot; <a href="mailbox.html">Buzón para adultos</a></p>
+  <section class="section" id="printable-prices"><div class="section-heading"><h2>Imprimibles por precio</h2><p>Empieza gratis, o elige una hoja pequeña que encaje en tu semana.</p></div><div class="bh-grid"><a class="bh-card" href="#printables" aria-label="Ver imprimibles gratis en esta página"><h3>Gratis</h3><p>Planificador diario Sigil, calendario de enero de 2027, muestra para colorear de Navidad.</p></a><a class="bh-card" href="#printables" aria-label="Ver imprimibles de $1 en esta página"><h3>$1</h3><p>Registro de presión arterial, hoja de emergencia para el refrigerador, tabla del cachorro, juego de marcapáginas, etiquetas de regalo, Daily Scribe, preparación de comidas, paquete doble para colorear de Muffin.</p></a><a class="bh-card" href="#printables" aria-label="Ver imprimibles de $3 en esta página"><h3>$3</h3><p>Colorear de San Valentín, tarjetas de San Valentín, tarjetas de cumpleaños, colorear del océano, colorear de la granja, tarjetas de gracias, tarjetas de pronta recuperación, registro diario de cuidados.</p></a><a class="bh-card" href="#printables" aria-label="Ver imprimibles de $5 en esta página"><h3>$5</h3><p>Lista de Navidad, hojas de Love, Mom, paquete Listo para Navidad, Love, Mom y páginas diarias, alfabeto y números.</p></a><a class="bh-card" href="#printables" aria-label="Ver imprimibles de $10 en esta página"><h3>$10</h3><p>Carpeta médica por discapacidad, paquete Salud y Hogar.</p></a></div><p style="text-align:center;margin-top:18px;"><a class="button sc-btn sc-btn-primary" aria-label="Ver todos los imprimibles en Payhip" href="https://payhip.com/SigilandScribe" target="_blank" rel="noopener noreferrer">Ver imprimibles en Payhip</a></p></section><section class="section" aria-labelledby="ages-3-7" data-carousel>
+      <div class="section-heading has-nav">
+        <h2 id="ages-3-7">Libros para niños</h2>
+        <p>Edades de 3 a 7 años</p>
+        <div class="carousel-nav">
+          <button type="button" data-carousel-prev aria-label="Mostrar anteriores: children&#x27;s books"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button type="button" data-carousel-next aria-label="Mostrar siguientes: children&#x27;s books"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
       </div>
+      <div class="product-list carousel-row" tabindex="0" aria-label="Libros para niños, lista desplazable">
+        <article class="product">
+          <img src="images/muffin-wiggles-cover.jpg" alt="Portada de Muffin Gets the Wiggles, Libro 1 de la serie Muffin the Pitbull" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <p class="eyeline">Muffin the Pitbull, Libro 1</p>
+          <h3>Muffin Gets the Wiggles</h3>
+          <p>De J. White. Una historia cálida de la serie Muffin the Pitbull.</p>
+          <p class="price">Tapa blanda $9.99 · Kindle $3.99</p>
+          <a aria-label="Comprar en Amazon: Muffin Gets the Wiggles" class="button" href="https://www.amazon.com/dp/B0HF43T8BV?tag=jwhitemuffin-20" target="_blank" rel="noopener noreferrer">Comprar en Amazon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/muffin-tired-cover.jpg" alt="Portada de Muffin Gets Tired a Lot, Libro 2 de la serie Muffin the Pitbull" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <p class="eyeline">Muffin the Pitbull, Libro 2</p>
+          <h3>Muffin Gets Tired a Lot</h3>
+          <p>Libro 2 de J. White, ya disponible.</p>
+          <p class="price">Tapa blanda $9.99 · Kindle $3.99</p>
+          <a aria-label="Comprar en Amazon: Muffin Gets Tired a Lot" class="button" href="https://www.amazon.com/dp/B0HMHVQG34?tag=jwhitemuffin-20" target="_blank" rel="noopener noreferrer">Comprar en Amazon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/muffin-gives-thanks-cover.jpg" alt="Portada de Muffin Gives Thanks, un especial de Acción de Gracias" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <p class="eyeline">Un especial de Acción de Gracias</p>
+          <h3>Muffin Gives Thanks</h3>
+          <p>De J. White. Muffin pregunta a todos los que ama qué es algo por lo que dar gracias, y cada respuesta es pequeña y verdadera. Lectura gratuita en YouTube.</p>
+          <p class="price">Tapa blanda $9.99</p>
+          <a aria-label="Ver la lectura gratuita: Muffin Gives Thanks" class="button" href="https://youtu.be/LqVs-xRU_xI" target="_blank" rel="noopener noreferrer">Ver la lectura gratuita <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a aria-label="Comprar en Amazon: Muffin Gives Thanks" class="button" href="https://www.amazon.com/dp/B0HQ7F5QTK" target="_blank" rel="noopener noreferrer">Comprar en Amazon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/im-helping-muffins-christmas-cover.jpg" alt="Portada de I&#x27;m Helping! Muffin&#x27;s Christmas, un especial de Navidad" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <p class="eyeline">Un especial de Navidad</p>
+          <h3>I'm Helping! Muffin's Christmas</h3>
+          <p>De J. White. Muffin está en medio de cada tarea navideña de la casa, ayudando a su manera, y de algún modo ayudar es el regalo. Lectura gratuita en YouTube.</p>
+          <p class="price">Tapa blanda $9.99</p>
+          <a aria-label="Ver la lectura gratuita: I&#x27;m Helping! Muffin&#x27;s Christmas" class="button" href="https://youtu.be/d9wIjCE3Ms4" target="_blank" rel="noopener noreferrer">Ver la lectura gratuita <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a aria-label="Comprar en Amazon: I&#x27;m Helping! Muffin&#x27;s Christmas" class="button" href="https://www.amazon.com/dp/B0HT64PY1X" target="_blank" rel="noopener noreferrer">Comprar en Amazon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/muffin-christmas-coloring-cover.jpg" alt="Portada de Muffin&#x27;s Christmas Coloring and Activity Book" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Muffin's Christmas Coloring and Activity Book</h3>
+          <p>24 páginas para colorear y 12 actividades suaves con Muffin, para edades de 3 a 7 años.</p>
+          <p class="price">$10.99</p>
+          <a aria-label="Comprar en Lulu: Muffin&#x27;s Christmas Coloring and Activity Book" class="button" href="https://www.lulu.com/shop/jackie-white/muffins-christmas-coloring-and-activity-book/paperback/product-yv6n8pq.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="Mirar páginas de muestra: Muffin&#x27;s Christmas Coloring and Activity Book" href="samples/muffins-christmas-coloring-and-activity-book-peek-inside.pdf" target="_blank" rel="noopener noreferrer">Mirar dentro (páginas de muestra)</a></p>
+        </article>
+      </div>
+      <p class="release-note"><strong>Más historias de Muffin están creciendo.</strong></p>
     </section>
 
-    <section class="section" aria-labelledby="journals">
-      <div class="section-heading">
-        <h2 id="journals">Journals, Planners, and More</h2>
-        <p>Small places to begin</p>
+    <section class="section" aria-labelledby="adult-books" data-carousel>
+      <div class="section-heading has-nav">
+        <h2 id="adult-books">Libros para adultos</h2>
+        <p>Palabras para guardar cerca</p>
+        <div class="carousel-nav">
+          <button type="button" data-carousel-prev aria-label="Mostrar anteriores: books for adults"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button type="button" data-carousel-next aria-label="Mostrar siguientes: books for adults"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
       </div>
-      <div class="journal-grid">
+      <div class="product-list carousel-row" tabindex="0" aria-label="Libros para adultos, lista desplazable">
         <article class="product">
-          <h3>78 días de observación</h3>
-          <p>A guided journal for slowing down and paying attention to the world around you.</p>
+          <img src="images/love-mom-cover.jpg" alt="Portada de Love, Mom: A Journal on Life" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <p class="eyeline">Ya disponible en tapa blanda</p>
+          <h3>Love, Mom: A Journal on Life</h3>
+          <p>De J. White. Un libro de cartas, amor y lecciones que vale la pena pasar.</p>
+          <p class="price">Tapa blanda $15.99 · Kindle $4.99</p>
+          <a aria-label="Consíguelo en Amazon: Love, Mom: A Journal on Life" class="button" href="https://www.amazon.com/dp/B0HPM7SMTN?tag=jwhitemuffin-20" target="_blank" rel="noopener noreferrer">Consíguelo en Amazon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/grace-cover.jpg" alt="Portada de The Many Faces of Grace" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>The Many Faces of Grace</h3>
+          <p>De J. White. Un libro sobre la gracia para corazones adultos.</p>
+          <p class="price">Tapa blanda $6.99 · Kindle $2.99</p>
+          <a aria-label="Ver detalles: The Many Faces of Grace" class="button" href="many-faces-of-grace.html">Ver detalles <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/bingo-cover.jpg" alt="Portada de The Bingo Card of Chronic Illness" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>The Bingo Card of Chronic Illness</h3>
+          <p>De J. White. Vivir con una enfermedad crónica, contado con honestidad y con humor donde encaja.</p>
+          <p class="price">Tapa blanda $12.99 · Kindle $4.99</p>
+          <a aria-label="Ver detalles: The Bingo Card of Chronic Illness" class="button" href="bingo-card-chronic-illness.html">Ver detalles <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/dont-quote-me-cover.jpg" alt="Portada de Don&#x27;t Quote Me: Smart Mouths" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Don't Quote Me: Smart Mouths</h3>
+          <p>De J. White. Un libro de humor para personas que dicen en voz alta lo que otros callan.</p>
+          <p class="price">Tapa blanda $9.99 · Kindle $3.99</p>
+          <a aria-label="Ver detalles: Don&#x27;t Quote Me: Smart Mouths" class="button" href="dont-quote-me.html">Ver detalles <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="journals" data-carousel>
+      <div class="section-heading has-nav">
+        <h2 id="journals">Diarios, planificadores y más</h2>
+        <p>Lugares pequeños para empezar</p>
+        <div class="carousel-nav">
+          <button type="button" data-carousel-prev aria-label="Mostrar anteriores: journals and planners"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button type="button" data-carousel-next aria-label="Mostrar siguientes: journals and planners"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="journal-grid carousel-row" tabindex="0" aria-label="Diarios, planificadores y más, lista desplazable">
+        <article class="product">
+          <img src="images/journal-78-days-cover-v3.jpg" alt="Portada de 78 Days of Noticing, un diario guiado" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>78 Days of Noticing</h3>
+          <p>Un diario guiado para bajar el ritmo y prestar atención al mundo que te rodea.</p>
           <p class="price">$19.99</p>
-          <a aria-label="Buy on Lulu: 78 días de observación" class="button" href="https://www.lulu.com/shop/j-white/78-days-of-noticing/paperback/product-7k5mzgg.html" target="_blank" rel="noopener noreferrer">Buy on Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a aria-label="Comprar en Lulu: 78 Days of Noticing" class="button" href="https://www.lulu.com/shop/j-white/78-days-of-noticing/paperback/product-7k5mzgg.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="Mirar páginas de muestra: 78 Days of Noticing" href="samples/78-days-of-noticing-peek-inside.pdf" target="_blank" rel="noopener noreferrer">Mirar dentro (páginas de muestra)</a></p>
         </article>
         <article class="product">
-          <h3>30 días de gratitud</h3>
-          <p>A month of daily gratitude prompts to shift your perspective.</p>
+          <img src="images/journal-gratitude-cover-v3.jpg" alt="Portada de 30 Days of Gratitude diario" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>30 Days of Gratitude</h3>
+          <p>Un mes de ideas diarias de gratitud para cambiar tu perspectiva.</p>
           <p class="price">$14.99</p>
-          <a aria-label="Buy on Lulu: 30 días de gratitud" class="button" href="https://www.lulu.com/shop/j-white/30-days-of-gratitude/paperback/product-e72kqvq.html" target="_blank" rel="noopener noreferrer">Buy on Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a aria-label="Comprar en Lulu: 30 Days of Gratitude" class="button" href="https://www.lulu.com/shop/j-white/30-days-of-gratitude/paperback/product-e72kqvq.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="Mirar páginas de muestra: 30 Days of Gratitude" href="samples/30-days-of-gratitude-peek-inside.pdf" target="_blank" rel="noopener noreferrer">Mirar dentro (páginas de muestra)</a></p>
         </article>
         <article class="product">
-          <h3>30 días para ser tú</h3>
-          <p>A month of prompts for growing into who you are.</p>
+          <img src="images/journal-becoming-cover-v3.jpg" alt="Portada de 30 Days of Becoming diario" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>30 Days of Becoming</h3>
+          <p>Un mes de ideas para crecer hacia quien eres.</p>
           <p class="price">$14.99</p>
-          <a aria-label="Buy on Lulu: 30 días para ser tú" class="button" href="https://www.lulu.com/shop/j-white/30-days-of-becoming/paperback/product-m2vne8y.html" target="_blank" rel="noopener noreferrer">Buy on Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a aria-label="Comprar en Lulu: 30 Days of Becoming" class="button" href="https://www.lulu.com/shop/j-white/30-days-of-becoming/paperback/product-m2vne8y.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="Mirar páginas de muestra: 30 Days of Becoming" href="samples/30-days-of-becoming-peek-inside.pdf" target="_blank" rel="noopener noreferrer">Mirar dentro (páginas de muestra)</a></p>
         </article>
         <article class="product">
-          <h3>30 días de preguntarte cómo estás</h3>
-          <p>A month of daily check-in prompts for how you are really doing.</p>
+          <img src="images/journal-checking-in-cover-v3.jpg" alt="Portada de 30 Days of Checking In diario" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>30 Days of Checking In</h3>
+          <p>Un mes de ideas diarias para preguntarte cómo estás de verdad.</p>
           <p class="price">$14.99</p>
-          <a aria-label="Buy on Lulu: 30 días de preguntarte cómo estás" class="button" href="https://www.lulu.com/shop/j-white/30-days-of-checking-in/paperback/product-658zkgz.html" target="_blank" rel="noopener noreferrer">Buy on Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a aria-label="Comprar en Lulu: 30 Days of Checking In" class="button" href="https://www.lulu.com/shop/j-white/30-days-of-checking-in/paperback/product-658zkgz.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="Mirar páginas de muestra: 30 Days of Checking In" href="samples/30-days-of-checking-in-peek-inside.pdf" target="_blank" rel="noopener noreferrer">Mirar dentro (páginas de muestra)</a></p>
         </article>
         <article class="product">
-          <h3>30 días de escritura libre</h3>
-          <p>A month of open writing prompts with no rules.</p>
+          <img src="images/journal-free-writing-cover-v3.jpg" alt="Portada de 30 Days of Free Writing diario" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>30 Days of Free Writing</h3>
+          <p>Un mes de ideas de escritura libre sin reglas.</p>
           <p class="price">$14.99</p>
-          <a aria-label="Buy on Lulu: 30 días de escritura libre" class="button" href="https://www.lulu.com/shop/j-white/30-days-of-free-writing/paperback/product-rm292dz.html" target="_blank" rel="noopener noreferrer">Buy on Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a aria-label="Comprar en Lulu: 30 Days of Free Writing" class="button" href="https://www.lulu.com/shop/j-white/30-days-of-free-writing/paperback/product-rm292dz.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="Mirar páginas de muestra: 30 Days of Free Writing" href="samples/30-days-of-free-writing-peek-inside.pdf" target="_blank" rel="noopener noreferrer">Mirar dentro (páginas de muestra)</a></p>
         </article>
         <article class="product">
-          <h3>30 días de verdades claras</h3>
-          <p>A month of honest prompts for facing what is real.</p>
+          <img src="images/journal-hard-truths-cover-v3.jpg" alt="Portada de 30 Days of Hard Truths diario" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>30 Days of Hard Truths</h3>
+          <p>Un mes de ideas honestas para mirar lo que es real.</p>
           <p class="price">$14.99</p>
-          <a aria-label="Buy on Lulu: 30 días de verdades claras" class="button" href="https://www.lulu.com/shop/j-white/30-days-of-hard-truths/paperback/product-nv585ww.html" target="_blank" rel="noopener noreferrer">Buy on Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a aria-label="Comprar en Lulu: 30 Days of Hard Truths" class="button" href="https://www.lulu.com/shop/j-white/30-days-of-hard-truths/paperback/product-nv585ww.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="Mirar páginas de muestra: 30 Days of Hard Truths" href="samples/30-days-of-hard-truths-peek-inside.pdf" target="_blank" rel="noopener noreferrer">Mirar dentro (páginas de muestra)</a></p>
         </article>
         <article class="product">
+          <img src="images/self-care-planner-cover.jpg" alt="Portada de A Self Care Planner" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
           <h3>A Self Care Planner</h3>
-          <p>A 365-day undated planner with daily schedules, to-do lists, and self-care quotes. Works as a planner and a calendar.</p>
+          <p>Un planificador sin fecha de 365 días con horarios diarios, listas de tareas y frases de autocuidado. Sirve como planificador y calendario.</p>
           <p class="price">$34.99</p>
-          <a aria-label="Buy on Lulu: A Self Care Planner" class="button" href="https://www.lulu.com/shop/j-white/a-self-care-planner/paperback/product-7k5m5pq.html" target="_blank" rel="noopener noreferrer">Buy on Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a aria-label="Comprar en Lulu: A Self Care Planner" class="button" href="https://www.lulu.com/shop/j-white/a-self-care-planner/paperback/product-7k5m5pq.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="Mirar páginas de muestra: A Self Care Planner" href="samples/a-self-care-planner-peek-inside.pdf" target="_blank" rel="noopener noreferrer">Mirar dentro (páginas de muestra)</a></p>
+        </article>
+        <article class="product">
+          <img src="images/journal-in-this-body-cover-v3.jpg" alt="Portada de 30 Days in This Body, un diario guiado" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>30 Days in This Body</h3>
+          <p>Un diario guiado para escuchar el cuerpo en el que vives, una idea al día.</p>
+          <p class="price">$14.99</p>
+          <a aria-label="Comprar en Lulu: 30 Days in This Body" class="button" href="https://www.lulu.com/shop/jackie-white/30-days-in-this-body/paperback/product-gjkg8md.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="Mirar páginas de muestra: 30 Days in This Body" href="samples/30-days-in-this-body-peek-inside.pdf" target="_blank" rel="noopener noreferrer">Mirar dentro (páginas de muestra)</a></p>
+        </article>
+        <article class="product">
+          <img src="images/journal-making-things-cover-v3.jpg" alt="Portada de 30 Days of Making Things diario" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>30 Days of Making Things</h3>
+          <p>Un mes de ideas para manos que gustan de hacer cosas.</p>
+          <p class="price">$14.99</p>
+          <a aria-label="Comprar en Lulu: 30 Days of Making Things" class="button" href="https://www.lulu.com/shop/jackie-white/30-days-of-making-things/paperback/product-w46vemp.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="Mirar páginas de muestra: 30 Days of Making Things" href="samples/30-days-of-making-things-peek-inside.pdf" target="_blank" rel="noopener noreferrer">Mirar dentro (páginas de muestra)</a></p>
+        </article>
+        <article class="product">
+          <img src="images/journal-ordinary-days-cover-v3.jpg" alt="Portada de 30 Days of Ordinary Days diario" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>30 Days of Ordinary Days</h3>
+          <p>Un mes de ideas para encontrar lo bueno en los días simples y ordinarios.</p>
+          <p class="price">$14.99</p>
+          <a aria-label="Comprar en Lulu: 30 Days of Ordinary Days" class="button" href="https://www.lulu.com/shop/jackie-white/30-days-of-ordinary-days/paperback/product-rmqe85j.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="Mirar páginas de muestra: 30 Days of Ordinary Days" href="samples/30-days-of-ordinary-days-peek-inside.pdf" target="_blank" rel="noopener noreferrer">Mirar dentro (páginas de muestra)</a></p>
+        </article>
+        <article class="product">
+          <img src="images/journal-us-cover-v3.jpg" alt="Portada de 30 Days of Us diario" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>30 Days of Us</h3>
+          <p>Un diario guiado para dos: un mes de ideas para compartir.</p>
+          <p class="price">$14.99</p>
+          <a aria-label="Comprar en Lulu: 30 Days of Us" class="button" href="https://www.lulu.com/shop/jackie-white/30-days-of-us/paperback/product-2m75q2v.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="Mirar páginas de muestra: 30 Days of Us" href="samples/30-days-of-us-peek-inside.pdf" target="_blank" rel="noopener noreferrer">Mirar dentro (páginas de muestra)</a></p>
+        </article>
+        <article class="product">
+          <img src="images/it-will-keep-cover-v3.jpg" alt="Portada de It Will Keep, una libreta para cerebros ocupados" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>It Will Keep</h3>
+          <p>Una libreta para cerebros ocupados, para todo lo que puede esperar hasta mañana.</p>
+          <p class="price">$14.99</p>
+          <a aria-label="Comprar en Lulu: It Will Keep" class="button" href="https://www.lulu.com/shop/jackie-white/it-will-keep/paperback/product-954ze5d.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="Mirar páginas de muestra: It Will Keep" href="samples/it-will-keep-peek-inside.pdf" target="_blank" rel="noopener noreferrer">Mirar dentro (páginas de muestra)</a></p>
+        </article>
+        <article class="product">
+          <img src="images/nutrition-planner-cover.jpg" alt="Portada de A Nutrition Planner" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>A Nutrition Planner</h3>
+          <p>Un planificador diario sin fecha con frases sobre la comida como cuidado y espacio para la vida real.</p>
+          <p class="price">$31.99</p>
+          <a aria-label="Comprar en Lulu: A Nutrition Planner" class="button" href="https://www.lulu.com/shop/jackie-white/a-nutrition-planner/paperback/product-yv6n8ze.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="Mirar páginas de muestra: A Nutrition Planner" href="samples/a-nutrition-planner-peek-inside.pdf" target="_blank" rel="noopener noreferrer">Mirar dentro (páginas de muestra)</a></p>
+        </article>
+        <article class="product">
+          <img src="images/words-to-live-by-cover.jpg" alt="Portada de Words to Live By, un planificador diario sin fecha" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Words to Live By</h3>
+          <p>Un planificador diario sin fecha construido alrededor de palabras cortas para vivir.</p>
+          <p class="price">$31.99</p>
+          <a aria-label="Comprar en Lulu: Words to Live By" class="button" href="https://www.lulu.com/shop/jackie-white/words-to-live-by-an-undated-daily-planner/paperback/product-7kn9e9p.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="Mirar páginas de muestra: Words to Live By" href="samples/words-to-live-by-peek-inside.pdf" target="_blank" rel="noopener noreferrer">Mirar dentro (páginas de muestra)</a></p>
+        </article>
+        <article class="product">
+          <img src="images/journal-grieving-cover.jpg" alt="Portada de 30 Days of Grieving diario" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>30 Days of Grieving</h3>
+          <p>Un mes suave de ideas para el duelo, a tu propio ritmo.</p>
+          <p class="price">$14.99</p>
+          <a aria-label="Comprar en Lulu: 30 Days of Grieving" class="button" href="https://www.lulu.com/shop/jackie-white/30-days-of-grieving/paperback/product-575gvvn.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="Mirar páginas de muestra: 30 Days of Grieving" href="samples/30-days-of-grieving-peek-inside.pdf" target="_blank" rel="noopener noreferrer">Mirar dentro (páginas de muestra)</a></p>
+        </article>
+        <article class="product">
+          <img src="images/reading-life-book-log-cover.jpg" alt="Portada de My Reading Life, un registro de lectura" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>My Reading Life</h3>
+          <p>Un registro de 100 lecturas, con estrellas y una lista de deseos.</p>
+          <p class="price">$19.99</p>
+          <a aria-label="Comprar en Lulu: My Reading Life" class="button" href="https://www.lulu.com/shop/jackie-white/my-reading-life-a-book-log/paperback/product-575gvyn.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="Mirar páginas de muestra: My Reading Life" href="samples/my-reading-life-peek-inside.pdf" target="_blank" rel="noopener noreferrer">Mirar dentro (páginas de muestra)</a></p>
+        </article>
+        <article class="product">
+          <img src="images/body-weather-log-cover.jpg" alt="Portada de The Body Weather Log, un registro de síntomas y brotes" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>The Body Weather Log</h3>
+          <p>Un registro de 90 días de síntomas y brotes con escalas diarias simples.</p>
+          <p class="price">$17.99</p>
+          <a aria-label="Comprar en Lulu: The Body Weather Log" class="button" href="https://www.lulu.com/shop/jackie-white/the-body-weather-log-a-symptom-and-flare-tracker/paperback/product-2m75qgr.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="Mirar páginas de muestra: The Body Weather Log" href="samples/the-body-weather-log-peek-inside.pdf" target="_blank" rel="noopener noreferrer">Mirar dentro (páginas de muestra)</a></p>
+        </article>
+        <article class="product">
+          <img src="images/december-days-cover.jpg" alt="Portada de December Days, un diario de temporada" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>December Days</h3>
+          <p>Un diario de temporada: 30 ideas de diciembre para una época más lenta.</p>
+          <p class="price">$14.99</p>
+          <a aria-label="Comprar en Lulu: December Days" class="button" href="https://www.lulu.com/shop/jackie-white/december-days-a-holiday-journal/paperback/product-zmjk9zz.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="Mirar páginas de muestra: December Days" href="samples/december-days-peek-inside.pdf" target="_blank" rel="noopener noreferrer">Mirar dentro (páginas de muestra)</a></p>
+        </article>
+        <article class="product">
+          <img src="images/christmas-planner-cover.jpg" alt="Portada de A Christmas Planner" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>A Christmas Planner</h3>
+          <p>Un planificador de Navidad sin fecha para regalos, tarjetas, comidas y recuerdos.</p>
+          <p class="price">$16.99</p>
+          <a aria-label="Comprar en Lulu: A Christmas Planner" class="button" href="https://www.lulu.com/shop/jackie-white/a-christmas-planner/paperback/product-kv29w7j.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="Mirar páginas de muestra: A Christmas Planner" href="samples/a-christmas-planner-peek-inside.pdf" target="_blank" rel="noopener noreferrer">Mirar dentro (páginas de muestra)</a></p>
+        </article>
+        <article class="product">
+          <img src="images/cookies-and-comfort-cover.jpg" alt="Portada de Cookies and Comfort, un pequeño libro de recetas de temporada" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Cookies and Comfort</h3>
+          <p>Quince recetas de temporada, más espacio para guardar las tuyas.</p>
+          <p class="price">$15.99</p>
+          <a aria-label="Comprar en Lulu: Cookies and Comfort" class="button" href="https://www.lulu.com/shop/jackie-white/cookies-and-comfort-a-small-holiday-recipe-book/paperback/product-kv29wgj.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="Mirar páginas de muestra: Cookies and Comfort" href="samples/cookies-and-comfort-peek-inside.pdf" target="_blank" rel="noopener noreferrer">Mirar dentro (páginas de muestra)</a></p>
+        </article>
+        <article class="product">
+          <img src="images/lulu-blood-pressure-log-book-cover.jpg" alt="Portada de Blood Pressure Log Book" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Blood Pressure Log Book</h3>
+          <p>Un registro diario simple de presión arterial y pulso, con espacio para notas.</p>
+          <p class="price">$12.99</p>
+          <a aria-label="Comprar en Lulu: Blood Pressure Log Book" class="button" href="https://www.lulu.com/shop/jackie-white/blood-pressure-log-book/paperback/product-45g682p.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-blood-pressure-log-book-men-cover.jpg" alt="Portada de Blood Pressure Log Book, Men&#x27;s Edition" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Blood Pressure Log Book, Men's Edition</h3>
+          <p>Un registro diario simple de presión arterial y pulso, con espacio para notas.</p>
+          <p class="price">$12.99</p>
+          <a aria-label="Comprar en Lulu: Blood Pressure Log Book, Men&#x27;s Edition" class="button" href="https://www.lulu.com/shop/jackie-white/blood-pressure-log-book/paperback/product-yv6kkvv.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-mileage-log-book-for-taxes-cover.jpg" alt="Portada de Mileage Log Book for Taxes" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Mileage Log Book for Taxes</h3>
+          <p>Cada milla de trabajo registrada con fecha, odómetro y propósito, lista para impuestos.</p>
+          <p class="price">$12.99</p>
+          <a aria-label="Comprar en Lulu: Mileage Log Book for Taxes" class="button" href="https://www.lulu.com/shop/jackie-white/mileage-log-book-for-taxes/paperback/product-w46wqz4.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-mileage-log-book-for-taxes-men-cover.jpg" alt="Portada de Mileage Log Book for Taxes, Men&#x27;s Edition" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Mileage Log Book for Taxes, Men's Edition</h3>
+          <p>Cada milla de trabajo registrada con fecha, odómetro y propósito, lista para impuestos.</p>
+          <p class="price">$12.99</p>
+          <a aria-label="Comprar en Lulu: Mileage Log Book for Taxes, Men&#x27;s Edition" class="button" href="https://www.lulu.com/shop/jackie-white/mileage-log-book-for-taxes/paperback/product-m2r66qk.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-password-keeper-book-cover.jpg" alt="Portada de Password Keeper Book" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Password Keeper Book</h3>
+          <p>Contraseñas y datos de cuentas guardados en un libro seguro, sin conexión y privado.</p>
+          <p class="price">$13.99</p>
+          <a aria-label="Comprar en Lulu: Password Keeper Book" class="button" href="https://www.lulu.com/shop/jackie-white/password-keeper-book/paperback/product-yv6k9j7.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-password-keeper-book-men-cover.jpg" alt="Portada de Password Keeper Book, Men&#x27;s Edition" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Password Keeper Book, Men's Edition</h3>
+          <p>Contraseñas y datos de cuentas guardados en un libro seguro, sin conexión y privado.</p>
+          <p class="price">$13.99</p>
+          <a aria-label="Comprar en Lulu: Password Keeper Book, Men&#x27;s Edition" class="button" href="https://www.lulu.com/shop/jackie-white/password-keeper-book/paperback/product-dyq88d2.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-dog-health-record-book-cover.jpg" alt="Portada de Dog Health Record Book" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Dog Health Record Book</h3>
+          <p>Visitas al veterinario, vacunas y notas de salud de tu perro, todo en un lugar.</p>
+          <p class="price">$12.99</p>
+          <a aria-label="Comprar en Lulu: Dog Health Record Book" class="button" href="https://www.lulu.com/shop/jackie-white/dog-health-record-book/paperback/product-q64wj27.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-dog-health-record-book-men-cover.jpg" alt="Portada de Dog Health Record Book, Men&#x27;s Edition" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Dog Health Record Book, Men's Edition</h3>
+          <p>Visitas al veterinario, vacunas y notas de salud de tu perro, todo en un lugar.</p>
+          <p class="price">$12.99</p>
+          <a aria-label="Comprar en Lulu: Dog Health Record Book, Men&#x27;s Edition" class="button" href="https://www.lulu.com/shop/jackie-white/dog-health-record-book/paperback/product-q64ww8j.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-blood-sugar-log-book-cover.jpg" alt="Portada de Blood Sugar Log Book" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Blood Sugar Log Book</h3>
+          <p>Un registro diario de glucosa para lecturas, comidas y notas de insulina.</p>
+          <p class="price">$12.99</p>
+          <a aria-label="Comprar en Lulu: Blood Sugar Log Book" class="button" href="https://www.lulu.com/shop/jackie-white/blood-sugar-log-book/paperback/product-7knwjve.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-blood-sugar-log-book-men-cover.jpg" alt="Portada de Blood Sugar Log Book, Men&#x27;s Edition" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Blood Sugar Log Book, Men's Edition</h3>
+          <p>Un registro diario de glucosa para lecturas, comidas y notas de insulina.</p>
+          <p class="price">$12.99</p>
+          <a aria-label="Comprar en Lulu: Blood Sugar Log Book, Men&#x27;s Edition" class="button" href="https://www.lulu.com/shop/jackie-white/blood-sugar-log-book/paperback/product-e7v66ge.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-workout-log-book-cover.jpg" alt="Portada de Workout Log Book" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Workout Log Book</h3>
+          <p>Una página por sesión: ejercicios, series, repeticiones y peso, más récords personales.</p>
+          <p class="price">$12.99</p>
+          <a aria-label="Comprar en Lulu: Workout Log Book" class="button" href="https://www.lulu.com/shop/jackie-white/workout-log-book/paperback/product-7knwjwy.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-workout-log-book-women-cover.jpg" alt="Portada de Workout Log Book, Women&#x27;s Edition" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Workout Log Book, Women's Edition</h3>
+          <p>Una página por sesión: ejercicios, series, repeticiones y peso, más récords personales.</p>
+          <p class="price">$12.99</p>
+          <a aria-label="Comprar en Lulu: Workout Log Book, Women&#x27;s Edition" class="button" href="https://www.lulu.com/shop/jackie-white/workout-log-book/paperback/product-p68wwp9.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-fishing-log-book-cover.jpg" alt="Portada de Fishing Log Book" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Fishing Log Book</h3>
+          <p>Un registro de pesca para cada salida: especie, tamaño, carnada y el lugar que dio resultado.</p>
+          <p class="price">$12.99</p>
+          <a aria-label="Comprar en Lulu: Fishing Log Book" class="button" href="https://www.lulu.com/shop/jackie-white/fishing-log-book/paperback/product-7knwjzy.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-fishing-log-book-women-cover.jpg" alt="Portada de Fishing Log Book, Women&#x27;s Edition" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Fishing Log Book, Women's Edition</h3>
+          <p>Un registro de pesca para cada salida: especie, tamaño, carnada y el lugar que dio resultado.</p>
+          <p class="price">$12.99</p>
+          <a aria-label="Comprar en Lulu: Fishing Log Book, Women&#x27;s Edition" class="button" href="https://www.lulu.com/shop/jackie-white/fishing-log-book/paperback/product-7knww4z.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-bbq-and-smoking-log-book-cover.jpg" alt="Portada de BBQ and Smoking Log Book" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>BBQ and Smoking Log Book</h3>
+          <p>Un diario para cada asado: carne, leña, temperaturas y tiempos, para repetir una gran parrillada.</p>
+          <p class="price">$12.99</p>
+          <a aria-label="Comprar en Lulu: BBQ and Smoking Log Book" class="button" href="https://www.lulu.com/shop/jackie-white/bbq-and-smoking-log-book/paperback/product-je76j76.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-bbq-and-smoking-log-book-women-cover.jpg" alt="Portada de BBQ and Smoking Log Book, Women&#x27;s Edition" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>BBQ and Smoking Log Book, Women's Edition</h3>
+          <p>Un diario para cada asado: carne, leña, temperaturas y tiempos, para repetir una gran parrillada.</p>
+          <p class="price">$12.99</p>
+          <a aria-label="Comprar en Lulu: BBQ and Smoking Log Book, Women&#x27;s Edition" class="button" href="https://www.lulu.com/shop/jackie-white/bbq-and-smoking-log-book/paperback/product-65ewd5n.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-vehicle-maintenance-log-book-cover.jpg" alt="Portada de Vehicle Maintenance Log Book" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Vehicle Maintenance Log Book</h3>
+          <p>Registros de servicio de aceite, llantas, frenos y reparaciones, con fechas, millaje y costo.</p>
+          <p class="price">$12.99</p>
+          <a aria-label="Comprar en Lulu: Vehicle Maintenance Log Book" class="button" href="https://www.lulu.com/shop/jackie-white/vehicle-maintenance-log-book/paperback/product-848wjp4.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-vehicle-maintenance-log-book-women-cover.jpg" alt="Portada de Vehicle Maintenance Log Book, Women&#x27;s Edition" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Vehicle Maintenance Log Book, Women's Edition</h3>
+          <p>Registros de servicio de aceite, llantas, frenos y reparaciones, con fechas, millaje y costo.</p>
+          <p class="price">$12.99</p>
+          <a aria-label="Comprar en Lulu: Vehicle Maintenance Log Book, Women&#x27;s Edition" class="button" href="https://www.lulu.com/shop/jackie-white/vehicle-maintenance-log-book/paperback/product-7knwdqv.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-hunting-log-book-cover.jpg" alt="Portada de Hunting Log Book" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Hunting Log Book</h3>
+          <p>Un registro para cada cacería de la temporada: presa, lugar, clima y notas.</p>
+          <p class="price">$12.99</p>
+          <a aria-label="Comprar en Lulu: Hunting Log Book" class="button" href="https://www.lulu.com/shop/jackie-white/hunting-log-book/paperback/product-e7v6jyg.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-hunting-log-book-women-cover.jpg" alt="Portada de Hunting Log Book, Women&#x27;s Edition" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Hunting Log Book, Women's Edition</h3>
+          <p>Un registro para cada cacería de la temporada: presa, lugar, clima y notas.</p>
+          <p class="price">$12.99</p>
+          <a aria-label="Comprar en Lulu: Hunting Log Book, Women&#x27;s Edition" class="button" href="https://www.lulu.com/shop/jackie-white/hunting-log-book/paperback/product-kv267ky.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/book-house-2027-calendar-cover.jpg" alt="Portada de A Year at the Book House, a 2027 wall calendar" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>A Year at the Book House: 2027 Wall Calendar</h3>
+          <p>Trece escenas suaves en acuarela de la Casa de Libros, una para cada mes de 2027.</p>
+          <p class="price">$20.99</p>
+          <a aria-label="Comprar en Lulu: A Year at the Book House: 2027 Wall Calendar" class="button" href="https://www.lulu.com/shop/jackie-white/a-year-at-the-book-house-2027-wall-calendar/paperback/product-rmqezdv.html" target="_blank" rel="noopener noreferrer">Comprar en Lulu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </article>
       </div>
-      <p class="shop-note"><strong>Made for hands-on reflection.</strong> All journals are 6 x 9, coil bound, and sold on Lulu. More are Paused.</p>
+      <p class="shop-note"><strong>Hecho para reflexionar con las manos.</strong> Todos los diarios son de 6 x 9, con espiral, y se venden en Lulu. Los 42 diarios, planificadores y registros tienen espiral en Lulu. Puedes ver todo el estante a la vez en <a href="https://www.lulu.com/spotlight/jackie-white" target="_blank" rel="noopener noreferrer">la página de autora de J. White en Lulu</a>.</p>
       <div class="coming-soon" style="margin-top: 18px;">
-        <h3>Useful things are on the way.</h3>
-        <p>Calendars and office creations will join this shelf soon.</p>
+        <h3>Nuevo en la tienda.</h3>
         <svg class="sprig" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 91C38 58 64 33 93 10"/><path d="M37 62c-1-15 5-23 16-27 3 13-2 22-16 27ZM56 44c2-13 10-18 21-19-1 12-8 18-21 19ZM29 72c-14 1-21-4-25-14 12-3 21 2 25 14Z"/></svg>
       </div>
     </section>
 
-    <section class="promise" aria-label="Our promise">
-      <p><strong>Our promise:</strong> Everything here is made with care. If something arrives damaged or isn't what you expected, write to us and we'll make it right.</p>
+    <section class="section" aria-labelledby="printables" data-carousel>
+      <div class="section-heading has-nav">
+        <h2 id="printables">Imprimibles y descargas</h2>
+        <p>PDF de descarga inmediata de nuestra tienda Payhip, desde gratis hasta $10</p>
+        <div class="carousel-nav">
+          <button type="button" data-carousel-prev aria-label="Mostrar anteriores: printables and downloads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button type="button" data-carousel-next aria-label="Mostrar siguientes: printables and downloads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="journal-grid carousel-row" tabindex="0" aria-label="Imprimibles y descargas, lista desplazable">
+        <article class="product">
+          <img src="images/shop-disability-medical-binder-01.png" alt="Vista previa de Health and Home Binder Bundle portada imprimible" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Health and Home Binder Bundle</h3>
+          <p>La carpeta médica por discapacidad más sus dos hojas compañeras en una descarga: la hoja de registro de presión arterial y la hoja de emergencia para el refrigerador. Por separado cuestan $12.</p>
+          <p class="price">$10.00</p>
+          <a aria-label="Comprar en Payhip: Health and Home Binder Bundle" class="button" href="https://payhip.com/b/5dN4u" target="_blank" rel="noopener noreferrer">Comprar en Payhip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-christmas-checklist-freshened-2026-11-20.png" alt="Vista previa de Christmas Ready Bundle portada imprimible" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Christmas Ready Bundle</h3>
+          <p>La lista planificadora de Navidad, las etiquetas de regalo de Navidad y las páginas de muestra gratuitas del libro para colorear y actividades de Navidad de Muffin, en una descarga. La lista y las etiquetas cuestan $6 por su cuenta.</p>
+          <p class="price">$5.00</p>
+          <a aria-label="Comprar en Payhip: Christmas Ready Bundle" class="button" href="https://payhip.com/b/aDmNc" target="_blank" rel="noopener noreferrer">Comprar en Payhip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-love-mom-and-daily-pages-bundle-2026-11-30.png" alt="Vista previa de Love, Mom and Daily Pages Bundle portada imprimible" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Love, Mom and Daily Pages Bundle</h3>
+          <p>El paquete compañero de hojas de Love, Mom más dos páginas diarias en una descarga: la hoja Daily Scribe y la hoja de bolsillo de preparación de comidas. Por separado cuestan $7.</p>
+          <p class="price">$5.00</p>
+          <a aria-label="Comprar en Payhip: Love, Mom and Daily Pages Bundle" class="button" href="https://payhip.com/b/KI5jC" target="_blank" rel="noopener noreferrer">Comprar en Payhip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-blood-pressure-log-sheet-1.png" alt="Vista previa de Blood Pressure Log Sheet imprimible, una página para un mes de lecturas" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Blood Pressure Log Sheet</h3>
+          <p>Una página limpia para un mes de lecturas de mañana y noche, con espacio para pulso y notas. Es una página de nuestro libro de registro de presión arterial.</p>
+          <p class="price">$1.00</p>
+          <a aria-label="Comprar en Payhip: Blood Pressure Log Sheet" class="button" href="https://payhip.com/b/PhMb1" target="_blank" rel="noopener noreferrer">Comprar en Payhip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-fridge-emergency-info-sheet-1.png" alt="Vista previa de In Case of Emergency fridge information sheet imprimible" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>In Case of Emergency: Fridge Information Sheet</h3>
+          <p>Llénala una vez, ponla en el refrigerador, y cualquiera en tu casa puede encontrar lo importante rápido en un día difícil: a quién llamar, medicamentos, alergias, médico, farmacia, y tus animales y su veterinario.</p>
+          <p class="price">$1.00</p>
+          <a aria-label="Comprar en Payhip: In Case of Emergency: Fridge Information Sheet" class="button" href="https://payhip.com/b/cPCjv" target="_blank" rel="noopener noreferrer">Comprar en Payhip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-puppy-potty-feeding-chart-1.png" alt="Vista previa de Puppy Potty and Feeding Chart imprimible" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Puppy Potty and Feeding Chart</h3>
+          <p>Una tabla de dos semanas para entrenar en casa: comidas, salidas al baño, accidentes y notas, con las reglas simples que funcionan impresas en ella. De la casa que está criando a Punkin, una futura perra de servicio.</p>
+          <p class="price">$1.00</p>
+          <a aria-label="Comprar en Payhip: Puppy Potty and Feeding Chart" class="button" href="https://payhip.com/b/ZSkWE" target="_blank" rel="noopener noreferrer">Comprar en Payhip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-muffin-bookmark-set-1.png" alt="Vista previa de Muffin Bookmark Set imprimible, cuatro marcapáginas en una página" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Muffin Bookmark Set</h3>
+          <p>Cuatro marcapáginas en una página: Muffin ayudando, una Muffin dormida para colorear, la marca de la Casa de Libros con nuestra regla (el amor primero, siempre) y un marcapáginas de registro de lectura. Imprime en cartulina si puedes y corta por las líneas claras.</p>
+          <p class="price">$1.00</p>
+          <a aria-label="Comprar en Payhip: Muffin Bookmark Set" class="button" href="https://payhip.com/b/Py6SB" target="_blank" rel="noopener noreferrer">Comprar en Payhip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-christmas-gift-tags-1.png" alt="Vista previa de Christmas Gift Tags imprimible, ocho etiquetas en una página" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Christmas Gift Tags</h3>
+          <p>Ocho etiquetas de regalo de Navidad en una página, crema y dorado con una ramita de pino y bayas, líneas de Para y De listas para escribir. Imprime en cartulina, corta por las líneas claras y ata con cuerda o cinta.</p>
+          <p class="price">$1.00</p>
+          <a aria-label="Comprar en Payhip: Christmas Gift Tags" class="button" href="https://payhip.com/b/wGsBZ" target="_blank" rel="noopener noreferrer">Comprar en Payhip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-disability-medical-binder-01.png" alt="Vista previa de Disability Medical Binder portada imprimible" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Disability Medical Binder Printable</h3>
+          <p>Una carpeta imprimible de 18 páginas para la vida médica: citas, medicamentos, proveedores, preguntas y notas, todo en un lugar que puedes llevar a la sala y abrir cuando importa.</p>
+          <p class="price">$10.00</p>
+          <a aria-label="Comprar en Payhip: Disability Medical Binder Printable" class="button" href="https://payhip.com/b/4qdt8" target="_blank" rel="noopener noreferrer">Comprar en Payhip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-christmas-checklist-freshened-2026-11-20.png" alt="Vista previa de Christmas Planner Checklist portada imprimible" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Christmas Planner Checklist Printable</h3>
+          <p>Un planificador de temporada de 19 páginas: listas de regalos, presupuestos, tarjetas, comidas y las muchas tareas pequeñas de la época, reunidas en una lista tranquila que puedes seguir a tu ritmo.</p>
+          <p class="price">$5.00</p>
+          <a aria-label="Comprar en Payhip: Christmas Planner Checklist Printable" class="button" href="https://payhip.com/b/nWfPI" target="_blank" rel="noopener noreferrer">Comprar en Payhip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-love-mom-worksheets-freshened-2026-11-20.png" alt="Vista previa de Love, Mom Worksheets imprimible companion pack portada" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Love, Mom Worksheets: Printable Companion Pack</h3>
+          <p>Las hojas imprimibles de Love, Mom, listas para imprimir, copiar y guardar en una carpeta: información de emergencia, páginas del hogar y espacio para las cosas que tu familia puede necesitar algún día.</p>
+          <p class="price">$5.00</p>
+          <a aria-label="Comprar en Payhip: Love, Mom Worksheets: Printable Companion Pack" class="button" href="https://payhip.com/b/mQl14" target="_blank" rel="noopener noreferrer">Comprar en Payhip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-meal-prep-cheat-sheet-freshened-2026-11-20.png" alt="Vista previa de Meal Prep Pocket Cheat Sheet imprimible" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Meal Prep Pocket Cheat Sheet Printable</h3>
+          <p>Una página que convierte cinco ingredientes básicos en siete comidas, con la lista de compras incluida. Una hoja pequeña para una semana de cenas más tranquila.</p>
+          <p class="price">$1.00</p>
+          <a aria-label="Comprar en Payhip: Meal Prep Pocket Cheat Sheet Printable" class="button" href="https://payhip.com/b/fpmth" target="_blank" rel="noopener noreferrer">Comprar en Payhip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-daily-scribe-worksheet-freshened-2026-11-20.png" alt="Vista previa de Daily Scribe Worksheet imprimible" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Daily Scribe Worksheet Printable</h3>
+          <p>Una hoja diaria de diario de una página con seis ideas suaves y espacio para escribir, lista para imprimir cada mañana o cuando el día necesite ordenarse.</p>
+          <p class="price">$1.00</p>
+          <a aria-label="Comprar en Payhip: Daily Scribe Worksheet Printable" class="button" href="https://payhip.com/b/0KIcH" target="_blank" rel="noopener noreferrer">Comprar en Payhip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-muffin-coloring-two-pack-freshened-2026-11-20.png" alt="Vista previa de Muffin Coloring Pages paquete doble imprimible" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Muffin Coloring Pages: Two-Pack Printable</h3>
+          <p>Dos páginas para colorear de Muffin en un paquete pequeño: Muffin en el prado y Muffin dormida, listas para imprimir para la mesa de colorear.</p>
+          <p class="price">$1.00</p>
+          <a aria-label="Comprar en Payhip: Muffin Coloring Pages: Two-Pack Printable" class="button" href="https://payhip.com/b/fabkP" target="_blank" rel="noopener noreferrer">Comprar en Payhip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-muffin-valentine-coloring-pack-2026-12-07.png" alt="Vista previa de Muffin&#x27;s Valentine Coloring Pack portada imprimible" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Muffin's Valentine Coloring Pack</h3>
+          <p>Cinco páginas para colorear de San Valentín con Muffin, más una tarjeta para colorear y dar: un corazón grande, una entrega especial, Muffin y Luna juntas, globos de corazón y una tarjeta para colorear y dar. Imprime en casa, para uso en casa y en el aula.</p>
+          <p class="price">$3.00</p>
+          <a aria-label="Comprar en Payhip: Muffin&#x27;s Valentine Coloring Pack" class="button" href="https://payhip.com/b/WkNni" target="_blank" rel="noopener noreferrer">Comprar en Payhip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-daily-care-log-2026-12-09.png" alt="Vista previa de The Daily Care Log portada imprimible" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>The Daily Care Log: A Week of Care, Kept Clearly</h3>
+          <p>Siete días de cuidados en dos páginas amplias al día: controles de bienestar, medicinas, comidas y líquidos, cuidado personal, baño, ánimo y sueño, incidentes y notas de entrega para la familia. Imprime en casa, para uso en casa y en familia.</p>
+          <p class="price">$3.00</p>
+          <a aria-label="Comprar en Payhip: The Daily Care Log: A Week of Care, Kept Clearly" class="button" href="https://payhip.com/b/cvs8N" target="_blank" rel="noopener noreferrer">Comprar en Payhip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-farm-animals-coloring-pack-2026-12-10.png" alt="Vista previa de Farm Animals Coloring Pack portada imprimible" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Farm Animals Coloring Pack for Kids</h3>
+          <p>Ocho animales de granja para colorear: vaca, cerdo, caballo, oveja, gallina, pato, cabra y gallo. Imprime en casa, coloréalos a tu manera y conoce todo el corral. Nueve páginas, para uso en casa y en el aula.</p>
+          <p class="price">$3.00</p>
+          <a aria-label="Comprar en Payhip: Farm Animals Coloring Pack for Kids" class="button" href="https://payhip.com/b/Z5D74" target="_blank" rel="noopener noreferrer">Comprar en Payhip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-thank-you-cards-2026-12-10.png" alt="Vista previa de Thank You Cards to Color and Give portada imprimible" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Thank You Cards to Color and Give</h3>
+          <p>Seis tarjetas dulces de animales para dar las gracias, imprimir, colorear y dar: conejo con flores, elefante con globos, gato con un corazón, búho, oso con un regalo y un pájaro con una carta. Siete páginas, para uso en casa y en el aula.</p>
+          <p class="price">$3.00</p>
+          <a aria-label="Comprar en Payhip: Thank You Cards to Color and Give" class="button" href="https://payhip.com/b/D2sNo" target="_blank" rel="noopener noreferrer">Comprar en Payhip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-get-well-cards-2026-12-10.png" alt="Vista previa de Get Well Cards to Color and Give portada imprimible" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Get Well Cards to Color and Give</h3>
+          <p>Seis tarjetas dulces de animales de pronta recuperación para imprimir, colorear y dar: conejo en la cama, gato con sopa, cachorro con flores, búho con té, elefante con pañuelos y un pájaro descansando en su nido. Siete páginas, para uso en casa y en el aula.</p>
+          <p class="price">$3.00</p>
+          <a aria-label="Comprar en Payhip: Get Well Cards to Color and Give" class="button" href="https://payhip.com/b/gfBLz" target="_blank" rel="noopener noreferrer">Comprar en Payhip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-alphabet-numbers-2026-12-10.png" alt="Vista previa de Alphabet and Numbers Practice Pack portada imprimible" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Alphabet and Numbers Practice Pack</h3>
+          <p>Traza, practica y cuenta: una página para cada letra de la A a la Z y cada número del 1 al 10. Letras grandes en contorno para trazar y colorear, filas claras para trazar, líneas guiadas para escribir y estrellas para contar y colorear. 37 páginas, para uso en casa y en el aula.</p>
+          <p class="price">$5.00</p>
+          <a aria-label="Comprar en Payhip: Alphabet and Numbers Practice Pack" class="button" href="https://payhip.com/b/qxdak" target="_blank" rel="noopener noreferrer">Comprar en Payhip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <h3>Ocean Animals Coloring Pack for Kids</h3>
+          <p>Animales del océano para colorear en casa o en el aula, imprímelos y coloréalos a tu manera.</p>
+          <p class="price">$3.00</p>
+          <a aria-label="Comprar en Payhip: Ocean Animals Coloring Pack for Kids" class="button" href="https://payhip.com/b/6V8gl" target="_blank" rel="noopener noreferrer">Comprar en Payhip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <h3>Printable Birthday Cards for Kids: Color and Give</h3>
+          <p>Tarjetas de cumpleaños para imprimir, colorear y dar, hechas por manos pequeñas para alguien que aman.</p>
+          <p class="price">$3.00</p>
+          <a aria-label="Comprar en Payhip: Printable Birthday Cards for Kids: Color and Give" class="button" href="https://payhip.com/b/iQgpy" target="_blank" rel="noopener noreferrer">Comprar en Payhip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <h3>Printable Valentine Cards for Kids: Color and Give</h3>
+          <p>Tarjetas de San Valentín para imprimir, colorear y dar, una nota dulce hecha a mano para amigos y familia.</p>
+          <p class="price">$3.00</p>
+          <a aria-label="Comprar en Payhip: Printable Valentine Cards for Kids: Color and Give" class="button" href="https://payhip.com/b/xcVqT" target="_blank" rel="noopener noreferrer">Comprar en Payhip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <p class="eyeline">Descarga gratis</p>
+          <h3>Sigil Daily Planner</h3>
+          <p>Nuestro planificador diario imprimible, gratis para descargar e imprimir las veces que quieras.</p>
+          <p class="price">Gratis</p>
+          <a aria-label="Consíguelo gratis en Payhip: Sigil Daily Planner" class="button" href="https://payhip.com/b/EYKGn" target="_blank" rel="noopener noreferrer">Consíguelo gratis en Payhip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <p class="eyeline">Descarga gratis</p>
+          <h3>Free January 2027 Calendar Printable</h3>
+          <p>Una página gratuita de calendario de enero de 2027 para imprimir y colgar donde el mes necesite atención.</p>
+          <p class="price">Gratis</p>
+          <a aria-label="Consíguelo gratis en Payhip: Free January 2027 Calendar Printable" class="button" href="https://payhip.com/b/Gt5dq" target="_blank" rel="noopener noreferrer">Consíguelo gratis en Payhip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-christmas-coloring-taster-freshened-2026-11-20.png" alt="Vista previa de free sample pages from Muffin&#x27;s Christmas Coloring and Activity Book" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <p class="eyeline">Muestra gratis</p>
+          <h3>Free Sample Pages: Muffin's Christmas Coloring and Activity Book</h3>
+          <p>Una probada gratuita del libro para colorear y actividades de Navidad de Muffin: páginas para colorear y actividades para imprimir y probar antes del libro completo.</p>
+          <p class="price">Gratis</p>
+          <a aria-label="Consíguelo gratis en Payhip: Free Sample Pages: Muffin&#x27;s Christmas Coloring and Activity Book" class="button" href="https://payhip.com/b/VrsUR" target="_blank" rel="noopener noreferrer">Consíguelo gratis en Payhip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+      </div>
+      <p class="shop-note"><strong>Imprime en casa, usa de inmediato.</strong> Los imprimibles son PDF, tamaño carta de EE. UU. salvo que una tarjeta diga otra cosa, listos para imprimir al 100%. Puedes ver todo el estante a la vez en la <a href="https://payhip.com/SigilandScribe" target="_blank" rel="noopener noreferrer">tienda Payhip de Sigil and Scribe</a>.</p>
+    </section>
+    <section class="section" aria-labelledby="things-we-love">
+      <div class="love-head">
+        <div class="section-heading" style="margin:0;">
+          <h2 id="things-we-love">Cosas que amamos</h2>
+          <p>Algunas cosas buenas de otros estantes, compartidas igual que las nuestras: con honestidad, y solo si ayudan.</p>
+        </div>
+        <div class="love-nav">
+          <button type="button" id="love-prev" aria-label="Mostrar elementos anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button type="button" id="love-next" aria-label="Mostrar elementos siguientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="love-row" id="love-row" tabindex="0" aria-label="Cosas que amamos, lista desplazable">
+        <article class="love-card">
+          <img src="https://m.media-amazon.com/images/I/51VP+FULdFL._SL500_.jpg" alt="Manta suave de polar beige Bedsure" loading="lazy" />
+          <p class="eyeline">Descanso y comodidad</p>
+          <h3>Bedsure Soft Beige Throw Blanket, 50 by 60 in</h3>
+          <p class="desc">Una manta suave de polar beige para el sofá, el sillón de lectura o el pie de la cama, ligera para cada día y cálida para noches de película.</p>
+          <a aria-label="Verlo en Amazon: Bedsure Soft Beige Throw Blanket, 50 by 60 in" class="button" href="https://www.amazon.com/dp/B0C1YZJJ5L/?tag=jwhitemuffin-20" target="_blank" rel="sponsored nofollow noopener noreferrer">Verlo en Amazon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="love-card">
+          <img src="https://m.media-amazon.com/images/P/B0CP9YB3Q4.01._SCLZZZZZZZ_.jpg" alt="Vaso Stanley Quencher H2.0 en rosa cuarzo" loading="lazy" />
+          <p class="eyeline">Hogar y oficina</p>
+          <h3>Stanley Quencher H2.0 Tumbler, 30 oz, Rose Quartz</h3>
+          <p class="desc">El vaso grande con asa y tapa con popote que encaja en un portavasos, para agua, té helado o café todo el día.</p>
+          <a aria-label="Verlo en Amazon: Stanley Quencher H2.0 Tumbler, 30 oz, Rose Quartz" class="button" href="https://www.amazon.com/dp/B0CP9YB3Q4/?tag=jwhitemuffin-20" target="_blank" rel="sponsored nofollow noopener noreferrer">Verlo en Amazon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="love-card">
+          <img src="https://m.media-amazon.com/images/P/B09BBL8T4Z.01._SCLZZZZZZZ_.jpg" alt="Juguete de pato que cruje para perros Best Pet Supplies en azul" loading="lazy" />
+          <p class="eyeline">Mascotas</p>
+          <h3>Best Pet Supplies Crinkle Duck Dog Toy, Blue</h3>
+          <p class="desc">Un pato sin relleno que chilla y cruje, hecho para lanzar, buscar y jugar sin desorden.</p>
+          <a aria-label="Verlo en Amazon: Best Pet Supplies Crinkle Duck Dog Toy, Blue" class="button" href="https://www.amazon.com/dp/B09BBL8T4Z/?tag=jwhitemuffin-20" target="_blank" rel="sponsored nofollow noopener noreferrer">Verlo en Amazon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="love-card">
+          <img src="https://images.amazon.com/images/P/B0CNQ5X4Y1.01._SCLZZZZZZZ_.jpg" alt="Portada de How To Draw Everything de Emma Greene, un libro de dibujo para niños" loading="lazy" />
+          <p class="eyeline">Libros y lectura</p>
+          <h3>How To Draw Everything by Emma Greene</h3>
+          <p class="desc">300 dibujos paso a paso de animales lindos, comida, regalos y otras cosas divertidas, hechos para niños que aman dibujar.</p>
+          <a aria-label="Verlo en Amazon: How To Draw Everything by Emma Greene" class="button" href="https://www.amazon.com/dp/B0CNQ5X4Y1/?tag=jwhitemuffin-20" target="_blank" rel="sponsored nofollow noopener noreferrer">Verlo en Amazon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="love-card">
+          <img src="https://m.media-amazon.com/images/I/71FDJXk6qhL._AC_SL1000_.jpg" alt="Cubo rompecabezas magnético Shashibo que cambia de forma, diseño Spaced Out" loading="lazy" />
+          <p class="eyeline">Inquietud y sentidos</p>
+          <h3>Shashibo Shape Shifting Puzzle Cube, Spaced Out</h3>
+          <p class="desc">Un cubo magnético para manos inquietas que se dobla y gira en más de 100 formas, de tamaño para escritorio, bolsa o manos ocupadas en camino.</p>
+          <a aria-label="Verlo en Amazon: Shashibo Shape Shifting Puzzle Cube, Spaced Out" class="button" href="https://www.amazon.com/dp/B07W5QM4DP/?tag=jwhitemuffin-20" target="_blank" rel="sponsored nofollow noopener noreferrer">Verlo en Amazon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="love-card">
+          <img src="https://m.media-amazon.com/images/I/41eXntBWimL._SL500_.jpg" alt="Tres juguetes almohadita de hierba gatera Potaroma en verde, amarillo y violeta" loading="lazy" />
+          <p class="eyeline">Mascotas</p>
+          <h3>Potaroma Cat Toys Pillows, 3 Pack, Catnip Inside</h3>
+          <p class="desc">Tres almohaditas suaves que crujen, rellenas de hierba gatera, de tamaño para patear, golpear y llevar por la casa.</p>
+          <a aria-label="Verlo en Amazon: Potaroma Cat Toys Pillows, 3 Pack, Catnip Inside" class="button" href="https://www.amazon.com/dp/B09WHBG4DV/?tag=jwhitemuffin-20" target="_blank" rel="sponsored nofollow noopener noreferrer">Verlo en Amazon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="love-card">
+          <img src="https://images.amazon.com/images/P/0358389887.01._SCLZZZZZZZ_.jpg" alt="Portada de Letters from Father Christmas by J.R.R. Tolkien" loading="lazy" />
+          <p class="eyeline">Temporada</p>
+          <h3>Letters from Father Christmas by J.R.R. Tolkien</h3>
+          <p class="desc">Las cartas ilustradas de Navidad de Tolkien a sus hijos, reunidas en una edición festiva a todo color para leer en familia y regalar en temporada.</p>
+          <a aria-label="Verlo en Amazon: Letters from Father Christmas by J.R.R. Tolkien" class="button" href="https://www.amazon.com/dp/0358389887/?tag=jwhitemuffin-20" target="_blank" rel="sponsored nofollow noopener noreferrer">Verlo en Amazon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="love-card">
+          <img src="https://images.amazon.com/images/P/1250892317.01._SCLZZZZZZZ_.jpg" alt="Portada de Murdle: Volume 1 by G. T. Karber" loading="lazy" />
+          <p class="eyeline">Libros y lectura</p>
+          <h3>Murdle: Volume 1 by G. T. Karber</h3>
+          <p class="desc">Cien rompecabezas lógicos de misterio y asesinato para resolver con pistas y deducción, un libro de casos acogedor para detectives de sillón y amantes de rompecabezas.</p>
+          <a aria-label="Verlo en Amazon: Murdle: Volume 1 by G. T. Karber" class="button" href="https://www.amazon.com/dp/1250892317/?tag=jwhitemuffin-20" target="_blank" rel="sponsored nofollow noopener noreferrer">Verlo en Amazon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="love-card">
+          <img src="https://images.amazon.com/images/P/B0DWGVM7RY.01._SCLZZZZZZZ_.jpg" alt="Caja del juego de cartas USAOPOLY Flip 7" loading="lazy" />
+          <p class="eyeline">Para regalar</p>
+          <h3>USAOPOLY Flip 7 Card Game</h3>
+          <p class="desc">Un juego de cartas rápido de tentar la suerte para 3 o más jugadores, edades de 8 en adelante, que se juega en unos 20 minutos y se aprende en minutos.</p>
+          <a aria-label="Verlo en Amazon: USAOPOLY Flip 7 Card Game" class="button" href="https://www.amazon.com/dp/B0DWGVM7RY/?tag=jwhitemuffin-20" target="_blank" rel="sponsored nofollow noopener noreferrer">Verlo en Amazon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="love-card">
+          <img src="https://images.amazon.com/images/P/B0F3DPXQP1.01._SCLZZZZZZZ_.jpg" alt="Vela grande en frasco Yankee Candle Balsam and Cedar, cera verde con etiqueta de piña y lazo rojo de regalo" loading="lazy" />
+          <p class="eyeline">Temporada</p>
+          <h3>Yankee Candle Balsam &amp; Cedar Holiday Candle, 22 oz</h3>
+          <p class="desc">Un aroma clásico de temporada de bálsamo de pino y madera de cedro en una vela grande en frasco, con hasta 150 horas de fragancia que llena la habitación.</p>
+          <a aria-label="Verlo en Amazon: Yankee Candle Balsam &amp; Cedar Holiday Candle, 22 oz" class="button" href="https://www.amazon.com/dp/B0F3DPXQP1/?tag=jwhitemuffin-20" target="_blank" rel="sponsored nofollow noopener noreferrer">Verlo en Amazon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+      <p class="love-disclosure">Como asociado de Amazon, Sigil and Scribe gana con compras que califican.</p>
+      <script>
+        (function () {
+          var row = document.getElementById('love-row');
+          if (!row) return;
+          function step() {
+            var c = row.querySelector('.love-card');
+            return c ? c.getBoundingClientRect().width + 16 : 320;
+          }
+          document.getElementById('love-prev').addEventListener('click', function () { row.scrollBy({ left: -step(), behavior: 'smooth' }); });
+          document.getElementById('love-next').addEventListener('click', function () { row.scrollBy({ left: step(), behavior: 'smooth' }); });
+        })();
+      </script>
+    </section>
+
+<section class="promise" aria-label="Nuestra promesa">
+      <p><strong>Nuestra promesa:</strong> Todo aquí está hecho con cuidado. Si algo llega dañado o no es lo que esperabas, escríbenos y lo arreglaremos.</p>
     </section>
 
     <footer class="ending">
-      <p>Take your time looking around. The right words will still be here.</p>
+      <p>Tómate tu tiempo mirando. Las palabras correctas seguirán aquí.</p>
       <a class="back-link" href="https://sigilandscribe.net/">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/><path d="M9 12h10"/></svg>
-        Back to home
+        Volver al inicio
       </a>
-    <p>J. White, arquitecta creativa, y Petra Seward, copropietaria y responsable de hipnoterapia, cuidamos esta casa juntas.</p></footer>
+    </footer>
+    <script>
+      (function () {
+        document.querySelectorAll('[data-carousel]').forEach(function (section) {
+          var row = section.querySelector('.carousel-row');
+          if (!row) return;
+          function step() {
+            var c = row.querySelector('.product, .coming-soon');
+            if (!c) return 320;
+            var gap = parseFloat(window.getComputedStyle(row).columnGap) || 0;
+            return c.getBoundingClientRect().width + gap;
+          }
+          var prev = section.querySelector('[data-carousel-prev]');
+          var next = section.querySelector('[data-carousel-next]');
+          if (prev) prev.addEventListener('click', function () { row.scrollBy({ left: -step(), behavior: 'smooth' }); });
+          if (next) next.addEventListener('click', function () { row.scrollBy({ left: step(), behavior: 'smooth' }); });
+        });
+      })();
+    </script>
   </main>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3ed6e2372c4e4558835c98b0e4d93da4"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="js/house-nav.js"></script></body>
+<footer class="house-footer book-house-footer"><div class="footer-inner"><div class="footer-grid"><div class="footer-col"><h3>Puertas</h3><ul><li><a href="love-in-action-dare.html">Love in Action</a></li><li><a href="books.html">Libros</a></li><li><a href="toolbox-es.html">Herramientas gratis</a></li><li><a href="gift-shop-es.html">Tienda</a></li><li><a href="kids-and-teens.html">Niños y adolescentes</a></li><li><a href="about-es.html">Conócenos</a></li></ul></div><div class="footer-col"><h3>La casa</h3><ul><li><a href="about-es.html">Conoce la casa</a></li><li><a href="notes/index.html">Notas de la casa</a></li><li><a href="faq-es.html">Preguntas frecuentes</a></li><li><a href="map-of-house.html">Mapa de la casa</a></li></ul></div><div class="footer-col"><h3>Buzón y regalos</h3><ul><li><a href="mailbox.html">El buzón de Muffin, para adultos</a></li><li><a href="https://sigil-and-scribe.kit.com/d0dcda3bf2">Boletín de la casa</a></li><li><a href="free-things-es.html">Descargas gratis</a></li></ul></div><div class="footer-col"><h3>Legal</h3><ul><li><a href="privacy-es.html">Privacidad</a></li><li><a href="terms-es.html">Términos</a></li><li><a href="return-policy-es.html">Devoluciones</a></li></ul></div></div><div class="footer-crisis"><strong>Si esta noche es difícil:</strong> si estás en crisis en EE. UU., llama o envía un mensaje al <a href="tel:988">988</a> para la Línea de Prevención del Suicidio y Crisis, o envía HOME al <a href="sms:741741">741741</a> para la Línea de Texto de Crisis. Si alguien está en peligro inmediato, llama al <a href="tel:911">911</a>.</div><div class="footer-bottom"><span>© 2026 Sigil and Scribe, LLC</span><span>J. White, arquitecta creativa, y Petra Seward, copropietaria y líder de hipnoterapia</span><span>Sigil and Scribe™, la marca de la Casa de Libros y Muffin the Pitbull™ son marcas de Sigil and Scribe, LLC.</span><span>El amor primero, siempre.</span></div></div></footer>
+<script src="js/house-nav.js"></script>
+</body>
 </html>
