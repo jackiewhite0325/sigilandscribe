@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:,">
+  <title>Muffin's Adventure Zone, Free Activities for Ages 7 to 12 | Sigil and Scribe</title>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="Muffin's Adventure Zone is a free activity room for children ages 7 to 12, with quests, puzzles, stories, and creative projects, and no accounts, forms, or shopping inside.">
+  <link rel="canonical" href="https://sigilandscribe.net/adventure-zone.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Muffin's Adventure Zone, Free Activities for Ages 7 to 12 | Sigil and Scribe">
+  <meta property="og:description" content="Muffin's Adventure Zone is a free activity room for children ages 7 to 12, with quests, puzzles, stories, and creative projects, and no accounts, forms, or shopping inside.">
+  <meta property="og:url" content="https://sigilandscribe.net/adventure-zone.html">
+  <meta property="og:image" content="https://sigilandscribe.net/images/site/social-share-new.jpg">
+  <style>
+    :root { color-scheme: light dark; --paper:#fbf6e9; --ink:#5a3827; --muted:#704f3c; --gold:#b77a1f; --gold-deep:#8f5b16; --leaf:#466548; --leaf-soft:#dce5cd; --rose:#8b4d49; --sky:#dce8e8; --card:#fffdf5; --line:#d8c59e; --shadow:rgba(75,48,33,.13); }
+    @media (prefers-color-scheme:dark) { :root { --paper:#241b17; --ink:#f7ead0; --muted:#e1ccb1; --gold:#e4ad58; --gold-deep:#f2c87d; --leaf:#9db995; --leaf-soft:#303d2e; --rose:#d89089; --sky:#263c3d; --card:#31241d; --line:#70573e; --shadow:rgba(0,0,0,.3); } }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; min-width:320px; font-family:"Nunito",sans-serif; color:var(--ink); background:radial-gradient(circle at 16px 16px,color-mix(in srgb,var(--gold) 10%,transparent) 1.3px,transparent 1.5px) 0 0/32px 32px,var(--paper); line-height:1.55; }
+    a { color:inherit; }
+    a:focus-visible { outline:4px solid var(--gold); outline-offset:4px; }
+    .page { width:min(1120px,calc(100% - 32px)); margin:0 auto; }
+    .back { display:inline-flex; align-items:center; gap:10px; min-height:52px; margin:22px 0 18px; padding:10px 17px; border:2px solid var(--line); border-radius:999px; background:var(--card); color:var(--muted); font-weight:800; text-decoration:none; box-shadow:0 4px 0 var(--line); }
+    .back:hover { border-color:var(--gold); }
+    .back svg { width:20px; height:20px; }
+    .hero { display:grid; grid-template-columns:1.05fr .95fr; align-items:center; overflow:hidden; min-height:480px; border:2px solid var(--line); border-radius:34px 12px 34px 12px; background:var(--card); box-shadow:0 16px 42px var(--shadow); }
+    .hero-copy { padding:clamp(34px,6vw,72px); }
+    .age { display:inline-block; margin-bottom:16px; padding:7px 13px; border-radius:999px; background:var(--leaf-soft); color:var(--leaf); font-size:.88rem; font-weight:800; letter-spacing:.03em; }
+    h1,h2,h3 { font-family:"Fraunces",serif; line-height:1.08; }
+    h1 { margin:0; max-width:650px; font-size:clamp(2.8rem,6.5vw,5.6rem); letter-spacing:-.045em; text-wrap:balance; }
+    .subtitle { max-width:620px; margin:22px 0 0; font-size:clamp(1.12rem,2.1vw,1.45rem); font-weight:800; line-height:1.42; color:var(--gold-deep); }
+    .intro { max-width:620px; margin:17px 0 0; font-size:1.08rem; color:var(--muted); }
+    .hero-art { position:relative; height:100%; min-height:480px; }
+    .hero-art img { width:100%; height:100%; object-fit:cover; object-position:54% center; display:block; }
+    .hero-art:after { content:""; position:absolute; inset:0; box-shadow:inset 22px 0 28px -30px rgba(58,35,24,.65); pointer-events:none; }
+    .section-heading { margin:72px 0 28px; text-align:center; }
+    .section-heading h2 { margin:0; font-size:clamp(2rem,4.5vw,3.5rem); }
+    .section-heading p { margin:10px 0 0; color:var(--muted); font-size:1.05rem; }
+    .cards { display:grid; grid-template-columns:repeat(6,1fr); gap:20px; }
+    .card { position:relative; display:flex; grid-column:span 2; flex-direction:column; min-height:300px; overflow:hidden; padding:28px 27px 26px; border:2px solid var(--line); border-radius:14px 30px 14px 30px; background:var(--card); box-shadow:0 8px 0 color-mix(in srgb,var(--line) 75%,transparent); text-decoration:none; transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease; }
+    .card:nth-child(4) { grid-column:2/span 2; }
+    .card:nth-child(5) { grid-column:4/span 2; }
+    .card:hover { transform:translateY(-4px); border-color:var(--gold); box-shadow:0 12px 0 color-mix(in srgb,var(--gold) 38%,transparent); }
+    .card-icon { display:grid; place-items:center; width:72px; height:72px; margin-bottom:24px; border-radius:50%; background:var(--tone,var(--leaf-soft)); color:var(--tone-ink,var(--leaf)); }
+    .card-icon svg { width:39px; height:39px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+    .number { color:var(--gold-deep); font-size:.85rem; font-weight:800; }
+    h3 { margin:7px 0 10px; font-size:1.5rem; }
+    .card p { margin:0 0 24px; color:var(--muted); }
+    .go { display:flex; align-items:center; gap:8px; margin-top:auto; color:var(--gold-deep); font-weight:800; }
+    .go svg { width:20px; transition:transform .18s ease; }
+    .card:hover .go svg { transform:translateX(4px); }
+    .seeds { --tone:#efe0b7; --tone-ink:#8f5b16; }
+    .garden { --tone:var(--sky); --tone-ink:#356466; }
+    .books { --tone:#ead8d3; --tone-ink:var(--rose); }
+    .quest { --tone:var(--leaf-soft); --tone-ink:var(--leaf); }
+    .create { --tone:#e6dded; --tone-ink:#6a5474; }
+    .shelf { --tone:#f3e2c7; --tone-ink:#8f5b16; }
+    .explore { --tone:#dbe7f0; --tone-ink:#35607a; }
+    .rest { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:24px; max-width:760px; margin:74px auto 34px; padding:28px 34px; border:2px solid var(--line); border-radius:38px 16px 38px 16px; background:var(--leaf-soft); }
+    .rest svg { width:54px; height:54px; color:var(--leaf); }
+    .rest h2 { margin:0 0 4px; font-size:1.55rem; }
+    .rest p { margin:0; color:var(--muted); font-size:1.05rem; }
+    footer { padding:18px 0 max(42px,env(safe-area-inset-bottom)); text-align:center; }
+    footer a { font-weight:800; color:var(--gold-deep); text-underline-offset:4px; }
+    @media (max-width:840px) { .hero { grid-template-columns:1fr; } .hero-art { min-height:360px; order:-1; } .hero-copy { padding:36px clamp(24px,7vw,48px) 46px; } h1 { font-size:clamp(2.75rem,11vw,4.5rem); } .cards { grid-template-columns:repeat(2,1fr); } .card,.card:nth-child(4),.card:nth-child(5) { grid-column:auto; } .card:nth-child(5) { grid-column:1/-1; max-width:540px; width:100%; justify-self:center; } }
+    @media (max-width:580px) { .page { width:min(100% - 22px,1120px); } .back { margin-top:13px; } .hero { border-radius:24px 9px 24px 9px; } .hero-art { min-height:280px; } .hero-copy { padding:28px 22px 34px; } .section-heading { margin-top:52px; padding:0 12px; } .cards { grid-template-columns:1fr; gap:17px; } .card,.card:nth-child(5) { grid-column:auto; min-height:0; padding:24px 23px; } .card-icon { width:62px; height:62px; margin-bottom:18px; } .rest { grid-template-columns:1fr; text-align:center; margin-top:54px; padding:27px 22px; } .rest svg { margin:0 auto; } }
+    #reading-shelf,#good-places,#safety { scroll-margin-top:96px; }
+    .section-heading h3 { margin:0; font-size:clamp(1.7rem,3.5vw,2.6rem); }
+    .card h4 { margin:7px 0 10px; font-size:1.5rem; font-family:"Fraunces",serif; line-height:1.08; }
+    .cards-eight .card:nth-child(4),.cards-eight .card:nth-child(5) { grid-column:span 2; }
+    .cards-eight .card:nth-child(7) { grid-column:2/span 2; }
+    .cards-eight .card:nth-child(8) { grid-column:4/span 2; }
+    .rest a { font-weight:800; color:var(--gold-deep); text-underline-offset:4px; white-space:nowrap; }
+    @media (max-width:840px) { .cards-eight .card:nth-child(5),.cards-eight .card:nth-child(7),.cards-eight .card:nth-child(8) { grid-column:auto; max-width:none; width:auto; justify-self:auto; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .card,.go svg { transition:none; } }
+  </style>
+<link rel="stylesheet" href="house.css?v=14">
+</head>
+<body>
+<nav class="house-nav book-house-nav" aria-label="Primary"><div class="nav-inner"><a class="brand" href="index.html">Sigil <span>&amp;</span> Scribe</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button><ul class="nav-links" id="primary-nav"><li><a href="adventure-zone.html" aria-current="page">Adventure Zone</a></li><li><a href="kids-and-teens.html">Age Doors</a></li><li><a href="index.html">Book House Home</a></li></ul></div></nav><nav class="book-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="kids-and-teens.html">Kids &amp; Teens</a> <span aria-hidden="true">›</span> <span aria-current="page">Muffin&#x27;s Adventure Zone</span></nav>
+  <main class="page">
+    <a class="back" href="puzzle-den.html" aria-label="Back to Puzzle Den"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to Puzzle Den</a>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy"><span class="age">For ages 7 to 12</span><h1 id="page-title">Muffin's Adventure Zone</h1><p class="intro">Welcome to Muffin's Adventure Zone, a free room for children ages 7 to 12. You can follow a quest, solve a puzzle, make a comic, read a story, or take a quiet rest break. Everything here is free, and you do not need an account to play.</p></div>
+      <div class="hero-art"><img src="images/adventure-zone-hero.jpg" alt="Watercolor illustration of Muffin resting in a sunny garden while a friend watches a butterfly"></div>
+    </section>
+    <section aria-label="Welcome video">
+      <video controls preload="metadata" style="max-width:100%;height:auto;border-radius:4px;" src="adventure-zone-welcome.mp4"></video>
+      <details><summary>Transcript</summary><p>Welcome to Muffin's Adventure Zone. This is the place for detectives, puzzle solvers, and story makers, ages seven to twelve. Solve a mystery with Muffin, take a quest, build a story of your own, or curl up with a free book. Every button here works, and every adventure is ready when you are. Love first, always.</p></details>
+    </section>
+    <section aria-labelledby="choose-heading">
+      <div class="section-heading"><h2 id="choose-heading">Choose your adventure</h2><p>Follow a clue, take on a quest, or make something completely your own.</p></div>
+      <div class="cards">
+        <a class="card seeds" href="mystery-trail-1.html"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="20" cy="20" r="11"/><path d="m28 28 10 10M17 16c4 0 7 3 7 7M11 9c9-1 16 4 18 12"/><path d="M36 14c-5 1-8 4-9 9 5-1 8-4 9-9Z"/></svg></div><span class="number">Mystery Trail 1</span><h3>The Case of the Missing Sunflower Seeds</h3><p>Follow the clues and solve the mystery.</p><span class="go">Begin the trail <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card garden" href="mystery-trail-2.html"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M31 8a16 16 0 1 0 9 27A18 18 0 0 1 31 8Z"/><path d="M8 32c8-1 14-6 16-14M13 39c1-8 6-14 14-17"/><circle cx="36" cy="14" r="1.5" fill="currentColor" stroke="none"/></svg></div><span class="number">Mystery Trail 2</span><h3>The Case of the Midnight Garden Visitor</h3><p>Someone has been visiting the garden at night.</p><span class="go">Begin the trail <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card books" href="mystery-trail-3.html"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 10h12a6 6 0 0 1 6 6v24a7 7 0 0 0-7-7H8Z"/><path d="M40 10H28a2 2 0 0 0-2 2v28a7 7 0 0 1 7-7h7Z"/><path d="M13 17h7M13 22h7"/></svg></div><span class="number">Mystery Trail 3</span><h3>The Case of the Vanishing Library Books</h3><p>Books are disappearing from the library.</p><span class="go">Begin the trail <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card quest" href="quest-board.html"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M13 6h22v36H13Z"/><path d="M19 6V3h10v3M19 17l3 3 7-7M19 29l3 3 7-7M31 29h3"/></svg></div><span class="number">Challenges and badges</span><h3>Quest Board</h3><p>Answer questions, earn badges, complete quests.</p><span class="go">Choose a quest <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card create" href="create-corner.html"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 36 8 42l6-2 25-25-4-4Z"/><path d="m31 15 4 4M14 30l4 4"/><path d="M12 9v8M8 13h8M35 30v10M30 35h10"/></svg></div><span class="number">Make it yours</span><h3>Create Corner</h3><p>Story starters, comic creator, and story dice to make your own tales.</p><span class="go">Start creating <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card puzzle" href="puzzle-den.html"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="8" y="8" width="14" height="14" rx="3"/><rect x="26" y="8" width="14" height="14" rx="3"/><rect x="8" y="26" width="14" height="14" rx="3"/><rect x="26" y="26" width="14" height="14" rx="3"/><path d="M15 15h4M15 33h4M33 15h-4M33 33h-4"/></svg></div><span class="number">Brain teasers</span><h3>Puzzle Den</h3><p>Riddles, logic puzzles, and word scrambles. No timers, just fun.</p><span class="go">Start puzzling <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card rest-stop" href="rest-stop.html"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 8c-8 0-14 6-14 14 0 5 2.5 9.5 6.5 12L14 40h20l-2.5-6c4-2.5 6.5-7 6.5-12 0-8-6-14-14-14Z"/><path d="M18 20c2-1 4-1 6 0s4 1 6 0"/></svg></div><span class="number">Cozy corner</span><h3>Rest Stop</h3><p>Rest is part of the adventure. Gentle activities for low-energy days.</p><span class="go">Take a break <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card shelf" href="#reading-shelf"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 10h12a6 6 0 0 1 6 6v24a7 7 0 0 0-7-7H8Z"/><path d="M40 10H28a2 2 0 0 0-2 2v28a7 7 0 0 1 7-7h7Z"/><path d="M13 17h7M13 22h7"/></svg></div><span class="number">Free books</span><h3>The Reading Shelf</h3><p>Free books you can read right now, picked for detectives, animal lovers, and cozy readers.</p><span class="go">Browse the shelf <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card explore" href="#good-places"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><path d="m31 17-4.5 9.5L17 31l4.5-9.5Z"/></svg></div><span class="number">Safe websites</span><h3>Good Places to Explore</h3><p>Safe websites for games, animals, space, stories, and questions about everything.</p><span class="go">Explore <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+      </div>
+    </section>
+    <section id="reading-shelf" aria-labelledby="reading-shelf-heading">
+      <div class="section-heading"><h2 id="reading-shelf-heading">The Reading Shelf</h2><p>These classic stories are free to read from beginning to end. Choose a book that sounds interesting, then ask a grown-up before you visit Project Gutenberg to start reading.</p></div>
+    <section aria-labelledby="animals-heading">
+      <div class="section-heading"><h3 id="animals-heading">Animals and Friends</h2><p>Stories told by rabbits, doctors, and one very good horse.</p></div>
+      <div class="cards">
+        <a class="card books" href="https://www.gutenberg.org/ebooks/14838" rel="noreferrer"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9" ry="7"/><circle cx="13" cy="20" r="4"/><circle cx="21" cy="15" r="4"/><circle cx="29" cy="15" r="4"/><circle cx="37" cy="20" r="4"/></svg></div><span class="number">Beatrix Potter</span><h4>The Tale of Peter Rabbit</h4><p>Peter squeezes into Mr. McGregor's garden for lettuce, and barely squeezes back out again.</p><span class="go">Read it free at Project Gutenberg, another website <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card books" href="https://www.gutenberg.org/ebooks/501" rel="noreferrer"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9" ry="7"/><circle cx="13" cy="20" r="4"/><circle cx="21" cy="15" r="4"/><circle cx="29" cy="15" r="4"/><circle cx="37" cy="20" r="4"/></svg></div><span class="number">Hugh Lofting</span><h4>The Story of Doctor Dolittle</h4><p>A kind doctor learns to talk with animals, then sails to Africa to help a whole troop of sick monkeys.</p><span class="go">Read it free at Project Gutenberg, another website <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card books" href="https://www.gutenberg.org/ebooks/271" rel="noreferrer"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9" ry="7"/><circle cx="13" cy="20" r="4"/><circle cx="21" cy="15" r="4"/><circle cx="29" cy="15" r="4"/><circle cx="37" cy="20" r="4"/></svg></div><span class="number">Anna Sewell</span><h4>Black Beauty</h4><p>A gentle horse tells his own life story, from green fields and kind friends to busy city streets.</p><span class="go">Read it free at Project Gutenberg, another website <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+      </div>
+    </section>
+
+    <section aria-labelledby="magic-heading">
+      <div class="section-heading"><h3 id="magic-heading">Magic and Make-Believe</h2><p>Wishes, tornadoes, and one very strange tea party.</p></div>
+      <div class="cards">
+        <a class="card create" href="https://www.gutenberg.org/ebooks/17314" rel="noreferrer"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 6l3.5 10L38 19l-10 3.5L24 33l-3.5-10.5L10 19l10.5-3Z"/><path d="M38 32l1.2 3.4L42.5 37l-3.3 1.3L38 41.5l-1.2-3.2L33.5 37l3.3-1.6Z"/></svg></div><span class="number">E. Nesbit</span><h4>Five Children and It</h4><p>Five kids find a grumpy sand fairy who grants one wish a day, and every single wish goes sideways.</p><span class="go">Read it free at Project Gutenberg, another website <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card create" href="https://www.gutenberg.org/ebooks/55" rel="noreferrer"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 6l3.5 10L38 19l-10 3.5L24 33l-3.5-10.5L10 19l10.5-3Z"/><path d="M38 32l1.2 3.4L42.5 37l-3.3 1.3L38 41.5l-1.2-3.2L33.5 37l3.3-1.6Z"/></svg></div><span class="number">L. Frank Baum</span><h4>The Wonderful Wizard of Oz</h4><p>A tornado carries Dorothy to Oz, and a yellow brick road is her only way home.</p><span class="go">Read it free at Project Gutenberg, another website <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card create" href="https://www.gutenberg.org/ebooks/11" rel="noreferrer"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 6l3.5 10L38 19l-10 3.5L24 33l-3.5-10.5L10 19l10.5-3Z"/><path d="M38 32l1.2 3.4L42.5 37l-3.3 1.3L38 41.5l-1.2-3.2L33.5 37l3.3-1.6Z"/></svg></div><span class="number">Lewis Carroll</span><h4>Alice's Adventures in Wonderland</h4><p>Alice tumbles down a rabbit hole into a world where nothing is quite the size it should be.</p><span class="go">Read it free at Project Gutenberg, another website <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+      </div>
+    </section>
+
+    <section aria-labelledby="adventures-heading">
+      <div class="section-heading"><h3 id="adventures-heading">Adventures and Brave Kids</h2><p>Trains, jungles, and kids who do not back down.</p></div>
+      <div class="cards">
+        <a class="card quest" href="https://www.gutenberg.org/ebooks/1874" rel="noreferrer"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M31 17l-3.5 9.5L18 30l3.5-9.5Z"/><circle cx="24" cy="24" r="1.6" fill="currentColor" stroke="none"/></svg></div><span class="number">E. Nesbit</span><h4>The Railway Children</h4><p>Three kids move to a house by the railway, and every passing train brings a new adventure.</p><span class="go">Read it free at Project Gutenberg, another website <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card quest" href="https://www.gutenberg.org/ebooks/236" rel="noreferrer"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M31 17l-3.5 9.5L18 30l3.5-9.5Z"/><circle cx="24" cy="24" r="1.6" fill="currentColor" stroke="none"/></svg></div><span class="number">Rudyard Kipling</span><h4>The Jungle Book</h4><p>Mowgli the man cub grows up with wolves, a kind bear, and a very wise black panther.</p><span class="go">Read it free at Project Gutenberg, another website <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card quest" href="https://www.gutenberg.org/ebooks/32488" rel="noreferrer"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M31 17l-3.5 9.5L18 30l3.5-9.5Z"/><circle cx="24" cy="24" r="1.6" fill="currentColor" stroke="none"/></svg></div><span class="number">Rudyard Kipling</span><h4>Just So Stories</h4><p>Silly, wonderful answers to big questions, like how the leopard got his spots and the elephant got his trunk.</p><span class="go">Read it free at Project Gutenberg, another website <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+      </div>
+    </section>
+
+    <section aria-labelledby="cozy-heading">
+      <div class="section-heading"><h3 id="cozy-heading">Cozy and Funny</h2><p>For blanket forts, rainy days, and reading out loud.</p></div>
+      <div class="cards">
+        <a class="card seeds" href="https://www.gutenberg.org/ebooks/27805" rel="noreferrer"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 20h24v10a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10Z"/><path d="M34 23h2a5 5 0 0 1 0 10h-3M17 14c0-2 2-2 2-4M24 14c0-2 2-2 2-4"/></svg></div><span class="number">Kenneth Grahame</span><h4>The Wind in the Willows</h4><p>Mole, Rat, and Badger picnic by the river while the wild Mr. Toad gets into one scrape after another.</p><span class="go">Read it free at Project Gutenberg, another website <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card seeds" href="https://www.gutenberg.org/ebooks/67098" rel="noreferrer"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 20h24v10a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10Z"/><path d="M34 23h2a5 5 0 0 1 0 10h-3M17 14c0-2 2-2 2-4M24 14c0-2 2-2 2-4"/></svg></div><span class="number">A.A. Milne</span><h4>Winnie-the-Pooh</h4><p>Pooh Bear and his friends in the Hundred Acre Wood turn small, ordinary days into big little adventures.</p><span class="go">Read it free at Project Gutenberg, another website <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card seeds" href="https://www.gutenberg.org/ebooks/11757" rel="noreferrer"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 20h24v10a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10Z"/><path d="M34 23h2a5 5 0 0 1 0 10h-3M17 14c0-2 2-2 2-4M24 14c0-2 2-2 2-4"/></svg></div><span class="number">Margery Williams</span><h4>The Velveteen Rabbit</h4><p>A stuffed rabbit wishes with all his heart to become real, and being loved shows him the way.</p><span class="go">Read it free at Project Gutenberg, another website <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+      </div>
+    </section>
+    </section>
+    <section id="good-places" aria-labelledby="good-places-heading">
+      <div class="section-heading"><h2 id="good-places-heading">Good Places to Explore</h2><p>These websites have games, stories, animals, space, and other things to explore, and they are free to visit. Ask a grown-up before you follow a link to a new website, and come back to Adventure Zone whenever you are ready.</p></div>
+      <div class="cards cards-eight">
+        <a class="card garden" href="https://pbskids.org" rel="noreferrer"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><path d="M19 17l12 7-12 7Z"/></svg></div><span class="number">Watch and play</span><h4>PBS Kids</h4><p>Games and shows with favorite characters.</p><span class="go">Visit, another website <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card seeds" href="https://kids.nationalgeographic.com" rel="noreferrer"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c6 5 6 29 0 34M24 7c-6 5-6 29 0 34"/></svg></div><span class="number">Wild and wonderful</span><h4>National Geographic Kids</h4><p>Animals, weird facts, and quizzes.</p><span class="go">Visit, another website <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card quest" href="https://www.nasa.gov/kidsclub" rel="noreferrer"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 4c6 5 9 12 9 20l-9 9-9-9c0-8 3-15 9-20Z"/><circle cx="24" cy="18" r="4"/><path d="M15 29c-3 1-5 4-6 8 4-1 7-3 8-6M33 29c3 1 5 4 6 8-4-1-7-3-8-6M24 33v7"/></svg></div><span class="number">Space</span><h4>NASA Kids' Club</h4><p>Space games and real missions.</p><span class="go">Visit, another website <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card books" href="https://www.storylineonline.net" rel="noreferrer"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 10h12a6 6 0 0 1 6 6v24a7 7 0 0 0-7-7H8Z"/><path d="M40 10H28a2 2 0 0 0-2 2v28a7 7 0 0 1 7-7h7Z"/><path d="M13 17h7M13 22h7"/></svg></div><span class="number">Story time</span><h4>Storyline Online</h4><p>Famous actors read picture books out loud.</p><span class="go">Visit, another website <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card create" href="https://wonderopolis.org" rel="noreferrer"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M19 18c0-3 2-5 5-5s5 2 5 4c0 4-5 4-5 8"/><circle cx="24" cy="32" r="1.4" fill="currentColor" stroke="none"/></svg></div><span class="number">Big questions</span><h4>Wonderopolis</h4><p>A new wonder answered every day, like why is the sky blue.</p><span class="go">Visit, another website <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card garden" href="https://kids.sandiegozoo.org" rel="noreferrer"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="17" cy="15" r="4"/><circle cx="27" cy="11" r="4"/><circle cx="36" cy="16" r="4"/><path d="M24 24c6 0 11 5 11 10 0 4-3 6-6 5-2 0-3-1-5-1s-3 1-5 1c-3 1-6-1-6-5 0-5 5-10 11-10Z"/></svg></div><span class="number">Animals, live</span><h4>San Diego Zoo Kids</h4><p>Live animal cams and animal facts.</p><span class="go">Visit, another website <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card create" href="https://scratch.mit.edu" rel="noreferrer"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="7" y="7" width="15" height="15" rx="3"/><rect x="26" y="7" width="15" height="15" rx="3"/><rect x="7" y="26" width="15" height="15" rx="3"/><path d="M33 26v15M26 33h14"/></svg></div><span class="number">Make your own</span><h4>Scratch</h4><p>Make your own games and cartoons.</p><span class="go">Visit, another website <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+        <a class="card quest" href="https://khankids.org" rel="noreferrer"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 42V24"/><path d="M24 24C24 16 18 10 9 10c0 9 6 14 15 14ZM24 20c0-8 6-14 15-14 0 9-6 14-15 14Z"/></svg></div><span class="number">Learn and play</span><h4>Khan Academy Kids</h4><p>Reading, math, and puzzles for younger kids.</p><span class="go">Visit, another website <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+      </div>
+    </section>
+    <aside class="rest" aria-label="A note about rest"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 49c17 0 27-11 27-27-15 0-27 10-27 27Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M22 49c7-10 13-16 26-25M18 51C7 40 9 24 14 14c11 9 13 20 8 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M14 15c2 14 4 22 8 31" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><div><h2>Rest is part of the adventure too.</h2><p>Come back anytime.</p></div></aside>
+      <section class="rest" id="safety" aria-labelledby="help-title">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42S8 31 8 18a9 9 0 0 1 16-6 9 9 0 0 1 16 6c0 13-16 24-16 24Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+        <div>
+          <h2 id="help-title">If something feels scary or wrong</h2>
+          <p>Tell a grown-up you trust. You can also <a href="tel:988">call</a> or <a href="sms:988">text</a> 988, any time, day or night. It is free, and the people there are kind. If a person is hurt or in danger, call <a href="tel:911">911</a>.</p>
+        </div>
+      </section>
+  </main>
+  <footer class="page"><a href="puzzle-den.html">Back to Puzzle Den</a><p style="font-size:.82rem;margin:14px 0 0;">© 2026 Sigil and Scribe, LLC · J. White, creative architect, and Petra Seward, co-owner and hypnotherapy lead</p></footer>
+<script src="js/house-nav.js"></script>
+</body>
+</html>
