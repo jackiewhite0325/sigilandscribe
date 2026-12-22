@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-TW">
+<html lang="zh-Hant">
 <head>
   <meta charset="utf-8" />
 <link rel="alternate" hreflang="en" href="https://sigilandscribe.net/gift-shop.html" />
@@ -14,33 +14,12 @@
   <meta name="theme-color" content="#241914" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href="data:," />
   <title>商店 | Sigil and Scribe</title>
-  <meta name="description" content="在 Sigil and Scribe 購買書籍、日記本、計畫本、記錄本和可列印下載，價格清楚，並附完成購買的商店連結。">
-  <meta property="og:title" content="商店 | Sigil and Scribe">
-  <meta property="og:description" content="在 Sigil and Scribe 購買書籍、日記本、計畫本、記錄本和可列印下載，價格清楚，並附完成購買的商店連結。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="在 Sigil and Scribe 選購圖書、日記本、計畫本、記錄本和可列印下載，價格清楚，並附完成購買的商店連結。">
+  <meta property="og:title" content="Muffin 的禮品店 | Sigil and Scribe">
+  <meta property="og:description" content="兒童繪本、日記本、計畫本等等，全部用愛製作。">
   <meta property="og:image" content="https://sigilandscribe.net/images/site/social-share-new.jpg">
-  <link rel="canonical" href="https://sigilandscribe.net/gift-shop.html">  <link rel="stylesheet" href="house.css?v=14">
-<style id="gift-shop-clickability-fix">
-/* Late page layer: house.css main-link color must never wash out shop buttons. */
-main a.button,main a.sc-btn{position:relative;z-index:3;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:rgba(183,122,31,.25);display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:13px 20px;background:var(--gold-deep)!important;color:var(--button-text)!important;font-size:1.05rem;font-weight:900;line-height:1.2;text-decoration:none!important;cursor:pointer}
-main a.button:hover,main a.button:focus-visible,main a.sc-btn:hover,main a.sc-btn:focus-visible{background:var(--gold-deep)!important;color:var(--button-text)!important}
-.product,.love-card{position:relative}
-.product img,.love-card img{pointer-events:none}
-.product:has(>a.button:only-of-type)>a.button::after,.love-card:has(>a.button:only-of-type)>a.button::after{content:"";position:absolute;inset:0;z-index:1}
-.product p:has(>a[href*="peek-inside"]){position:relative;z-index:4;margin-top:8px!important}
-.product p>a[href*="peek-inside"]{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;color:var(--gold-deep);font-weight:900;text-decoration:underline;text-underline-offset:3px;touch-action:manipulation}
-.product .price{align-self:flex-start;display:inline-block;margin:10px 0 18px;padding:7px 12px;background:var(--paper-soft);border:2px solid var(--line);border-radius:999px;color:var(--walnut-deep)!important;font-size:1.35rem;font-weight:900;line-height:1.25;letter-spacing:.01em}
-.bh-card{background:#fffdf7!important;color:#38220f!important}
-.bh-card h3{color:#38220f!important;font-size:2rem!important;font-weight:900}
-.bh-card p{color:#4a3423!important;font-size:1.02rem}
-a.bh-card{cursor:pointer;touch-action:manipulation}
-a.bh-card:hover,a.bh-card:focus-visible{background:#fff3d6!important;border-color:#b77a1f!important}
-.bh-pills a{min-height:52px;font-size:1rem;touch-action:manipulation}
-.carousel-row,.love-row{touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
-.carousel-nav button,.love-nav button{min-width:52px;min-height:52px;touch-action:manipulation;cursor:pointer}
-.product>a.button,.love-card>a.button{position:static;transform:none}.product>a.button:hover,.love-card>a.button:hover{transform:none}
-@media(max-width:600px){main a.button,main a.sc-btn{width:100%;font-size:1.08rem}.product .price{font-size:1.42rem}}
-</style>
-
+  <link rel="canonical" href="https://sigilandscribe.net/gift-shop.html">
   <style>
     :root {
       color-scheme: light dark;
@@ -431,23 +410,182 @@ a.bh-card:hover,a.bh-card:focus-visible{background:#fff3d6!important;border-colo
       html { scroll-behavior: auto; }
       .button { transition: none; }
     }
+
+    .love-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .love-nav, .carousel-nav { display: flex; gap: 8px; }
+
+    .love-nav button, .carousel-nav button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      background: var(--paper);
+      color: var(--gold-deep);
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+
+    .love-nav button:hover, .carousel-nav button:hover { border-color: var(--gold); }
+
+    .love-nav button svg, .carousel-nav button svg { width: 20px; height: 20px; }
+
+    .love-row {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 6px 2px 16px;
+      scrollbar-width: thin;
+    }
+
+    .love-card {
+      position: relative;
+      flex: 0 0 242px;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      overflow: hidden;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 6px 22px 6px 22px;
+      box-shadow: 0 10px 28px var(--shadow);
+    }
+
+    .love-card img {
+      width: 100%;
+      height: 168px;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+
+    .love-card .eyeline {
+      margin: 0 0 8px;
+      color: var(--gold-deep);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .love-card h3 {
+      margin-bottom: 8px;
+      font-size: 1.18rem;
+      font-weight: 600;
+    }
+
+    .love-card p.desc {
+      margin: 0 0 16px;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+
+    .love-card .button {
+      margin-top: auto;
+      align-self: flex-start;
+    }
+
+    .love-sprig {
+      position: absolute;
+      right: -12px;
+      bottom: -16px;
+      width: 104px;
+      color: var(--gold);
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .love-disclosure {
+      margin: 4px 0 0;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 640px) {
+      .love-card { flex-basis: 208px; }
+    }
+
+    .section-heading.has-nav {
+      grid-template-columns: 1fr auto auto;
+    }
+
+    .carousel-row {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 6px 2px 16px;
+      scrollbar-width: thin;
+    }
+
+    .carousel-row > .product,
+    .carousel-row > .coming-soon {
+      flex: 0 0 300px;
+      scroll-snap-align: start;
+    }
+
+    @media (max-width: 640px) {
+      .carousel-row > .product,
+      .carousel-row > .coming-soon { flex-basis: 78vw; }
+    }
+
+    @media (max-width: 600px) {
+      .section-heading.has-nav { grid-template-columns: 1fr; }
+    }
   </style>
+<link rel="stylesheet" href="house.css?v=14">
+<style id="gift-shop-clickability-fix">
+/* Late page layer: house.css main-link color must never wash out shop buttons. */
+main a.button,main a.sc-btn{position:relative;z-index:3;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:rgba(183,122,31,.25);display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:13px 20px;background:var(--gold-deep)!important;color:var(--button-text)!important;font-size:1.05rem;font-weight:900;line-height:1.2;text-decoration:none!important;cursor:pointer}
+main a.button:hover,main a.button:focus-visible,main a.sc-btn:hover,main a.sc-btn:focus-visible{background:var(--gold-deep)!important;color:var(--button-text)!important}
+.product,.love-card{position:relative}
+.product img,.love-card img{pointer-events:none}
+.product:has(>a.button:only-of-type)>a.button::after,.love-card:has(>a.button:only-of-type)>a.button::after{content:"";position:absolute;inset:0;z-index:1}
+.product p:has(>a[href*="peek-inside"]){position:relative;z-index:4;margin-top:8px!important}
+.product p>a[href*="peek-inside"]{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;color:var(--gold-deep);font-weight:900;text-decoration:underline;text-underline-offset:3px;touch-action:manipulation}
+.product .price{align-self:flex-start;display:inline-block;margin:10px 0 18px;padding:7px 12px;background:var(--paper-soft);border:2px solid var(--line);border-radius:999px;color:var(--walnut-deep)!important;font-size:1.35rem;font-weight:900;line-height:1.25;letter-spacing:.01em}
+.bh-card{background:#fffdf7!important;color:#38220f!important}
+.bh-card h3{color:#38220f!important;font-size:2rem!important;font-weight:900}
+.bh-card p{color:#4a3423!important;font-size:1.02rem}
+a.bh-card{cursor:pointer;touch-action:manipulation}
+a.bh-card:hover,a.bh-card:focus-visible{background:#fff3d6!important;border-color:#b77a1f!important}
+.bh-pills a{min-height:52px;font-size:1rem;touch-action:manipulation}
+.carousel-row,.love-row{touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
+.carousel-nav button,.love-nav button{min-width:52px;min-height:52px;touch-action:manipulation;cursor:pointer}
+.product>a.button,.love-card>a.button{position:static;transform:none}.product>a.button:hover,.love-card>a.button:hover{transform:none}
+@media(max-width:600px){main a.button,main a.sc-btn{width:100%;font-size:1.08rem}.product .price{font-size:1.42rem}}
+</style>
+
 </head>
-<body><nav class="house-nav book-house-nav" aria-label="Primary"><div class="nav-inner"><a class="brand" href="index-zh-tw.html">Sigil <span>&amp;</span> Scribe</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button><ul class="nav-links" id="primary-nav"><li><a href="love-in-action-dare.html">愛心行動</a></li><li><a href="books.html">圖書</a></li><li><a href="toolbox-zh-tw.html">免費工具</a></li><li><a href="gift-shop-zh-tw.html">商店</a></li><li><a href="kids-and-teens.html">兒童與青少年</a></li><li><a href="about-zh-tw.html">關於我們</a></li><li><details class="lang-menu"><summary aria-label="Choose language">🌐 Language</summary><a href="gift-shop-zh.html" lang="zh-CN">中文</a><a href="gift-shop-zh-tw.html" lang="zh-TW">繁體中文</a><a href="gift-shop-es.html" lang="es">Español</a></details></li></ul></div></nav>
+<body>
+<nav class="house-nav book-house-nav" aria-label="主要導航"><div class="nav-inner"><a class="brand" href="index-zh-tw.html">Sigil <span>&amp;</span> Scribe</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">菜單</button><ul class="nav-links" id="primary-nav"><li><a href="love-in-action-dare.html">Love in Action</a></li><li><a href="books.html">圖書</a></li><li><a href="toolbox-zh-tw.html">免費工具</a></li><li><a href="gift-shop-zh-tw.html" aria-current="page">商店</a></li><li><a href="kids-and-teens.html">兒童與青少年</a></li><li><a href="about-zh-tw.html">關於我們</a></li><li><details class="lang-menu"><summary aria-label="選擇語言">🌐 語言</summary><a href="gift-shop-zh.html" lang="zh-CN">中文</a><a href="gift-shop-zh-tw.html" lang="zh-TW">繁體中文</a><a href="gift-shop-es.html" lang="es">Español</a></details></li></ul></div></nav><nav class="book-breadcrumb" aria-label="麵包屑導航"><a href="index-zh-tw.html">首頁</a> <span aria-hidden="true">›</span> <span aria-current="page">商店</span></nav>
   <main class="page-shell">
-    <a class="back-link" href="https://sigilandscribe.net/" aria-label="Back to the Sigil and Scribe home page">
+    <a class="back-link" href="https://sigilandscribe.net/" aria-label="返回 Sigil and Scribe 首頁">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/><path d="M9 12h10"/></svg>
-      回到首頁
+      返回首頁
     </a>
 
     <header class="intro">
       <div class="intro-copy">
-        <h1>商店</h1><p class="hub-kicker">Muffin 的禮品店</p>
-        <p>這一頁是購買用的。產品依類型和價格整理，讓訪客不用重讀完整的書籍目錄也能比較選項。我們只推薦自己會用、或樂意送給家人朋友的產品。</p>
-        <p>這裡的一切都是用心、用愛做出來的。適合每個年齡的書，陪你度過每一天的日記本。</p>
-        <p class="order-help">訂單有問題？寫信到 <a href="mailto:hello@sigilandscribe.net">hello@sigilandscribe.net</a>。詳情請見<a href="return-policy-zh-tw.html">退貨政策</a>。</p>
+        <h1>Muffin 的禮品店</h1>
+<p class="lead">這一頁是用來購買的。產品按類型和價格整理，方便訪客比較選擇，不必再讀一遍完整圖書目錄。我們只推薦自己會用、或樂意送給家人朋友的產品。</p>
+        <p>這裡的一切都用愛製作。每個年齡都有書，每一天都有日記本。</p>
+        <p class="order-help">對訂單有疑問？請寫信到 hello@sigilandscribe.net。請查看我們的 <a href="return-policy-zh-tw.html">退貨政策</a> 了解詳情。</p>
       </div>
-      <svg class="bouquet" viewBox="0 0 220 270" role="img" aria-label="A soft bouquet of flowers and leaves">
+      <svg class="bouquet" viewBox="0 0 220 270" role="img" aria-label="一束柔和的花和葉子">
         <path class="stem" d="M111 248C112 181 111 110 76 54M112 246c5-70 34-113 74-146M109 243c-11-62-35-96-74-123"/>
         <ellipse class="leaf" cx="89" cy="178" rx="18" ry="7" transform="rotate(35 89 178)"/>
         <ellipse class="leaf" cx="137" cy="170" rx="18" ry="7" transform="rotate(-37 137 170)"/>
@@ -462,155 +600,752 @@ a.bh-card:hover,a.bh-card:focus-visible{background:#fff3d6!important;border-colo
       </svg>
     </header>
 
-    <section class="section" aria-labelledby="ages-3-7">
-      <div class="section-heading">
-        <h2 id="ages-3-7">兒童繪本</h2>
-        <p>3 至 7 歲</p>
-      </div>
-      <div class="product-list">
-        <article class="product">
-          <img src="images/muffin-wiggles-cover.jpg" alt="Cover of Muffin 扭啊扭, Book 1 in the Muffin the Pitbull series" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
-          <p class="eyeline">Muffin 比特犬系列 · 第一冊</p>
-          <h3>Muffin 扭啊扭</h3>
-          <p>Muffin 比特犬系列裡一個溫暖的故事。</p>
-        </article>
-        <article class="product">
-          <img src="images/muffin-tired-cover.jpg" alt="Cover of Muffin 好累呀, Book 2 in the Muffin the Pitbull series" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
-          <p class="eyeline">Muffin 比特犬系列 · 第二冊</p>
-          <h3>Muffin 好累呀</h3>
-          <p>2026 年 10 月 31 日上架。</p>
-        </article>
-      </div>
-      <p class="release-note"><strong>更多 Muffin 的故事正在路上。</strong>第二冊 2026 年 10 月 31 日上架。</p>
-    </section>
-
-    <section class="section" aria-labelledby="ages-7-12">
-      <div class="section-heading">
-        <h2 id="ages-7-12">橋樑書（7-12 歲）</h2>
-        <p>7 至 12 歲</p>
-      </div>
-      <div class="coming-soon">
-        <h3>更大的冒險故事，馬上就來。</h3>
-        <p>這層書架正等著專為 7 到 12 歲孩子寫的書。</p>
-        <svg class="sprig" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 91C38 58 64 33 93 10"/><path d="M37 62c-1-15 5-23 16-27 3 13-2 22-16 27ZM56 44c2-13 10-18 21-19-1 12-8 18-21 19ZM29 72c-14 1-21-4-25-14 12-3 21 2 25 14Z"/></svg>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="teen-books">
-      <div class="section-heading">
-        <h2 id="teen-books">青少年圖書</h2>
-        <p>13 至 17 歲</p>
-      </div>
-      <div class="coming-soon">
-        <h3>新的書架正在搭建中。</h3>
-        <p>給青少年的走心故事，會在這裡安家。它們準備好了就會來。</p>
-        <svg class="sprig" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 91C38 58 64 33 93 10"/><path d="M37 62c-1-15 5-23 16-27 3 13-2 22-16 27ZM56 44c2-13 10-18 21-19-1 12-8 18-21 19ZM29 72c-14 1-21-4-25-14 12-3 21 2 25 14Z"/></svg>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="adult-books">
-      <div class="section-heading">
-        <h2 id="adult-books">成人圖書</h2>
-        <p>值得珍藏的文字</p>
-      </div>
-      <div class="product-list">
-        <article class="product">
-          <p class="eyeline">即將上架</p>
-          <h3>《愛你的媽媽：一本人生手記》</h3>
-          <p>一本書信，一份愛，一堂堂值得傳下去的人生課。</p>
-        </article>
-        <article class="product">
-          <h3>《恩典的許多面貌》</h3>
-          <p>一本關於恩典的書。</p>
-          <a aria-label="看詳情: 《恩典的許多面貌》" class="button" href="many-faces-of-grace.html">看詳情 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </article>
-        <article class="product">
-          <h3>《慢性病賓果卡》</h3>
-          <p>一本關於與慢性病共處生活的書。</p>
-          <a aria-label="看詳情: 《慢性病賓果卡》" class="button" href="bingo-card-chronic-illness.html">看詳情 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </article>
-        <article class="product">
-          <h3>《別說是我說的：快嘴》</h3>
-          <p>一本幽默小書。</p>
-          <a aria-label="看詳情: 《別說是我說的：快嘴》" class="button" href="dont-quote-me.html">看詳情 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </article>
-        <div class="coming-soon">
-          <h3>書架上還有空位。</h3>
-          <p>更多成人圖書做出來了就會加入禮品店。</p>
-          <svg class="sprig" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 91C38 58 64 33 93 10"/><path d="M37 62c-1-15 5-23 16-27 3 13-2 22-16 27ZM56 44c2-13 10-18 21-19-1 12-8 18-21 19ZM29 72c-14 1-21-4-25-14 12-3 21 2 25 14Z"/></svg>
+    <nav class="bh-pills" id="shop-categories" aria-label="禮品店分類"><a href="#ages-3-7">兒童</a><a href="#adult-books">成人圖書</a><a href="#journals">日記本與計畫本</a><a href="#printables">可列印品</a><a href="#printable-prices">Free · $1 · $3 · $5 · $10</a><a href="#things-we-love">我們喜愛的東西</a></nav><p class="bh-page-links"><a href="books.html">圖書目錄</a> &middot; <a href="free-things-zh-tw.html">免費下載</a> &middot; <a href="mailbox.html">成人信箱</a></p>
+  <section class="section" id="printable-prices"><div class="section-heading"><h2>按價格看可列印品</h2><p>從免費開始，或選一張適合你這一周的小頁。</p></div><div class="bh-grid"><a class="bh-card" href="#printables" aria-label="查看本頁免費可列印品"><h3>免費</h3><p>Sigil 每日計畫頁、2027 年 1 月日曆、聖誕塗色樣品。</p></a><a class="bh-card" href="#printables" aria-label="查看本頁 $1 可列印品"><h3>$1</h3><p>血壓記錄、冰箱緊急資訊頁、小狗圖表、書籤套裝、禮物標籤、Daily Scribe、備餐頁、Muffin 塗色雙頁包。</p></a><a class="bh-card" href="#printables" aria-label="查看本頁 $3 可列印品"><h3>$3</h3><p>情人節塗色、情人節卡片、生日卡片、海洋塗色、農場塗色、感謝卡、康復卡、每日護理記錄。</p></a><a class="bh-card" href="#printables" aria-label="查看本頁 $5 可列印品"><h3>$5</h3><p>聖誕清單、Love, Mom 工作頁、聖誕準備組合包、Love, Mom 與每日頁、字母與數字。</p></a><a class="bh-card" href="#printables" aria-label="查看本頁 $10 可列印品"><h3>$10</h3><p>殘障醫療活頁夾、健康與家庭組合包。</p></a></div><p style="text-align:center;margin-top:18px;"><a class="button sc-btn sc-btn-primary" aria-label="在 Payhip 瀏覽全部可列印品" href="https://payhip.com/SigilandScribe" target="_blank" rel="noopener noreferrer">在 Payhip 瀏覽可列印品</a></p></section><section class="section" aria-labelledby="ages-3-7" data-carousel>
+      <div class="section-heading has-nav">
+        <h2 id="ages-3-7">兒童圖書</h2>
+        <p>3 到 7 歲</p>
+        <div class="carousel-nav">
+          <button type="button" data-carousel-prev aria-label="顯示上一個：children&#x27;s books"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button type="button" data-carousel-next aria-label="顯示下一個：children&#x27;s books"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
       </div>
+      <div class="product-list carousel-row" tabindex="0" aria-label="兒童圖書，可滾動列表">
+        <article class="product">
+          <img src="images/muffin-wiggles-cover.jpg" alt="Muffin Gets the Wiggles，Muffin the Pitbull 系列第 1 冊 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <p class="eyeline">Muffin the Pitbull，第 1 冊</p>
+          <h3>Muffin Gets the Wiggles</h3>
+          <p>J. White 著。Muffin the Pitbull 系列中一個溫暖的故事。</p>
+          <p class="price">平裝本 $9.99 · Kindle $3.99</p>
+          <a aria-label="在 Amazon 購買：Muffin Gets the Wiggles" class="button" href="https://www.amazon.com/dp/B0HF43T8BV?tag=jwhitemuffin-20" target="_blank" rel="noopener noreferrer">在 Amazon 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/muffin-tired-cover.jpg" alt="Muffin Gets Tired a Lot，Muffin the Pitbull 系列第 2 冊 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <p class="eyeline">Muffin the Pitbull，第 2 冊</p>
+          <h3>Muffin Gets Tired a Lot</h3>
+          <p>J. White 的第 2 冊，現已出版。</p>
+          <p class="price">平裝本 $9.99 · Kindle $3.99</p>
+          <a aria-label="在 Amazon 購買：Muffin Gets Tired a Lot" class="button" href="https://www.amazon.com/dp/B0HMHVQG34?tag=jwhitemuffin-20" target="_blank" rel="noopener noreferrer">在 Amazon 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/muffin-gives-thanks-cover.jpg" alt="Muffin Gives Thanks，感恩節特別篇 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <p class="eyeline">感恩節特別篇</p>
+          <h3>Muffin Gives Thanks</h3>
+          <p>J. White 著。Muffin 問她愛的每一個人，什麼是值得感謝的事，每一個答案都小而真實。YouTube 免費朗讀。</p>
+          <p class="price">平裝本 $9.99</p>
+          <a aria-label="觀看免費朗讀：Muffin Gives Thanks" class="button" href="https://youtu.be/LqVs-xRU_xI" target="_blank" rel="noopener noreferrer">觀看免費朗讀 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a aria-label="在 Amazon 購買：Muffin Gives Thanks" class="button" href="https://www.amazon.com/dp/B0HQ7F5QTK" target="_blank" rel="noopener noreferrer">在 Amazon 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/im-helping-muffins-christmas-cover.jpg" alt="I&#x27;m Helping! Muffin&#x27;s Christmas，聖誕特別篇 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <p class="eyeline">聖誕特別篇</p>
+          <h3>I'm Helping! Muffin's Christmas</h3>
+          <p>J. White 著。Muffin 就在家裡每一件聖誕工作的中間，用她自己的方式幫忙，而幫忙本身不知怎麼就成了禮物。YouTube 免費朗讀。</p>
+          <p class="price">平裝本 $9.99</p>
+          <a aria-label="觀看免費朗讀：I&#x27;m Helping! Muffin&#x27;s Christmas" class="button" href="https://youtu.be/d9wIjCE3Ms4" target="_blank" rel="noopener noreferrer">觀看免費朗讀 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a aria-label="在 Amazon 購買：I&#x27;m Helping! Muffin&#x27;s Christmas" class="button" href="https://www.amazon.com/dp/B0HT64PY1X" target="_blank" rel="noopener noreferrer">在 Amazon 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/muffin-christmas-coloring-cover.jpg" alt="Muffin&#x27;s Christmas Coloring and Activity Book 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Muffin's Christmas Coloring and Activity Book</h3>
+          <p>24 頁塗色和 12 個與 Muffin 一起的溫和活動，適合 3 到 7 歲。</p>
+          <p class="price">$10.99</p>
+          <a aria-label="在 Lulu 購買：Muffin&#x27;s Christmas Coloring and Activity Book" class="button" href="https://www.lulu.com/shop/jackie-white/muffins-christmas-coloring-and-activity-book/paperback/product-yv6n8pq.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="看內頁樣品：Muffin&#x27;s Christmas Coloring and Activity Book" href="samples/muffins-christmas-coloring-and-activity-book-peek-inside.pdf" target="_blank" rel="noopener noreferrer">看內頁（樣品頁）</a></p>
+        </article>
+      </div>
+      <p class="release-note"><strong>更多 Muffin 的故事正在生長。</strong></p>
     </section>
 
-    <section class="section" aria-labelledby="journals">
-      <div class="section-heading">
+    <section class="section" aria-labelledby="adult-books" data-carousel>
+      <div class="section-heading has-nav">
+        <h2 id="adult-books">成人圖書</h2>
+        <p>值得留在身邊的話</p>
+        <div class="carousel-nav">
+          <button type="button" data-carousel-prev aria-label="顯示上一個：books for adults"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button type="button" data-carousel-next aria-label="顯示下一個：books for adults"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="product-list carousel-row" tabindex="0" aria-label="成人圖書，可滾動列表">
+        <article class="product">
+          <img src="images/love-mom-cover.jpg" alt="Love, Mom: A Journal on Life 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <p class="eyeline">平裝本現已出版</p>
+          <h3>Love, Mom: A Journal on Life</h3>
+          <p>J. White 著。一本關於信件、愛和值得傳下去的人生課的書。</p>
+          <p class="price">平裝本 $15.99 · Kindle $4.99</p>
+          <a aria-label="在 Amazon 獲取：Love, Mom: A Journal on Life" class="button" href="https://www.amazon.com/dp/B0HPM7SMTN?tag=jwhitemuffin-20" target="_blank" rel="noopener noreferrer">在 Amazon 獲取 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/grace-cover.jpg" alt="The Many Faces of Grace 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>The Many Faces of Grace</h3>
+          <p>J. White 著。一本寫給成人心靈、關於恩典的書。</p>
+          <p class="price">平裝本 $6.99 · Kindle $2.99</p>
+          <a aria-label="查看詳情：The Many Faces of Grace" class="button" href="many-faces-of-grace.html">查看詳情 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/bingo-cover.jpg" alt="The Bingo Card of Chronic Illness 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>The Bingo Card of Chronic Illness</h3>
+          <p>J. White 著。與慢性病一起生活，誠實講述，合適的地方帶著幽默。</p>
+          <p class="price">平裝本 $12.99 · Kindle $4.99</p>
+          <a aria-label="查看詳情：The Bingo Card of Chronic Illness" class="button" href="bingo-card-chronic-illness.html">查看詳情 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/dont-quote-me-cover.jpg" alt="Don&#x27;t Quote Me: Smart Mouths 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Don't Quote Me: Smart Mouths</h3>
+          <p>J. White 著。一本幽默書，寫給把心裡話說出口的人。</p>
+          <p class="price">平裝本 $9.99 · Kindle $3.99</p>
+          <a aria-label="查看詳情：Don&#x27;t Quote Me: Smart Mouths" class="button" href="dont-quote-me.html">查看詳情 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="journals" data-carousel>
+      <div class="section-heading has-nav">
         <h2 id="journals">日記本、計畫本和更多</h2>
-        <p>開始的小小地方</p>
+        <p>可以開始的小地方</p>
+        <div class="carousel-nav">
+          <button type="button" data-carousel-prev aria-label="顯示上一個：journals and planners"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button type="button" data-carousel-next aria-label="顯示下一個：journals and planners"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
       </div>
-      <div class="journal-grid">
+      <div class="journal-grid carousel-row" tabindex="0" aria-label="日記本、計畫本和更多，可滾動列表">
         <article class="product">
-          <h3>《78 天觀察日記》</h3>
-          <p>一本引導日記，帶你慢下來，好好看看周圍的世界。</p>
+          <img src="images/journal-78-days-cover-v3.jpg" alt="78 Days of Noticing，一本引導式日記 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>78 Days of Noticing</h3>
+          <p>一本引導式日記，幫助你放慢腳步，留意身邊的世界。</p>
           <p class="price">$19.99</p>
-          <a aria-label="在 Lulu 購買: 《78 天觀察日記》" class="button" href="https://www.lulu.com/shop/j-white/78-days-of-noticing/paperback/product-7k5mzgg.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a aria-label="在 Lulu 購買：78 Days of Noticing" class="button" href="https://www.lulu.com/shop/j-white/78-days-of-noticing/paperback/product-7k5mzgg.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="看內頁樣品：78 Days of Noticing" href="samples/78-days-of-noticing-peek-inside.pdf" target="_blank" rel="noopener noreferrer">看內頁（樣品頁）</a></p>
         </article>
         <article class="product">
-          <h3>《感恩 30 天》</h3>
-          <p>一個月的每日感恩提示，換個角度看世界。</p>
+          <img src="images/journal-gratitude-cover-v3.jpg" alt="30 Days of Gratitude 日記本 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>30 Days of Gratitude</h3>
+          <p>一個月的每日感恩提示，改變你的視角。</p>
           <p class="price">$14.99</p>
-          <a aria-label="在 Lulu 購買: 《感恩 30 天》" class="button" href="https://www.lulu.com/shop/j-white/30-days-of-gratitude/paperback/product-e72kqvq.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a aria-label="在 Lulu 購買：30 Days of Gratitude" class="button" href="https://www.lulu.com/shop/j-white/30-days-of-gratitude/paperback/product-e72kqvq.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="看內頁樣品：30 Days of Gratitude" href="samples/30-days-of-gratitude-peek-inside.pdf" target="_blank" rel="noopener noreferrer">看內頁（樣品頁）</a></p>
         </article>
         <article class="product">
-          <h3>《成為自己 30 天》</h3>
-          <p>一個月的提示，陪你長成自己的樣子。</p>
+          <img src="images/journal-becoming-cover-v3.jpg" alt="30 Days of Becoming 日記本 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>30 Days of Becoming</h3>
+          <p>一個月的提示，陪你成長為你自己。</p>
           <p class="price">$14.99</p>
-          <a aria-label="在 Lulu 購買: 《成為自己 30 天》" class="button" href="https://www.lulu.com/shop/j-white/30-days-of-becoming/paperback/product-m2vne8y.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a aria-label="在 Lulu 購買：30 Days of Becoming" class="button" href="https://www.lulu.com/shop/j-white/30-days-of-becoming/paperback/product-m2vne8y.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="看內頁樣品：30 Days of Becoming" href="samples/30-days-of-becoming-peek-inside.pdf" target="_blank" rel="noopener noreferrer">看內頁（樣品頁）</a></p>
         </article>
         <article class="product">
-          <h3>《問問自己 30 天》</h3>
-          <p>一個月的每日自檢提示，問問自己到底過得怎麼樣。</p>
+          <img src="images/journal-checking-in-cover-v3.jpg" alt="30 Days of Checking In 日記本 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>30 Days of Checking In</h3>
+          <p>一個月的每日自問提示，問問你真正過得怎麼樣。</p>
           <p class="price">$14.99</p>
-          <a aria-label="在 Lulu 購買: 《問問自己 30 天》" class="button" href="https://www.lulu.com/shop/j-white/30-days-of-checking-in/paperback/product-658zkgz.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a aria-label="在 Lulu 購買：30 Days of Checking In" class="button" href="https://www.lulu.com/shop/j-white/30-days-of-checking-in/paperback/product-658zkgz.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="看內頁樣品：30 Days of Checking In" href="samples/30-days-of-checking-in-peek-inside.pdf" target="_blank" rel="noopener noreferrer">看內頁（樣品頁）</a></p>
         </article>
         <article class="product">
-          <h3>《自由書寫 30 天》</h3>
-          <p>一個月的開放式寫作提示，不設規則。</p>
+          <img src="images/journal-free-writing-cover-v3.jpg" alt="30 Days of Free Writing 日記本 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>30 Days of Free Writing</h3>
+          <p>一個月的自由寫作提示，沒有規則。</p>
           <p class="price">$14.99</p>
-          <a aria-label="在 Lulu 購買: 《自由書寫 30 天》" class="button" href="https://www.lulu.com/shop/j-white/30-days-of-free-writing/paperback/product-rm292dz.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a aria-label="在 Lulu 購買：30 Days of Free Writing" class="button" href="https://www.lulu.com/shop/j-white/30-days-of-free-writing/paperback/product-rm292dz.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="看內頁樣品：30 Days of Free Writing" href="samples/30-days-of-free-writing-peek-inside.pdf" target="_blank" rel="noopener noreferrer">看內頁（樣品頁）</a></p>
         </article>
         <article class="product">
-          <h3>《大實話 30 天》</h3>
-          <p>一個月的誠實提示，直面真實。</p>
+          <img src="images/journal-hard-truths-cover-v3.jpg" alt="30 Days of Hard Truths 日記本 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>30 Days of Hard Truths</h3>
+          <p>一個月的誠實提示，面對真實。</p>
           <p class="price">$14.99</p>
-          <a aria-label="在 Lulu 購買: 《大實話 30 天》" class="button" href="https://www.lulu.com/shop/j-white/30-days-of-hard-truths/paperback/product-nv585ww.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a aria-label="在 Lulu 購買：30 Days of Hard Truths" class="button" href="https://www.lulu.com/shop/j-white/30-days-of-hard-truths/paperback/product-nv585ww.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="看內頁樣品：30 Days of Hard Truths" href="samples/30-days-of-hard-truths-peek-inside.pdf" target="_blank" rel="noopener noreferrer">看內頁（樣品頁）</a></p>
         </article>
         <article class="product">
-          <h3>《自我關懷計畫本》</h3>
-          <p>365 天無日期計畫本，有每日日程、待辦清單和自我關懷語錄。可以當計畫本，也可以當日歷用。</p>
+          <img src="images/self-care-planner-cover.jpg" alt="A Self Care Planner 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>A Self Care Planner</h3>
+          <p>一本 365 天無日期計畫本，含每日日程、待辦清單和自我照顧語錄。既是計畫本，也是日曆。</p>
           <p class="price">$34.99</p>
-          <a aria-label="在 Lulu 購買: 《自我關懷計畫本》" class="button" href="https://www.lulu.com/shop/j-white/a-self-care-planner/paperback/product-7k5m5pq.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a aria-label="在 Lulu 購買：A Self Care Planner" class="button" href="https://www.lulu.com/shop/j-white/a-self-care-planner/paperback/product-7k5m5pq.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="看內頁樣品：A Self Care Planner" href="samples/a-self-care-planner-peek-inside.pdf" target="_blank" rel="noopener noreferrer">看內頁（樣品頁）</a></p>
+        </article>
+        <article class="product">
+          <img src="images/journal-in-this-body-cover-v3.jpg" alt="30 Days in This Body，一本引導式日記 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>30 Days in This Body</h3>
+          <p>一本引導式日記，傾聽你所居住的身體，每天一個提示。</p>
+          <p class="price">$14.99</p>
+          <a aria-label="在 Lulu 購買：30 Days in This Body" class="button" href="https://www.lulu.com/shop/jackie-white/30-days-in-this-body/paperback/product-gjkg8md.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="看內頁樣品：30 Days in This Body" href="samples/30-days-in-this-body-peek-inside.pdf" target="_blank" rel="noopener noreferrer">看內頁（樣品頁）</a></p>
+        </article>
+        <article class="product">
+          <img src="images/journal-making-things-cover-v3.jpg" alt="30 Days of Making Things 日記本 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>30 Days of Making Things</h3>
+          <p>一個月的提示，寫給喜歡動手做東西的手。</p>
+          <p class="price">$14.99</p>
+          <a aria-label="在 Lulu 購買：30 Days of Making Things" class="button" href="https://www.lulu.com/shop/jackie-white/30-days-of-making-things/paperback/product-w46vemp.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="看內頁樣品：30 Days of Making Things" href="samples/30-days-of-making-things-peek-inside.pdf" target="_blank" rel="noopener noreferrer">看內頁（樣品頁）</a></p>
+        </article>
+        <article class="product">
+          <img src="images/journal-ordinary-days-cover-v3.jpg" alt="30 Days of Ordinary Days 日記本 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>30 Days of Ordinary Days</h3>
+          <p>一個月的提示，在平凡普通的日子裡找到好。</p>
+          <p class="price">$14.99</p>
+          <a aria-label="在 Lulu 購買：30 Days of Ordinary Days" class="button" href="https://www.lulu.com/shop/jackie-white/30-days-of-ordinary-days/paperback/product-rmqe85j.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="看內頁樣品：30 Days of Ordinary Days" href="samples/30-days-of-ordinary-days-peek-inside.pdf" target="_blank" rel="noopener noreferrer">看內頁（樣品頁）</a></p>
+        </article>
+        <article class="product">
+          <img src="images/journal-us-cover-v3.jpg" alt="30 Days of Us 日記本 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>30 Days of Us</h3>
+          <p>一本雙人引導式日記：一個月的提示，一起分享。</p>
+          <p class="price">$14.99</p>
+          <a aria-label="在 Lulu 購買：30 Days of Us" class="button" href="https://www.lulu.com/shop/jackie-white/30-days-of-us/paperback/product-2m75q2v.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="看內頁樣品：30 Days of Us" href="samples/30-days-of-us-peek-inside.pdf" target="_blank" rel="noopener noreferrer">看內頁（樣品頁）</a></p>
+        </article>
+        <article class="product">
+          <img src="images/it-will-keep-cover-v3.jpg" alt="It Will Keep，一本給忙碌大腦的記事本 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>It Will Keep</h3>
+          <p>一本給忙碌大腦的記事本，記下所有可以等到明天的事。</p>
+          <p class="price">$14.99</p>
+          <a aria-label="在 Lulu 購買：It Will Keep" class="button" href="https://www.lulu.com/shop/jackie-white/it-will-keep/paperback/product-954ze5d.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="看內頁樣品：It Will Keep" href="samples/it-will-keep-peek-inside.pdf" target="_blank" rel="noopener noreferrer">看內頁（樣品頁）</a></p>
+        </article>
+        <article class="product">
+          <img src="images/nutrition-planner-cover.jpg" alt="A Nutrition Planner 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>A Nutrition Planner</h3>
+          <p>一本無日期每日計畫本，含食物即照顧的語錄，並為真實生活留出空間。</p>
+          <p class="price">$31.99</p>
+          <a aria-label="在 Lulu 購買：A Nutrition Planner" class="button" href="https://www.lulu.com/shop/jackie-white/a-nutrition-planner/paperback/product-yv6n8ze.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="看內頁樣品：A Nutrition Planner" href="samples/a-nutrition-planner-peek-inside.pdf" target="_blank" rel="noopener noreferrer">看內頁（樣品頁）</a></p>
+        </article>
+        <article class="product">
+          <img src="images/words-to-live-by-cover.jpg" alt="Words to Live By，一本無日期每日計畫本 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Words to Live By</h3>
+          <p>一本無日期每日計畫本，圍繞簡短的生活格言而建。</p>
+          <p class="price">$31.99</p>
+          <a aria-label="在 Lulu 購買：Words to Live By" class="button" href="https://www.lulu.com/shop/jackie-white/words-to-live-by-an-undated-daily-planner/paperback/product-7kn9e9p.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="看內頁樣品：Words to Live By" href="samples/words-to-live-by-peek-inside.pdf" target="_blank" rel="noopener noreferrer">看內頁（樣品頁）</a></p>
+        </article>
+        <article class="product">
+          <img src="images/journal-grieving-cover.jpg" alt="30 Days of Grieving 日記本 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>30 Days of Grieving</h3>
+          <p>一個月溫和的悲傷提示，按你自己的節奏。</p>
+          <p class="price">$14.99</p>
+          <a aria-label="在 Lulu 購買：30 Days of Grieving" class="button" href="https://www.lulu.com/shop/jackie-white/30-days-of-grieving/paperback/product-575gvvn.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="看內頁樣品：30 Days of Grieving" href="samples/30-days-of-grieving-peek-inside.pdf" target="_blank" rel="noopener noreferrer">看內頁（樣品頁）</a></p>
+        </article>
+        <article class="product">
+          <img src="images/reading-life-book-log-cover.jpg" alt="My Reading Life，一本讀書日誌 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>My Reading Life</h3>
+          <p>一本記錄 100 次閱讀的讀書日誌，含星級評分和願望清單。</p>
+          <p class="price">$19.99</p>
+          <a aria-label="在 Lulu 購買：My Reading Life" class="button" href="https://www.lulu.com/shop/jackie-white/my-reading-life-a-book-log/paperback/product-575gvyn.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="看內頁樣品：My Reading Life" href="samples/my-reading-life-peek-inside.pdf" target="_blank" rel="noopener noreferrer">看內頁（樣品頁）</a></p>
+        </article>
+        <article class="product">
+          <img src="images/body-weather-log-cover.jpg" alt="The Body Weather Log，一本症狀與發作追蹤本 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>The Body Weather Log</h3>
+          <p>一本 90 天症狀與發作追蹤本，含簡單的每日量表。</p>
+          <p class="price">$17.99</p>
+          <a aria-label="在 Lulu 購買：The Body Weather Log" class="button" href="https://www.lulu.com/shop/jackie-white/the-body-weather-log-a-symptom-and-flare-tracker/paperback/product-2m75qgr.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="看內頁樣品：The Body Weather Log" href="samples/the-body-weather-log-peek-inside.pdf" target="_blank" rel="noopener noreferrer">看內頁（樣品頁）</a></p>
+        </article>
+        <article class="product">
+          <img src="images/december-days-cover.jpg" alt="December Days，一本節日日記 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>December Days</h3>
+          <p>一本節日日記：30 個 12 月提示，過一個更慢的季節。</p>
+          <p class="price">$14.99</p>
+          <a aria-label="在 Lulu 購買：December Days" class="button" href="https://www.lulu.com/shop/jackie-white/december-days-a-holiday-journal/paperback/product-zmjk9zz.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="看內頁樣品：December Days" href="samples/december-days-peek-inside.pdf" target="_blank" rel="noopener noreferrer">看內頁（樣品頁）</a></p>
+        </article>
+        <article class="product">
+          <img src="images/christmas-planner-cover.jpg" alt="A Christmas Planner 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>A Christmas Planner</h3>
+          <p>一本無日期聖誕計畫本，記錄禮物、卡片、餐食和回憶。</p>
+          <p class="price">$16.99</p>
+          <a aria-label="在 Lulu 購買：A Christmas Planner" class="button" href="https://www.lulu.com/shop/jackie-white/a-christmas-planner/paperback/product-kv29w7j.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="看內頁樣品：A Christmas Planner" href="samples/a-christmas-planner-peek-inside.pdf" target="_blank" rel="noopener noreferrer">看內頁（樣品頁）</a></p>
+        </article>
+        <article class="product">
+          <img src="images/cookies-and-comfort-cover.jpg" alt="Cookies and Comfort，一本小小的節日食譜書 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Cookies and Comfort</h3>
+          <p>十五道節日食譜，還有空間保存你自己的食譜。</p>
+          <p class="price">$15.99</p>
+          <a aria-label="在 Lulu 購買：Cookies and Comfort" class="button" href="https://www.lulu.com/shop/jackie-white/cookies-and-comfort-a-small-holiday-recipe-book/paperback/product-kv29wgj.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p style="margin-top:0.5rem;"><a aria-label="看內頁樣品：Cookies and Comfort" href="samples/cookies-and-comfort-peek-inside.pdf" target="_blank" rel="noopener noreferrer">看內頁（樣品頁）</a></p>
+        </article>
+        <article class="product">
+          <img src="images/lulu-blood-pressure-log-book-cover.jpg" alt="Blood Pressure Log Book 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Blood Pressure Log Book</h3>
+          <p>一本簡單的每日血壓和脈搏記錄本，留有備註空間。</p>
+          <p class="price">$12.99</p>
+          <a aria-label="在 Lulu 購買：Blood Pressure Log Book" class="button" href="https://www.lulu.com/shop/jackie-white/blood-pressure-log-book/paperback/product-45g682p.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-blood-pressure-log-book-men-cover.jpg" alt="Blood Pressure Log Book, Men&#x27;s Edition 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Blood Pressure Log Book, Men's Edition</h3>
+          <p>一本簡單的每日血壓和脈搏記錄本，留有備註空間。</p>
+          <p class="price">$12.99</p>
+          <a aria-label="在 Lulu 購買：Blood Pressure Log Book, Men&#x27;s Edition" class="button" href="https://www.lulu.com/shop/jackie-white/blood-pressure-log-book/paperback/product-yv6kkvv.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-mileage-log-book-for-taxes-cover.jpg" alt="Mileage Log Book for Taxes 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Mileage Log Book for Taxes</h3>
+          <p>每一英裡公務行程都記錄日期、裡程表和目的，為報稅做好準備。</p>
+          <p class="price">$12.99</p>
+          <a aria-label="在 Lulu 購買：Mileage Log Book for Taxes" class="button" href="https://www.lulu.com/shop/jackie-white/mileage-log-book-for-taxes/paperback/product-w46wqz4.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-mileage-log-book-for-taxes-men-cover.jpg" alt="Mileage Log Book for Taxes, Men&#x27;s Edition 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Mileage Log Book for Taxes, Men's Edition</h3>
+          <p>每一英裡公務行程都記錄日期、裡程表和目的，為報稅做好準備。</p>
+          <p class="price">$12.99</p>
+          <a aria-label="在 Lulu 購買：Mileage Log Book for Taxes, Men&#x27;s Edition" class="button" href="https://www.lulu.com/shop/jackie-white/mileage-log-book-for-taxes/paperback/product-m2r66qk.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-password-keeper-book-cover.jpg" alt="Password Keeper Book 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Password Keeper Book</h3>
+          <p>網站密碼和帳戶詳情保存在一本安全的本子裡，離線且私密。</p>
+          <p class="price">$13.99</p>
+          <a aria-label="在 Lulu 購買：Password Keeper Book" class="button" href="https://www.lulu.com/shop/jackie-white/password-keeper-book/paperback/product-yv6k9j7.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-password-keeper-book-men-cover.jpg" alt="Password Keeper Book, Men&#x27;s Edition 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Password Keeper Book, Men's Edition</h3>
+          <p>網站密碼和帳戶詳情保存在一本安全的本子裡，離線且私密。</p>
+          <p class="price">$13.99</p>
+          <a aria-label="在 Lulu 購買：Password Keeper Book, Men&#x27;s Edition" class="button" href="https://www.lulu.com/shop/jackie-white/password-keeper-book/paperback/product-dyq88d2.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-dog-health-record-book-cover.jpg" alt="Dog Health Record Book 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Dog Health Record Book</h3>
+          <p>你的狗的獸醫就診、疫苗和健康筆記，全部在一處。</p>
+          <p class="price">$12.99</p>
+          <a aria-label="在 Lulu 購買：Dog Health Record Book" class="button" href="https://www.lulu.com/shop/jackie-white/dog-health-record-book/paperback/product-q64wj27.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-dog-health-record-book-men-cover.jpg" alt="Dog Health Record Book, Men&#x27;s Edition 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Dog Health Record Book, Men's Edition</h3>
+          <p>你的狗的獸醫就診、疫苗和健康筆記，全部在一處。</p>
+          <p class="price">$12.99</p>
+          <a aria-label="在 Lulu 購買：Dog Health Record Book, Men&#x27;s Edition" class="button" href="https://www.lulu.com/shop/jackie-white/dog-health-record-book/paperback/product-q64ww8j.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-blood-sugar-log-book-cover.jpg" alt="Blood Sugar Log Book 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Blood Sugar Log Book</h3>
+          <p>一本每日血糖記錄本，記錄讀數、餐食和胰島素筆記。</p>
+          <p class="price">$12.99</p>
+          <a aria-label="在 Lulu 購買：Blood Sugar Log Book" class="button" href="https://www.lulu.com/shop/jackie-white/blood-sugar-log-book/paperback/product-7knwjve.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-blood-sugar-log-book-men-cover.jpg" alt="Blood Sugar Log Book, Men&#x27;s Edition 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Blood Sugar Log Book, Men's Edition</h3>
+          <p>一本每日血糖記錄本，記錄讀數、餐食和胰島素筆記。</p>
+          <p class="price">$12.99</p>
+          <a aria-label="在 Lulu 購買：Blood Sugar Log Book, Men&#x27;s Edition" class="button" href="https://www.lulu.com/shop/jackie-white/blood-sugar-log-book/paperback/product-e7v66ge.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-workout-log-book-cover.jpg" alt="Workout Log Book 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Workout Log Book</h3>
+          <p>每次訓練一頁：動作、組數、次數和重量，還有個人紀錄。</p>
+          <p class="price">$12.99</p>
+          <a aria-label="在 Lulu 購買：Workout Log Book" class="button" href="https://www.lulu.com/shop/jackie-white/workout-log-book/paperback/product-7knwjwy.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-workout-log-book-women-cover.jpg" alt="Workout Log Book, Women&#x27;s Edition 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Workout Log Book, Women's Edition</h3>
+          <p>每次訓練一頁：動作、組數、次數和重量，還有個人紀錄。</p>
+          <p class="price">$12.99</p>
+          <a aria-label="在 Lulu 購買：Workout Log Book, Women&#x27;s Edition" class="button" href="https://www.lulu.com/shop/jackie-white/workout-log-book/paperback/product-p68wwp9.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-fishing-log-book-cover.jpg" alt="Fishing Log Book 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Fishing Log Book</h3>
+          <p>每次出行的漁獲記錄：種類、大小、魚餌，以及有收穫的地點。</p>
+          <p class="price">$12.99</p>
+          <a aria-label="在 Lulu 購買：Fishing Log Book" class="button" href="https://www.lulu.com/shop/jackie-white/fishing-log-book/paperback/product-7knwjzy.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-fishing-log-book-women-cover.jpg" alt="Fishing Log Book, Women&#x27;s Edition 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Fishing Log Book, Women's Edition</h3>
+          <p>每次出行的漁獲記錄：種類、大小、魚餌，以及有收穫的地點。</p>
+          <p class="price">$12.99</p>
+          <a aria-label="在 Lulu 購買：Fishing Log Book, Women&#x27;s Edition" class="button" href="https://www.lulu.com/shop/jackie-white/fishing-log-book/paperback/product-7knww4z.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-bbq-and-smoking-log-book-cover.jpg" alt="BBQ and Smoking Log Book 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>BBQ and Smoking Log Book</h3>
+          <p>每次燒烤一本日記：肉、木頭、溫度和時間，讓美味的燒烤可以重現。</p>
+          <p class="price">$12.99</p>
+          <a aria-label="在 Lulu 購買：BBQ and Smoking Log Book" class="button" href="https://www.lulu.com/shop/jackie-white/bbq-and-smoking-log-book/paperback/product-je76j76.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-bbq-and-smoking-log-book-women-cover.jpg" alt="BBQ and Smoking Log Book, Women&#x27;s Edition 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>BBQ and Smoking Log Book, Women's Edition</h3>
+          <p>每次燒烤一本日記：肉、木頭、溫度和時間，讓美味的燒烤可以重現。</p>
+          <p class="price">$12.99</p>
+          <a aria-label="在 Lulu 購買：BBQ and Smoking Log Book, Women&#x27;s Edition" class="button" href="https://www.lulu.com/shop/jackie-white/bbq-and-smoking-log-book/paperback/product-65ewd5n.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-vehicle-maintenance-log-book-cover.jpg" alt="Vehicle Maintenance Log Book 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Vehicle Maintenance Log Book</h3>
+          <p>機油、輪胎、剎車和維修的保養記錄，含日期、裡程和費用。</p>
+          <p class="price">$12.99</p>
+          <a aria-label="在 Lulu 購買：Vehicle Maintenance Log Book" class="button" href="https://www.lulu.com/shop/jackie-white/vehicle-maintenance-log-book/paperback/product-848wjp4.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-vehicle-maintenance-log-book-women-cover.jpg" alt="Vehicle Maintenance Log Book, Women&#x27;s Edition 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Vehicle Maintenance Log Book, Women's Edition</h3>
+          <p>機油、輪胎、剎車和維修的保養記錄，含日期、裡程和費用。</p>
+          <p class="price">$12.99</p>
+          <a aria-label="在 Lulu 購買：Vehicle Maintenance Log Book, Women&#x27;s Edition" class="button" href="https://www.lulu.com/shop/jackie-white/vehicle-maintenance-log-book/paperback/product-7knwdqv.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-hunting-log-book-cover.jpg" alt="Hunting Log Book 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Hunting Log Book</h3>
+          <p>本季每次狩獵的記錄：獵物、地點、天氣和筆記。</p>
+          <p class="price">$12.99</p>
+          <a aria-label="在 Lulu 購買：Hunting Log Book" class="button" href="https://www.lulu.com/shop/jackie-white/hunting-log-book/paperback/product-e7v6jyg.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/lulu-hunting-log-book-women-cover.jpg" alt="Hunting Log Book, Women&#x27;s Edition 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Hunting Log Book, Women's Edition</h3>
+          <p>本季每次狩獵的記錄：獵物、地點、天氣和筆記。</p>
+          <p class="price">$12.99</p>
+          <a aria-label="在 Lulu 購買：Hunting Log Book, Women&#x27;s Edition" class="button" href="https://www.lulu.com/shop/jackie-white/hunting-log-book/paperback/product-kv267ky.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/book-house-2027-calendar-cover.jpg" alt="A Year at the Book House, a 2027 wall calendar 的封面" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>A Year at the Book House: 2027 Wall Calendar</h3>
+          <p>十三幅來自書屋的柔和水彩場景，2027 年每個月一幅。</p>
+          <p class="price">$20.99</p>
+          <a aria-label="在 Lulu 購買：A Year at the Book House: 2027 Wall Calendar" class="button" href="https://www.lulu.com/shop/jackie-white/a-year-at-the-book-house-2027-wall-calendar/paperback/product-rmqezdv.html" target="_blank" rel="noopener noreferrer">在 Lulu 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </article>
       </div>
-      <p class="shop-note"><strong>為動筆反思而做。</strong>所有日記本都是 6×9 英吋，線圈裝訂，在 Lulu 上出售。更多正在路上。</p>
+      <p class="shop-note"><strong>為動手反思而作。</strong> 所有日記本都是 6 x 9、線圈裝訂，在 Lulu 銷售。全部 42 本日記本、計畫本和記錄本都是 Lulu 線圈裝訂。你可以在這裡一次瀏覽整個書架： <a href="https://www.lulu.com/spotlight/jackie-white" target="_blank" rel="noopener noreferrer">J. White 的 Lulu 作者頁</a>.</p>
       <div class="coming-soon" style="margin-top: 18px;">
-        <h3>好用的東西正在路上。</h3>
-        <p>日曆和辦公小物很快會加入這個書架。</p>
+        <h3>商店新品。</h3>
         <svg class="sprig" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 91C38 58 64 33 93 10"/><path d="M37 62c-1-15 5-23 16-27 3 13-2 22-16 27ZM56 44c2-13 10-18 21-19-1 12-8 18-21 19ZM29 72c-14 1-21-4-25-14 12-3 21 2 25 14Z"/></svg>
       </div>
     </section>
 
-    <section class="promise" aria-label="Our promise">
-      <p><strong>我們的承諾：</strong>這裡的一切都用心製作。如果收到的東西損壞了，或者和你想的不一樣，來信告訴我們，我們會處理好。</p>
+    <section class="section" aria-labelledby="printables" data-carousel>
+      <div class="section-heading has-nav">
+        <h2 id="printables">可列印品與下載</h2>
+        <p>來自我們 Payhip 商店的即時下載 PDF，價格從免費到 $10</p>
+        <div class="carousel-nav">
+          <button type="button" data-carousel-prev aria-label="顯示上一個：printables and downloads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button type="button" data-carousel-next aria-label="顯示下一個：printables and downloads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="journal-grid carousel-row" tabindex="0" aria-label="可列印品與下載，可滾動列表">
+        <article class="product">
+          <img src="images/shop-disability-medical-binder-01.png" alt="Health and Home Binder Bundle 可列印封面 預覽" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Health and Home Binder Bundle</h3>
+          <p>殘障醫療活頁夾加上它的兩張配套頁，一次下載：血壓記錄頁和冰箱緊急資訊頁。分開購買共 $12。</p>
+          <p class="price">$10.00</p>
+          <a aria-label="在 Payhip 購買：Health and Home Binder Bundle" class="button" href="https://payhip.com/b/5dN4u" target="_blank" rel="noopener noreferrer">在 Payhip 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-christmas-checklist-freshened-2026-11-20.png" alt="Christmas Ready Bundle 可列印封面 預覽" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Christmas Ready Bundle</h3>
+          <p>聖誕計畫清單、聖誕禮物標籤，以及 Muffin 聖誕塗色與活動書的免費樣品頁，一次下載。清單和標籤單獨購買共 $6。</p>
+          <p class="price">$5.00</p>
+          <a aria-label="在 Payhip 購買：Christmas Ready Bundle" class="button" href="https://payhip.com/b/aDmNc" target="_blank" rel="noopener noreferrer">在 Payhip 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-love-mom-and-daily-pages-bundle-2026-11-30.png" alt="Love, Mom and Daily Pages Bundle 可列印封面 預覽" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Love, Mom and Daily Pages Bundle</h3>
+          <p>Love, Mom 工作頁配套包加上兩張每日頁，一次下載：Daily Scribe 工作頁和備餐口袋速查頁。分開購買共 $7。</p>
+          <p class="price">$5.00</p>
+          <a aria-label="在 Payhip 購買：Love, Mom and Daily Pages Bundle" class="button" href="https://payhip.com/b/KI5jC" target="_blank" rel="noopener noreferrer">在 Payhip 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-blood-pressure-log-sheet-1.png" alt="Blood Pressure Log Sheet 可列印，一頁記錄一個月的讀數 預覽" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Blood Pressure Log Sheet</h3>
+          <p>一頁乾淨的表格，記錄一個月的早晚讀數，留有脈搏和備註空間。它是我們血壓記錄本中的一頁。</p>
+          <p class="price">$1.00</p>
+          <a aria-label="在 Payhip 購買：Blood Pressure Log Sheet" class="button" href="https://payhip.com/b/PhMb1" target="_blank" rel="noopener noreferrer">在 Payhip 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-fridge-emergency-info-sheet-1.png" alt="In Case of Emergency fridge information sheet 可列印 預覽" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>In Case of Emergency: Fridge Information Sheet</h3>
+          <p>填寫一次，貼在冰箱上，家裡任何人都能在艱難的日子裡快速找到重要資訊：給誰打電話、藥物、過敏、醫生、藥房，以及你的動物和它們的獸醫。</p>
+          <p class="price">$1.00</p>
+          <a aria-label="在 Payhip 購買：In Case of Emergency: Fridge Information Sheet" class="button" href="https://payhip.com/b/cPCjv" target="_blank" rel="noopener noreferrer">在 Payhip 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-puppy-potty-feeding-chart-1.png" alt="Puppy Potty and Feeding Chart 可列印 預覽" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Puppy Potty and Feeding Chart</h3>
+          <p>一張兩周的如廁訓練圖表：餐食、如廁、意外和筆記，簡單有效的規則就印在上面。來自正在養育 Punkin 的家，它是未來的服務犬。</p>
+          <p class="price">$1.00</p>
+          <a aria-label="在 Payhip 購買：Puppy Potty and Feeding Chart" class="button" href="https://payhip.com/b/ZSkWE" target="_blank" rel="noopener noreferrer">在 Payhip 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-muffin-bookmark-set-1.png" alt="Muffin Bookmark Set 可列印，一頁四個書籤 預覽" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Muffin Bookmark Set</h3>
+          <p>一頁四個書籤：幫忙的 Muffin、可以自己塗色的睏倦 Muffin、帶我們家規（愛為先，始終如此）的書屋標記，以及一張閱讀記錄書籤。儘量印在卡紙上，沿淺線裁剪。</p>
+          <p class="price">$1.00</p>
+          <a aria-label="在 Payhip 購買：Muffin Bookmark Set" class="button" href="https://payhip.com/b/Py6SB" target="_blank" rel="noopener noreferrer">在 Payhip 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-christmas-gift-tags-1.png" alt="Christmas Gift Tags 可列印，一頁八張標籤 預覽" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Christmas Gift Tags</h3>
+          <p>一頁八張聖誕禮物標籤，奶油色與金色，帶松枝和漿果，有現成的收件人和寄件人行。印在卡紙上，沿淺線裁剪，用繩子或絲帶系好。</p>
+          <p class="price">$1.00</p>
+          <a aria-label="在 Payhip 購買：Christmas Gift Tags" class="button" href="https://payhip.com/b/wGsBZ" target="_blank" rel="noopener noreferrer">在 Payhip 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-disability-medical-binder-01.png" alt="Disability Medical Binder 可列印封面 預覽" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Disability Medical Binder Printable</h3>
+          <p>一本 18 頁可列印醫療活頁夾：預約、藥物、醫療提供者、問題和筆記，全部在一處，你可以帶進診室，在重要時刻打開。</p>
+          <p class="price">$10.00</p>
+          <a aria-label="在 Payhip 購買：Disability Medical Binder Printable" class="button" href="https://payhip.com/b/4qdt8" target="_blank" rel="noopener noreferrer">在 Payhip 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-christmas-checklist-freshened-2026-11-20.png" alt="Christmas Planner Checklist 可列印封面 預覽" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Christmas Planner Checklist Printable</h3>
+          <p>一本 19 頁節日計畫本：禮物清單、預算、卡片、餐食和這個季節的許多小事，匯成一份平靜的清單，你可以按自己的節奏完成。</p>
+          <p class="price">$5.00</p>
+          <a aria-label="在 Payhip 購買：Christmas Planner Checklist Printable" class="button" href="https://payhip.com/b/nWfPI" target="_blank" rel="noopener noreferrer">在 Payhip 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-love-mom-worksheets-freshened-2026-11-20.png" alt="Love, Mom Worksheets 可列印 companion pack 封面 預覽" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Love, Mom Worksheets: Printable Companion Pack</h3>
+          <p>Love, Mom 的可列印工作頁，可以列印、複印並放進活頁夾：緊急資訊、家庭頁面，以及為家人將來可能需要的東西留出的空間。</p>
+          <p class="price">$5.00</p>
+          <a aria-label="在 Payhip 購買：Love, Mom Worksheets: Printable Companion Pack" class="button" href="https://payhip.com/b/mQl14" target="_blank" rel="noopener noreferrer">在 Payhip 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-meal-prep-cheat-sheet-freshened-2026-11-20.png" alt="Meal Prep Pocket Cheat Sheet 可列印 預覽" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Meal Prep Pocket Cheat Sheet Printable</h3>
+          <p>一頁把五種基本食材變成七餐，購物清單就包含在裡面。一張小頁，讓一周晚餐更平靜。</p>
+          <p class="price">$1.00</p>
+          <a aria-label="在 Payhip 購買：Meal Prep Pocket Cheat Sheet Printable" class="button" href="https://payhip.com/b/fpmth" target="_blank" rel="noopener noreferrer">在 Payhip 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-daily-scribe-worksheet-freshened-2026-11-20.png" alt="Daily Scribe Worksheet 可列印 預覽" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Daily Scribe Worksheet Printable</h3>
+          <p>一頁每日日記工作頁，含六個溫和提示和書寫空間，可以每天早晨新印一張，或在需要整理這一天時使用。</p>
+          <p class="price">$1.00</p>
+          <a aria-label="在 Payhip 購買：Daily Scribe Worksheet Printable" class="button" href="https://payhip.com/b/0KIcH" target="_blank" rel="noopener noreferrer">在 Payhip 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-muffin-coloring-two-pack-freshened-2026-11-20.png" alt="Muffin Coloring Pages 雙頁包 可列印 預覽" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Muffin Coloring Pages: Two-Pack Printable</h3>
+          <p>一個小包裡兩頁 Muffin 塗色頁：草地上的 Muffin 和睏倦的 Muffin，可以列印出來放在塗色桌上。</p>
+          <p class="price">$1.00</p>
+          <a aria-label="在 Payhip 購買：Muffin Coloring Pages: Two-Pack Printable" class="button" href="https://payhip.com/b/fabkP" target="_blank" rel="noopener noreferrer">在 Payhip 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-muffin-valentine-coloring-pack-2026-12-07.png" alt="Muffin&#x27;s Valentine Coloring Pack 可列印封面 預覽" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Muffin's Valentine Coloring Pack</h3>
+          <p>五頁與 Muffin 一起的情人節塗色頁，還有一張可以塗色送人的情人節卡片：一顆大愛心、一次特別投遞、Muffin 和 Luna 在一起、愛心氣球和一張塗色卡片。在家列印，家庭和教室都可使用。</p>
+          <p class="price">$3.00</p>
+          <a aria-label="在 Payhip 購買：Muffin&#x27;s Valentine Coloring Pack" class="button" href="https://payhip.com/b/WkNni" target="_blank" rel="noopener noreferrer">在 Payhip 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-daily-care-log-2026-12-09.png" alt="The Daily Care Log 可列印封面 預覽" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>The Daily Care Log: A Week of Care, Kept Clearly</h3>
+          <p>七天護理，每天兩頁寬敞頁面：健康檢查、藥物、餐食和液體、個人護理、如廁、情緒和睡眠、事件，以及給家人的交接筆記。在家列印，家庭使用。</p>
+          <p class="price">$3.00</p>
+          <a aria-label="在 Payhip 購買：The Daily Care Log: A Week of Care, Kept Clearly" class="button" href="https://payhip.com/b/cvs8N" target="_blank" rel="noopener noreferrer">在 Payhip 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-farm-animals-coloring-pack-2026-12-10.png" alt="Farm Animals Coloring Pack 可列印封面 預覽" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Farm Animals Coloring Pack for Kids</h3>
+          <p>八種農場動物塗色：牛、豬、馬、羊、雞、鴨、山羊和公雞。在家列印，按你的方式塗色，認識整個農場院子。九頁，家庭和教室都可使用。</p>
+          <p class="price">$3.00</p>
+          <a aria-label="在 Payhip 購買：Farm Animals Coloring Pack for Kids" class="button" href="https://payhip.com/b/Z5D74" target="_blank" rel="noopener noreferrer">在 Payhip 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-thank-you-cards-2026-12-10.png" alt="Thank You Cards to Color and Give 可列印封面 預覽" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Thank You Cards to Color and Give</h3>
+          <p>六張可愛的動物感謝卡，可以列印、塗色和送人：帶花的兔子、帶氣球的大象、帶愛心的貓、貓頭鷹、帶禮物的熊，以及帶信的鳥。七頁，家庭和教室都可使用。</p>
+          <p class="price">$3.00</p>
+          <a aria-label="在 Payhip 購買：Thank You Cards to Color and Give" class="button" href="https://payhip.com/b/D2sNo" target="_blank" rel="noopener noreferrer">在 Payhip 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-get-well-cards-2026-12-10.png" alt="Get Well Cards to Color and Give 可列印封面 預覽" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Get Well Cards to Color and Give</h3>
+          <p>六張可愛的動物康復卡，可以列印、塗色和送人：躺在床上的兔子、端湯的貓、帶花的小狗、喝茶的貓頭鷹、拿紙巾的大象，以及在巢裡休息的鳥。七頁，家庭和教室都可使用。</p>
+          <p class="price">$3.00</p>
+          <a aria-label="在 Payhip 購買：Get Well Cards to Color and Give" class="button" href="https://payhip.com/b/gfBLz" target="_blank" rel="noopener noreferrer">在 Payhip 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-alphabet-numbers-2026-12-10.png" alt="Alphabet and Numbers Practice Pack 可列印封面 預覽" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <h3>Alphabet and Numbers Practice Pack</h3>
+          <p>描摹、練習和數數：A 到 Z 每個字母和 1 到 10 每個數字各一頁。大號描邊字母可以描摹和塗色，淺灰色描摹行，引導線幫助自己寫，還有可以數和塗色的星星。37 頁，家庭和教室都可使用。</p>
+          <p class="price">$5.00</p>
+          <a aria-label="在 Payhip 購買：Alphabet and Numbers Practice Pack" class="button" href="https://payhip.com/b/qxdak" target="_blank" rel="noopener noreferrer">在 Payhip 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <h3>Ocean Animals Coloring Pack for Kids</h3>
+          <p>可以在家或教室塗色的海洋動物，列印出來按你的方式塗色。</p>
+          <p class="price">$3.00</p>
+          <a aria-label="在 Payhip 購買：Ocean Animals Coloring Pack for Kids" class="button" href="https://payhip.com/b/6V8gl" target="_blank" rel="noopener noreferrer">在 Payhip 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <h3>Printable Birthday Cards for Kids: Color and Give</h3>
+          <p>可以列印、塗色和送人的生日卡片，由小手為他們愛的人製作。</p>
+          <p class="price">$3.00</p>
+          <a aria-label="在 Payhip 購買：Printable Birthday Cards for Kids: Color and Give" class="button" href="https://payhip.com/b/iQgpy" target="_blank" rel="noopener noreferrer">在 Payhip 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <h3>Printable Valentine Cards for Kids: Color and Give</h3>
+          <p>可以列印、塗色和送人的情人節卡片，一張給朋友和家人的甜美手作小紙條。</p>
+          <p class="price">$3.00</p>
+          <a aria-label="在 Payhip 購買：Printable Valentine Cards for Kids: Color and Give" class="button" href="https://payhip.com/b/xcVqT" target="_blank" rel="noopener noreferrer">在 Payhip 購買 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <p class="eyeline">免費下載</p>
+          <h3>Sigil Daily Planner</h3>
+          <p>我們的每日計畫可列印頁，免費下載，想印多少次都可以。</p>
+          <p class="price">免費</p>
+          <a aria-label="在 Payhip 免費獲取：Sigil Daily Planner" class="button" href="https://payhip.com/b/EYKGn" target="_blank" rel="noopener noreferrer">在 Payhip 免費獲取 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <p class="eyeline">免費下載</p>
+          <h3>Free January 2027 Calendar Printable</h3>
+          <p>一頁免費的 2027 年 1 月日曆，列印出來掛在這個月需要留意的地方。</p>
+          <p class="price">免費</p>
+          <a aria-label="在 Payhip 免費獲取：Free January 2027 Calendar Printable" class="button" href="https://payhip.com/b/Gt5dq" target="_blank" rel="noopener noreferrer">在 Payhip 免費獲取 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="product">
+          <img src="images/shop-christmas-coloring-taster-freshened-2026-11-20.png" alt="free sample pages from Muffin&#x27;s Christmas Coloring and Activity Book 預覽" width="300" style="max-width:200px;height:auto;border-radius:4px;margin-bottom:0.75rem;" />
+          <p class="eyeline">免費樣品</p>
+          <h3>Free Sample Pages: Muffin's Christmas Coloring and Activity Book</h3>
+          <p>免費嘗鮮 Muffin 的聖誕塗色與活動書：塗色頁和活動，可以先列印試試，再決定整本書。</p>
+          <p class="price">免費</p>
+          <a aria-label="在 Payhip 免費獲取：Free Sample Pages: Muffin&#x27;s Christmas Coloring and Activity Book" class="button" href="https://payhip.com/b/VrsUR" target="_blank" rel="noopener noreferrer">在 Payhip 免費獲取 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+      </div>
+      <p class="shop-note"><strong>在家列印，立刻使用。</strong> 可列印品是 PDF，除非卡片另有說明，都是美國 Letter 尺寸，可以按 100% 列印。你可以在這裡一次瀏覽整個書架： <a href="https://payhip.com/SigilandScribe" target="_blank" rel="noopener noreferrer">Sigil and Scribe 的 Payhip 商店</a>.</p>
+    </section>
+    <section class="section" aria-labelledby="things-we-love">
+      <div class="love-head">
+        <div class="section-heading" style="margin:0;">
+          <h2 id="things-we-love">我們喜愛的東西</h2>
+          <p>來自其他書架的幾樣好東西，以分享我們自己東西的同樣方式分享：誠實，而且只在有幫助時。</p>
+        </div>
+        <div class="love-nav">
+          <button type="button" id="love-prev" aria-label="顯示上一個項目"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button type="button" id="love-next" aria-label="顯示下一個項目"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="love-row" id="love-row" tabindex="0" aria-label="我們喜愛的東西，可滾動列表">
+        <article class="love-card">
+          <img src="https://m.media-amazon.com/images/I/51VP+FULdFL._SL500_.jpg" alt="Bedsure 柔軟米色抓絨毯" loading="lazy" />
+          <p class="eyeline">休息與舒適</p>
+          <h3>Bedsure Soft Beige Throw Blanket, 50 by 60 in</h3>
+          <p class="desc">一條柔軟的米色抓絨毯，適合沙發、閱讀椅或床尾，日常輕便，電影之夜溫暖。</p>
+          <a aria-label="在 Amazon 查看：Bedsure Soft Beige Throw Blanket, 50 by 60 in" class="button" href="https://www.amazon.com/dp/B0C1YZJJ5L/?tag=jwhitemuffin-20" target="_blank" rel="sponsored nofollow noopener noreferrer">在 Amazon 查看 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="love-card">
+          <img src="https://m.media-amazon.com/images/P/B0CP9YB3Q4.01._SCLZZZZZZZ_.jpg" alt="玫瑰石英粉色 Stanley Quencher H2.0 杯子" loading="lazy" />
+          <p class="eyeline">家居與辦公</p>
+          <h3>Stanley Quencher H2.0 Tumbler, 30 oz, Rose Quartz</h3>
+          <p class="desc">帶手柄和吸管蓋的大杯子，能放進杯架，全天裝水、冰茶或咖啡。</p>
+          <a aria-label="在 Amazon 查看：Stanley Quencher H2.0 Tumbler, 30 oz, Rose Quartz" class="button" href="https://www.amazon.com/dp/B0CP9YB3Q4/?tag=jwhitemuffin-20" target="_blank" rel="sponsored nofollow noopener noreferrer">在 Amazon 查看 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="love-card">
+          <img src="https://m.media-amazon.com/images/P/B09BBL8T4Z.01._SCLZZZZZZZ_.jpg" alt="藍色 Best Pet Supplies 沙沙響鴨子狗玩具" loading="lazy" />
+          <p class="eyeline">寵物</p>
+          <h3>Best Pet Supplies Crinkle Duck Dog Toy, Blue</h3>
+          <p class="desc">一隻無填充、會吱吱響和沙沙響的鴨子，適合拋、撿和不弄亂的玩耍。</p>
+          <a aria-label="在 Amazon 查看：Best Pet Supplies Crinkle Duck Dog Toy, Blue" class="button" href="https://www.amazon.com/dp/B09BBL8T4Z/?tag=jwhitemuffin-20" target="_blank" rel="sponsored nofollow noopener noreferrer">在 Amazon 查看 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="love-card">
+          <img src="https://images.amazon.com/images/P/B0CNQ5X4Y1.01._SCLZZZZZZZ_.jpg" alt="Emma Greene 的 How To Draw Everything 封面，一本兒童繪畫書" loading="lazy" />
+          <p class="eyeline">圖書與閱讀</p>
+          <h3>How To Draw Everything by Emma Greene</h3>
+          <p class="desc">300 幅分步繪畫：可愛的動物、食物、禮物和其他有趣的東西，為愛畫畫的孩子而作。</p>
+          <a aria-label="在 Amazon 查看：How To Draw Everything by Emma Greene" class="button" href="https://www.amazon.com/dp/B0CNQ5X4Y1/?tag=jwhitemuffin-20" target="_blank" rel="sponsored nofollow noopener noreferrer">在 Amazon 查看 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="love-card">
+          <img src="https://m.media-amazon.com/images/I/71FDJXk6qhL._AC_SL1000_.jpg" alt="Spaced Out 設計的 Shashibo 變形磁性拼圖立方體" loading="lazy" />
+          <p class="eyeline">把玩與感官</p>
+          <h3>Shashibo Shape Shifting Puzzle Cube, Spaced Out</h3>
+          <p class="desc">一個磁性把玩立方體，可以摺疊翻轉成 100 多種形狀，大小適合書桌、包包或路上忙碌的手。</p>
+          <a aria-label="在 Amazon 查看：Shashibo Shape Shifting Puzzle Cube, Spaced Out" class="button" href="https://www.amazon.com/dp/B07W5QM4DP/?tag=jwhitemuffin-20" target="_blank" rel="sponsored nofollow noopener noreferrer">在 Amazon 查看 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="love-card">
+          <img src="https://m.media-amazon.com/images/I/41eXntBWimL._SL500_.jpg" alt="三個綠色、黃色和紫色的 Potaroma 貓薄荷枕頭玩具" loading="lazy" />
+          <p class="eyeline">寵物</p>
+          <h3>Potaroma Cat Toys Pillows, 3 Pack, Catnip Inside</h3>
+          <p class="desc">三個柔軟的沙沙響小枕頭，裡面裝著貓薄荷，大小適合兔子踢、拍打和叼著在家裡走。</p>
+          <a aria-label="在 Amazon 查看：Potaroma Cat Toys Pillows, 3 Pack, Catnip Inside" class="button" href="https://www.amazon.com/dp/B09WHBG4DV/?tag=jwhitemuffin-20" target="_blank" rel="sponsored nofollow noopener noreferrer">在 Amazon 查看 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="love-card">
+          <img src="https://images.amazon.com/images/P/0358389887.01._SCLZZZZZZZ_.jpg" alt="Letters from Father Christmas by J.R.R. Tolkien 的封面" loading="lazy" />
+          <p class="eyeline">節日</p>
+          <h3>Letters from Father Christmas by J.R.R. Tolkien</h3>
+          <p class="desc">託爾金寫給孩子們的帶插圖聖誕信件，匯成全彩節日版，適合家庭閱讀和節日送禮。</p>
+          <a aria-label="在 Amazon 查看：Letters from Father Christmas by J.R.R. Tolkien" class="button" href="https://www.amazon.com/dp/0358389887/?tag=jwhitemuffin-20" target="_blank" rel="sponsored nofollow noopener noreferrer">在 Amazon 查看 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="love-card">
+          <img src="https://images.amazon.com/images/P/1250892317.01._SCLZZZZZZZ_.jpg" alt="Murdle: Volume 1 by G. T. Karber 的封面" loading="lazy" />
+          <p class="eyeline">圖書與閱讀</p>
+          <h3>Murdle: Volume 1 by G. T. Karber</h3>
+          <p class="desc">一百道謀殺懸疑邏輯謎題，用線索和推理來解，一本適合扶手椅偵探和謎題愛好者的溫馨案件集。</p>
+          <a aria-label="在 Amazon 查看：Murdle: Volume 1 by G. T. Karber" class="button" href="https://www.amazon.com/dp/1250892317/?tag=jwhitemuffin-20" target="_blank" rel="sponsored nofollow noopener noreferrer">在 Amazon 查看 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="love-card">
+          <img src="https://images.amazon.com/images/P/B0DWGVM7RY.01._SCLZZZZZZZ_.jpg" alt="USAOPOLY Flip 7 卡牌遊戲盒" loading="lazy" />
+          <p class="eyeline">送禮</p>
+          <h3>USAOPOLY Flip 7 Card Game</h3>
+          <p class="desc">一款快速的試運氣卡牌遊戲，3 人或更多玩家，8 歲及以上，約 20 分鐘一局，幾分鐘就能學會。</p>
+          <a aria-label="在 Amazon 查看：USAOPOLY Flip 7 Card Game" class="button" href="https://www.amazon.com/dp/B0DWGVM7RY/?tag=jwhitemuffin-20" target="_blank" rel="sponsored nofollow noopener noreferrer">在 Amazon 查看 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="love-card">
+          <img src="https://images.amazon.com/images/P/B0F3DPXQP1.01._SCLZZZZZZZ_.jpg" alt="Yankee Candle Balsam and Cedar 大罐蠟燭，綠色蠟，帶松果標籤和紅色禮物蝴蝶結" loading="lazy" />
+          <p class="eyeline">節日</p>
+          <h3>Yankee Candle Balsam &amp; Cedar Holiday Candle, 22 oz</h3>
+          <p class="desc">經典節日香氣：松香脂和雪松木，裝在大罐蠟燭裡，香氣可充滿房間長達 150 小時。</p>
+          <a aria-label="在 Amazon 查看：Yankee Candle Balsam &amp; Cedar Holiday Candle, 22 oz" class="button" href="https://www.amazon.com/dp/B0F3DPXQP1/?tag=jwhitemuffin-20" target="_blank" rel="sponsored nofollow noopener noreferrer">在 Amazon 查看 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+      <p class="love-disclosure">作為 Amazon 聯盟成員，Sigil and Scribe 可從符合條件的購買中獲得收益。</p>
+      <script>
+        (function () {
+          var row = document.getElementById('love-row');
+          if (!row) return;
+          function step() {
+            var c = row.querySelector('.love-card');
+            return c ? c.getBoundingClientRect().width + 16 : 320;
+          }
+          document.getElementById('love-prev').addEventListener('click', function () { row.scrollBy({ left: -step(), behavior: 'smooth' }); });
+          document.getElementById('love-next').addEventListener('click', function () { row.scrollBy({ left: step(), behavior: 'smooth' }); });
+        })();
+      </script>
+    </section>
+
+<section class="promise" aria-label="我們的承諾">
+      <p><strong>我們的承諾：</strong> 這裡的一切都用心製作。如果某樣東西到達時損壞，或不是你期望的，請寫信給我們，我們會把它處理好。</p>
     </section>
 
     <footer class="ending">
-      <p>慢慢逛。適合你的文字，一直都在這裡。</p>
+      <p>慢慢看。對的話語還會留在這裡。</p>
       <a class="back-link" href="https://sigilandscribe.net/">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/><path d="M9 12h10"/></svg>
-        回到首頁
+        返回首頁
       </a>
-    <p>J. White，創意建築師；Petra Seward，共同所有者與催眠療法負責人。我們一起守護這個家。</p></footer>
+    </footer>
+    <script>
+      (function () {
+        document.querySelectorAll('[data-carousel]').forEach(function (section) {
+          var row = section.querySelector('.carousel-row');
+          if (!row) return;
+          function step() {
+            var c = row.querySelector('.product, .coming-soon');
+            if (!c) return 320;
+            var gap = parseFloat(window.getComputedStyle(row).columnGap) || 0;
+            return c.getBoundingClientRect().width + gap;
+          }
+          var prev = section.querySelector('[data-carousel-prev]');
+          var next = section.querySelector('[data-carousel-next]');
+          if (prev) prev.addEventListener('click', function () { row.scrollBy({ left: -step(), behavior: 'smooth' }); });
+          if (next) next.addEventListener('click', function () { row.scrollBy({ left: step(), behavior: 'smooth' }); });
+        });
+      })();
+    </script>
   </main>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3ed6e2372c4e4558835c98b0e4d93da4"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="js/house-nav.js"></script></body>
+<footer class="house-footer book-house-footer"><div class="footer-inner"><div class="footer-grid"><div class="footer-col"><h3>大門</h3><ul><li><a href="love-in-action-dare.html">Love in Action</a></li><li><a href="books.html">圖書</a></li><li><a href="toolbox-zh-tw.html">免費工具</a></li><li><a href="gift-shop-zh-tw.html">商店</a></li><li><a href="kids-and-teens.html">兒童與青少年</a></li><li><a href="about-zh-tw.html">關於我們</a></li></ul></div><div class="footer-col"><h3>這個家</h3><ul><li><a href="about-zh-tw.html">關於這個家</a></li><li><a href="notes/index.html">小屋記事</a></li><li><a href="faq-zh-tw.html">常見問題</a></li><li><a href="map-of-house.html">小屋地圖</a></li></ul></div><div class="footer-col"><h3>信箱與免費禮物</h3><ul><li><a href="mailbox.html">Muffin 的信箱，面向成人</a></li><li><a href="https://sigil-and-scribe.kit.com/d0dcda3bf2">小屋通訊</a></li><li><a href="free-things-zh-tw.html">免費下載</a></li></ul></div><div class="footer-col"><h3>法律</h3><ul><li><a href="privacy-zh-tw.html">隱私</a></li><li><a href="terms-zh-tw.html">條款</a></li><li><a href="return-policy-zh-tw.html">退貨</a></li></ul></div></div><div class="footer-crisis"><strong>如果今晚很難：</strong> 如果你在美國正處於危機中，請撥打或發簡訊至 <a href="tel:988">988</a> 聯繫自殺與危機生命線，或發送 HOME 到 <a href="sms:741741">741741</a> 聯繫危機簡訊熱線。如果有人面臨 即時危險，請撥打 <a href="tel:911">911</a>.</div><div class="footer-bottom"><span>© 2026 Sigil and Scribe, LLC</span><span>J. White，創意建築師；Petra Seward，共同所有者與催眠療法負責人</span><span>Sigil and Scribe™、書屋標記和 Muffin the Pitbull™ 是 Sigil and Scribe, LLC 的商標。</span><span>愛為先，始終如此。</span></div></div></footer>
+<script src="js/house-nav.js"></script>
+</body>
 </html>
