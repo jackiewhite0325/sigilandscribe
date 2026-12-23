@@ -1059,24 +1059,6 @@
       <p class="cozy-words"><strong>Muffin 说：</strong> 舒服日。我们休息，我们呼吸，我们软软的。</p>
       <button type="button" class="mc-btn" id="cozy-breath" aria-label="跟 Muffin 一起呼吸">🌙 跟我一起呼吸</button>
     </div>
-    <div class="energy-game" aria-labelledby="energy-h">
-      <h3 id="energy-h">能量骨头</h3>
-      <p class="how">Muffin 有 5 块能量骨头。用它们做有趣的事。用完了，就休息！</p>
-      <button type="button" class="mc-btn ghost" id="energy-hear" aria-label="听听能量骨头怎么玩">🔊 怎么玩</button>
-      <div><img class="energy-muffin" id="energy-muffin" src="images/muffin-corner/feel-happy.webp" alt="Muffin" aria-hidden="true"></div>
-      <div class="bones-row" id="bones-row" role="img" aria-label="5 块能量骨头里的 5 块"></div>
-      <div class="energy-stage"><img class="energy-moment show" id="energy-moment" src="images/muffin-corner/story-sunny.webp" alt="Muffin 在有太阳的地方休息"></div>
-      <p class="energy-line" id="energy-line" aria-live="polite"></p>
-      <p class="day-label">今天的冒险</p>
-      <div class="day-stars" id="day-stars" role="img" aria-label="今天还没有冒险"></div>
-      <div class="energy-acts" role="group" aria-label="用能量骨头做的事">
-        <button type="button" class="mc-btn ghost energy-act" data-cost="2" data-act="wiggle" aria-label="扭扭，要 2 块骨头">🤸 扭扭 (2)</button>
-        <button type="button" class="mc-btn ghost energy-act" data-cost="1" data-act="story" aria-label="故事，要 1 块骨头">📖 故事 (1)</button>
-        <button type="button" class="mc-btn ghost energy-act" data-cost="1" data-act="movie" aria-label="电影，要 1 块骨头">🎬 电影 (1)</button>
-        <button type="button" class="mc-btn" id="energy-rest" aria-label="休息，把骨头拿回来">🌙 休息</button>
-      </div>
-      <p class="play-feedback" id="energy-feedback" aria-live="polite"></p>
-    </div>
     <p class="play-feedback" id="wiggle-feedback" aria-live="polite"></p>
   </section>
 
@@ -1441,13 +1423,6 @@
     ['body-throat-yes.mp3', '对啦！我的喉咙！暖暖的水能帮痒痒的喉咙。'],
     ['body-alldone.mp3', '你全找到啦！你真是个好朋友！'],
     ['body-tryagain.mp3', '嗯，不在那里。再试一次！'],
-    ['energy-day.mp3', '多么美好的一天！你把 Muffin 照顾得真好！'],
-    ['energy-intro.mp3', 'Muffin 有五块能量骨头！用它们做有趣的事。用完了，我们就休息。休息也是一种玩。'],
-    ['energy-wiggle.mp3', '扭扭时间！用了两块骨头！'],
-    ['energy-story.mp3', '故事时间！用了一块骨头！'],
-    ['energy-movie.mp3', '电影时间！用了一块骨头！'],
-    ['energy-empty.mp3', '骨头用完啦！休息时间到。休息也是一种玩！'],
-    ['energy-rested.mp3', '嗯，休息好啦！骨头回来了！'],
     ['water-intro.mp3', '有些花口渴了！点一点水滴，给它们喝水。跟我一起数！'],
     ['water-bloom.mp3', '真漂亮！花开啦！喝水帮助你长大，就像花一样！'],
     ['place-cozy.mp3', '欢迎来到舒服小角落。今天我们休息和呼吸。休息也是一种玩。'],
@@ -2015,126 +1990,6 @@
   }
   if (waterAgain) waterAgain.addEventListener('click', buildFlowers);
   buildFlowers();
-
-  // --- Energy Bones: spend energy, rest to refill ---
-  var BONE_MAX = 5;
-  var bones = BONE_MAX;
-  var bonesRow = document.getElementById('bones-row');
-  var energyFeedback = document.getElementById('energy-feedback');
-  var energyMuffin = document.getElementById('energy-muffin');
-  var energyHear = document.getElementById('energy-hear');
-  var energyRest = document.getElementById('energy-rest');
-  var energyMoment = document.getElementById('energy-moment');
-  var energyLine = document.getElementById('energy-line');
-  var dayStars = document.getElementById('day-stars');
-  var WIGGLE_IMGS = ['wiggle-stretch','wiggle-shake','wiggle-freeze','wiggle-march','wiggle-tiptoe','wiggle-breath'];
-  var STORY_IMGS = ['story-pillow','story-sunny','story-luna'];
-  var STORY_LINES = [
-    'Muffin 找到太阳最暖的地方，融化在那里了。',
-    'Luna 讲了一个笑话。不好笑。她们还是笑了。',
-    'Muffin 梦见自己是水管蛇的女王。'
-  ];
-  function showMoment(src, line) {
-    if (energyMoment) {
-      energyMoment.src = src;
-      energyMoment.classList.remove('show'); energyMoment.classList.remove('pop');
-      void energyMoment.offsetWidth;
-      energyMoment.classList.add('show'); energyMoment.classList.add('pop');
-    }
-    if (energyLine) energyLine.textContent = line || '';
-  }
-  function addStar() {
-    if (!dayStars) return;
-    var s = document.createElement('span');
-    s.textContent = '⭐'; s.setAttribute('aria-hidden', 'true');
-    dayStars.appendChild(s);
-    var n = dayStars.querySelectorAll('span').length;
-    dayStars.setAttribute('aria-label', n + (n === 1 ? ' 次冒险' : ' 次冒险') + '，就在今天');
-  }
-  function renderBones() {
-    if (!bonesRow) return;
-    bonesRow.innerHTML = '';
-    for (var i = 0; i < BONE_MAX; i++) {
-      var s = document.createElement('span');
-      s.className = 'bone' + (i < bones ? '' : ' spent');
-      s.textContent = '🦴';
-      s.setAttribute('aria-hidden', 'true');
-      bonesRow.appendChild(s);
-    }
-    bonesRow.setAttribute('aria-label', bones + ' 滴，一共 ' + BONE_MAX + ' 块能量骨头');
-    if (energyMuffin) energyMuffin.src = 'images/muffin-corner/' + (bones >= 3 ? 'feel-happy.webp' : 'feel-tired.webp');
-  }
-  if (energyHear) energyHear.addEventListener('click', function () {
-    playAudio('images/muffin-corner/audio/energy-intro.mp3');
-  });
-  document.querySelectorAll('.energy-act').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var cost = parseInt(btn.getAttribute('data-cost'), 10);
-      var act = btn.getAttribute('data-act');
-      if (bones < cost) {
-        if (energyFeedback) energyFeedback.textContent = '骨头不够。先让 Muffin 休息吧！';
-        playAudio('images/muffin-corner/audio/energy-empty.mp3');
-        return;
-      }
-      bones -= cost;
-      renderBones();
-      addStar();
-      if (act === 'wiggle') {
-        var w = WIGGLE_IMGS[Math.floor(Math.random() * WIGGLE_IMGS.length)];
-        showMoment('images/muffin-corner/' + w + '.webp', '扭扭时间！');
-        playAudio('images/muffin-corner/audio/' + w + '.mp3');
-        var moveAudio = currentAudio;
-        if (moveAudio) {
-          var wiggleAdvanced = false;
-          var advanceWiggle = function () {
-            if (wiggleAdvanced) return;
-            wiggleAdvanced = true;
-            if (currentAudio === moveAudio) playAudio('images/muffin-corner/audio/energy-wiggle.mp3');
-          };
-          moveAudio.addEventListener('ended', advanceWiggle);
-          moveAudio.addEventListener('error', advanceWiggle);
-        }
-      } else if (act === 'story') {
-        var si = Math.floor(Math.random() * STORY_IMGS.length);
-        showMoment('images/muffin-corner/' + STORY_IMGS[si] + '.webp', STORY_LINES[si]);
-        playAudio('images/muffin-corner/audio/energy-story.mp3');
-      } else if (act === 'movie') {
-        showMoment('images/muffin-corner/movies-metal-showdown.webp', 'Muffin 在看水管蛇的传说！');
-        playAudio('images/muffin-corner/audio/energy-movie.mp3');
-      }
-      if (energyFeedback) energyFeedback.textContent = bones + (bones === 1 ? ' 块骨头剩下来' : ' 块骨头剩下来') + '。';
-      if (bones === 0) {
-        setTimeout(function () {
-          if (energyMuffin) energyMuffin.src = 'images/muffin-corner/feel-tired.webp';
-          playAudio('images/muffin-corner/audio/energy-day.mp3');
-          if (energyFeedback) energyFeedback.textContent = 'Muffin 变成一滩啦！多么美好的一天！';
-          if (energyLine) energyLine.textContent = 'Muffin 趴下了。她现在是一滩。';
-        }, 1800);
-      }
-    });
-  });
-  if (energyRest) energyRest.addEventListener('click', function () {
-    if (bones >= BONE_MAX) {
-      if (energyFeedback) energyFeedback.textContent = 'Muffin 的骨头已经满啦！';
-      return;
-    }
-    if (energyFeedback) energyFeedback.textContent = '休息中……';
-    if (dayStars) { dayStars.innerHTML = ''; dayStars.setAttribute('aria-label', '新的一天开始了'); }
-    var iv = setInterval(function () {
-      bones++;
-      renderBones();
-      if (bones >= BONE_MAX) {
-        clearInterval(iv);
-        if (energyMuffin) {
-          energyMuffin.classList.remove('pop'); void energyMuffin.offsetWidth; energyMuffin.classList.add('pop');
-        }
-        playAudio('images/muffin-corner/audio/energy-rested.mp3');
-        if (energyFeedback) energyFeedback.textContent = '休息好啦！骨头回来了！全新的一天！';
-        if (energyLine) energyLine.textContent = '';
-      }
-    }, 700);
-  });
-  renderBones();
 
   // --- Where does Muffin feel funny? body literacy game ---
   var BODY_ROUNDS = ['tummy', 'ear', 'head', 'paw', 'throat'];
