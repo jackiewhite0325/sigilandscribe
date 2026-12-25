@@ -30,6 +30,11 @@
   .shelf li a.free-ebook { color: #7a5c2e; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 2px; }
   .shelf li a.free-ebook:hover { color: #4a3517; }
   .shelf-note { text-align: center; font-family: system-ui, sans-serif; font-size: 0.85rem; color: #6b6255; margin-top: 32px; }
+  .shelf-doorway { max-width: 560px; margin: 20px auto 24px; padding: 18px 18px 20px; border: 1px solid #e4dcc9; border-radius: 10px; background: #fffaf0; text-align: center; }
+  .shelf-doorway h2 { font-family: 'Fraunces', 'Playfair Display', Georgia, serif; font-size: 1.35rem; line-height: 1.2; margin: 0 0 8px; color: #2b2620; }
+  .shelf-doorway p { font-family: 'Nunito', system-ui, sans-serif; font-size: 0.95rem; line-height: 1.55; margin: 0 auto 14px; color: #4a4236; max-width: 500px; }
+  .shelf-doorway .doorway-button { display: inline-block; padding: 10px 18px; border-radius: 999px; background: #4a3517; color: #fffaf0; font-family: 'Nunito', system-ui, sans-serif; font-weight: 700; text-decoration: none; }
+  .shelf-doorway .doorway-button:hover, .shelf-doorway .doorway-button:focus { background: #2b2620; color: #ffffff; }
 </style>
 <style>
 /* whimsy kit */
@@ -44,6 +49,11 @@
   <main class="shelf-wrap">
     <header class="shelf-intro">
       <h1>Books to Read Before You Die</h1><p>Some titles here are free in the public domain, often through Project Gutenberg. Others are newer or still in copyright, so look for them at your library or bookshop. A few are adult books with hard themes, so grown-ups should choose with care for younger readers.</p>
+      <section class="shelf-doorway" aria-labelledby="free-shelf-doorway-heading">
+        <h2 id="free-shelf-doorway-heading">Start with the free shelf</h2>
+        <p>They are all somebody's words, from banned and challenged books to the little margin notes readers left behind. Browse the shelf, open a free public-domain title where one is linked, then stay for one quiet note a month.</p>
+        <a class="doorway-button" href="https://sigil-and-scribe.kit.com/d0dcda3bf2" target="_blank" rel="noopener noreferrer">Join the monthly newsletter</a>
+      </section>
       <img class="room-art" src="images/site/books-room.jpg" alt="A storybook library nook with tall shelves, a ladder, a reading chair, and Muffin sitting proud in front of a tall stack of books">
       <p>This reading list gathers classic books that are free to read because they are in the public domain. The books are organized by subject so you can start with history, philosophy, fiction, or another area that interests you, and each linked title opens on Project Gutenberg, which is another website.</p>
       <p class="shelf-legend">Titles set as links open a <strong>public-domain ebook</strong> on Project Gutenberg.</p>
