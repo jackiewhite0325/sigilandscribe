@@ -74,12 +74,12 @@
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
       .back { display:inline-flex; align-items:center; gap:10px; min-height:52px; margin:22px 0 18px; padding:10px 17px; border:2px solid var(--line); border-radius:999px; background:var(--card,#fff); color:var(--muted); font-weight:800; text-decoration:none; box-shadow:0 4px 0 var(--line); }
     .back:hover { transform:translateY(-2px); }
-  </style>
+  .skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}.skip-link:focus{position:static;width:auto;height:auto;padding:8px 14px;background:#38220f;color:#fff8e8}</style>
 <link rel="stylesheet" href="house.css?v=14">
 </head>
-<body>
+<body><a class="skip-link" href="#main">Skip to main content</a>
 <nav class="house-nav book-house-nav" aria-label="Primary"><div class="nav-inner"><a class="brand" href="index.html">Sigil <span>&amp;</span> Scribe</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button><ul class="nav-links" id="primary-nav"><li><a href="adventure-zone.html">Adventure Zone</a></li><li><a href="kids-and-teens.html">Age Doors</a></li><li><a href="index.html">Sigil and Scribe Home</a></li></ul></div></nav><nav class="book-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="kids-and-teens.html">Kids &amp; Teens</a> <span aria-hidden="true">›</span> <a href="adventure-zone.html">Adventure Zone</a> <span aria-hidden="true">›</span> <span aria-current="page">The Case of the Midnight Garden Visitor</span></nav>
-  <main class="page">
+  <main id="main" class="page">
     <a class="back" href="adventure-zone.html">← Back to Adventure Zone</a>
     <article class="story-shell" aria-live="polite">
       <div class="story-top">
