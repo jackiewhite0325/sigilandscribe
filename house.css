@@ -15,12 +15,12 @@
 
 /* ---- House nav: one thin line; doors open on demand only ---- */
 /* Body links look like links: house gold with underline. Nav and footer keep their own styles. */
-main a:not(.button):not(.sc-btn):not(.bh-card):not([class*="btn"]):not(.door-card):not(.card):not(.filter-chip):not(.age-pill):not(.link-chip):not(.chip):not(.back):not(.preview-link):not(.note-card):not(.tool-card):not(.play-card):not(.book-card):not(.gallery-card) {
-  color: #8f6c3a;
+main a:not(.button):not(.sc-btn):not(.bh-card):not([class*="btn"]):not(.door-card):not(.card):not(.filter-chip):not(.age-pill):not(.link-chip):not(.chip):not(.back):not(.preview-link):not(.note-card):not(.tool-card):not(.play-card):not(.book-card):not(.gallery-card):not(.reader-button):not(.doorway-button) {
+  color: #7a5c2e;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-main a:not(.button):not(.sc-btn):not(.bh-card):not([class*="btn"]):not(.door-card):not(.card):not(.filter-chip):not(.age-pill):not(.link-chip):not(.chip):not(.back):not(.preview-link):not(.note-card):not(.tool-card):not(.play-card):not(.book-card):not(.gallery-card):hover {
+main a:not(.button):not(.sc-btn):not(.bh-card):not([class*="btn"]):not(.door-card):not(.card):not(.filter-chip):not(.age-pill):not(.link-chip):not(.chip):not(.back):not(.preview-link):not(.note-card):not(.tool-card):not(.play-card):not(.book-card):not(.gallery-card):not(.reader-button):not(.doorway-button):hover {
   color: #6d5228;
 }
 main a.button,main a.sc-btn{pointer-events:auto;touch-action:manipulation;text-decoration:none}
@@ -199,11 +199,12 @@ main a.button,main a.sc-btn{pointer-events:auto;touch-action:manipulation;text-d
   border-top: 1px solid var(--footer-line);
   padding-top: 14px;
   margin-bottom: 12px;
-  font-size: 0.82rem;
+  font-size: 0.95rem;
   line-height: 1.55;
   color: var(--footer-ink);
 }
 .house-footer .footer-crisis a {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 6px 10px;
   color: #E3B76F;
   font-weight: 700;
   text-decoration: underline;
