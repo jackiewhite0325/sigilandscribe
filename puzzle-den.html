@@ -69,7 +69,7 @@
     a { color:inherit; }
     a:focus-visible, button:focus-visible { outline:4px solid var(--focus); outline-offset:3px; }
     .page { width:min(1120px,calc(100% - 32px)); margin:0 auto; padding:0 0 72px; }
-    .back { display:inline-flex; align-items:center; gap:10px; min-height:52px; margin:22px 0 18px; padding:10px 17px; border:2px solid var(--line); border-radius:999px; background:var(--card); color:var(--muted); font-weight:800; text-decoration:none; box-shadow:0 4px 0 var(--line); }
+    .back { display:inline-flex; align-items:center; gap:10px; min-height:52px; margin:22px 0 18px; padding:10px 17px; border:2px solid var(--gold-deep,#8f5b16); border-radius:999px; background:var(--card); color:var(--ink); font-weight:800; text-decoration:none; box-shadow:0 4px 0 var(--gold-deep,#8f5b16); }
     .back:hover { transform:translateY(-2px); }
     .hero { text-align:center; padding:28px 20px 36px; }
     .hero h1 { font-family:"Fraunces",serif; font-size:clamp(2.4rem,7vw,4.5rem); margin:0 0 12px; color:var(--ink); letter-spacing:-.02em; }
@@ -106,11 +106,11 @@
     .check-btn:hover { filter:brightness(1.08); }
     .hint { font-size:.88rem; color:var(--muted); margin-top:10px; font-style:italic; }
     footer.page-footer { text-align:center; padding:36px 20px 0; }
-    footer.page-footer a { display:inline-flex; align-items:center; gap:10px; min-height:52px; padding:10px 24px; border:2px solid var(--line); border-radius:999px; background:var(--card); color:var(--muted); font-weight:800; text-decoration:none; box-shadow:0 4px 0 var(--line); }
+    footer.page-footer a { display:inline-flex; align-items:center; gap:10px; min-height:52px; padding:10px 24px; border:2px solid var(--gold-deep,#8f5b16); border-radius:999px; background:var(--card); color:var(--ink); font-weight:800; text-decoration:none; box-shadow:0 4px 0 var(--gold-deep,#8f5b16); }
     @media (max-width:640px) { .puzzle-grid { grid-template-columns:1fr; } }
     @media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important; scroll-behavior:auto!important; } }
   </style>
-<link rel="stylesheet" href="house.css?v=14">
+<link rel="stylesheet" href="house.css?v=16">
 </head>
 <body><a class="skip-link" href="#main">Skip to main content</a>
 <nav class="house-nav book-house-nav" aria-label="Primary"><div class="nav-inner"><a class="brand" href="index.html">Sigil <span>&amp;</span> Scribe</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button><ul class="nav-links" id="primary-nav"><li><a href="adventure-zone.html">Adventure Zone</a></li><li><a href="kids-and-teens.html">Age Doors</a></li><li><a href="index.html">Sigil and Scribe Home</a></li></ul></div></nav><nav class="book-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="kids-and-teens.html">Kids &amp; Teens</a> <span aria-hidden="true">›</span> <a href="adventure-zone.html">Adventure Zone</a> <span aria-hidden="true">›</span> <span aria-current="page">Puzzle Den</span></nav>
@@ -138,7 +138,7 @@
     </div>
 
     <footer class="page-footer">
-      <a href="adventure-zone.html">← Back to Adventure Zone</a>
+      <a class="back" href="adventure-zone.html">← Back to Adventure Zone</a>
     </footer>
   </main>
   <script>
@@ -269,7 +269,7 @@
     buildWords();
     setupTabs();
   </script>
-<footer style="text-align:center;padding:24px 16px;font-size:.82rem;"><p>For grown-ups: if tonight is hard, call or text <a href="tel:988">988</a>, or text HOME to <a href="sms:741741">741741</a>. If someone is in immediate danger, call <a href="tel:911">911</a>.</p>
+<footer style="text-align:center;padding:24px 16px;font-size:.82rem;"><p>For grown-ups: if tonight is hard, call or text <a href="tel:988">988</a>, or text HOME to <a href="sms:741741?&body=HOME">741741</a>. If someone is in immediate danger, call <a href="tel:911">911</a>.</p>
 <p>© 2026 Sigil and Scribe, LLC · J. White, creative architect, and Petra Seward, co-owner and hypnotherapy lead</p>
 <p>Love first, always.</p></footer>
 <script src="js/house-nav.js"></script>
