@@ -932,13 +932,13 @@
         <span id="cozy-label">Cozy day off</span>
       </button>
     </div>
-    <p class="how">Settings stay here so little hands do not change them by accident. Stickers are saved only on this device. No accounts, no ads, no data collected.</p>
+    <p class="how">Settings stay here so little hands do not change them by accident. Stickers stay for this visit only. No accounts, no ads, no data collected.</p>
     <nav class="grownup-links" aria-label="Grown-up links">
       <a href="kids-and-teens.html">Back to Kids and Teens, for grown-ups</a>
       <a href="muffin-teaches-nutrition.html">Nutrition school</a>
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
-      <button type="button" class="mc-btn ghost" id="sticker-clear">Clear stickers on this device</button>
+      <button type="button" class="mc-btn ghost" id="sticker-clear">Clear stickers</button>
     </nav>
     </div>
   </section>
@@ -1692,7 +1692,7 @@
   }, true);
 
 
-  // --- Gentle rewards: sparkles + a sticker book kept only on this device ---
+  // --- Gentle rewards: sparkles + a sticker book for this visit only ---
   var STICKERS = [
     { id: 'letter', emoji: '🐾', label: 'Letter Paw', x: 18, y: 62 },
     { id: 'treat', emoji: '🦴', label: 'Treat Bone', x: 34, y: 72 },
@@ -1703,15 +1703,8 @@
     { id: 'story', emoji: '⭐', label: 'Story Star', x: 42, y: 28 }
   ];
   var stickerState = { earned: {}, placed: {} };
-  try {
-    var savedStickers = JSON.parse(window.localStorage.getItem('muffinCornerStickersV1') || '{}');
-    if (savedStickers && typeof savedStickers === 'object') {
-      stickerState.earned = savedStickers.earned || {};
-      stickerState.placed = savedStickers.placed || {};
-    }
-  } catch (e) {}
   function saveStickers() {
-    try { window.localStorage.setItem('muffinCornerStickersV1', JSON.stringify(stickerState)); } catch (e) {}
+    // Stickers live only for this visit. Nothing is stored on the device.
   }
   function sparkleBurst(anchor, emoji) {
     var layer = document.querySelector('.sparkle-layer');
