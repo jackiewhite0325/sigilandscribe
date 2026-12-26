@@ -1416,3 +1416,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
   .house-nav .nav-links{background:#31241d!important;border-color:#70573e!important}
   .lang-menu summary{color:#f7ead0!important}
 }
+
+/* Shop invitation bubble: keep heading inside the card on small phones */
+.donation-panel,.shop-invitation{box-sizing:border-box;width:calc(100% - 32px);max-width:720px;margin-left:auto;margin-right:auto;overflow-wrap:break-word}
+.donation-panel{max-width:640px}
+.shop-invitation h2,#gift-shop-invitation h2{box-sizing:border-box;max-width:100%;font-size:clamp(1.45rem,6vw,2rem)!important;line-height:1.2;text-wrap:balance;overflow-wrap:break-word;white-space:normal}
+#gift-shop-invitation{box-sizing:border-box;max-width:100%;overflow-wrap:break-word}
