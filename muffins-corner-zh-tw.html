@@ -932,13 +932,13 @@
         <span id="cozy-label">舒服日關</span>
       </button>
     </div>
-    <p class="how">設置放在這裡，小手就不會不小心改掉。貼紙只存在這臺機器裡。沒有帳號，沒有廣告，不收集資料。</p>
+    <p class="how">設置放在這裡，小手就不會不小心改掉。貼紙只留在這一次。沒有帳號，沒有廣告，不收集資料。</p>
     <nav class="grownup-links" aria-label="給大人的連結">
       <a href="kids-and-teens.html">回到兒童與青少年，給大人看</a>
       <a href="muffin-teaches-nutrition-zh-tw.html">營養學校</a>
       <a href="privacy-zh-tw.html">隱私</a>
       <a href="terms-zh-tw.html">條款</a>
-      <button type="button" class="mc-btn ghost" id="sticker-clear">清掉這臺機器裡的貼紙</button>
+      <button type="button" class="mc-btn ghost" id="sticker-clear">清掉貼紙</button>
     </nav>
     </div>
   </section>
@@ -1694,7 +1694,7 @@
   }, true);
 
 
-  // --- Gentle rewards: sparkles + a sticker book kept only on this device ---
+  // --- Gentle rewards: sparkles + a sticker book for this visit only ---
   var STICKERS = [
     { id: 'letter', emoji: '🐾', label: '字母爪爪', x: 18, y: 62 },
     { id: 'treat', emoji: '🦴', label: '零食骨頭', x: 34, y: 72 },
@@ -1705,15 +1705,8 @@
     { id: 'story', emoji: '⭐', label: '故事星星', x: 42, y: 28 }
   ];
   var stickerState = { earned: {}, placed: {} };
-  try {
-    var savedStickers = JSON.parse(window.localStorage.getItem('muffinCornerStickersV1') || '{}');
-    if (savedStickers && typeof savedStickers === 'object') {
-      stickerState.earned = savedStickers.earned || {};
-      stickerState.placed = savedStickers.placed || {};
-    }
-  } catch (e) {}
   function saveStickers() {
-    try { window.localStorage.setItem('muffinCornerStickersV1', JSON.stringify(stickerState)); } catch (e) {}
+    // Stickers live only for this visit. Nothing is stored on the device.
   }
   function sparkleBurst(anchor, emoji) {
     var layer = document.querySelector('.sparkle-layer');
@@ -1797,7 +1790,7 @@
     saveStickers();
     renderStickers();
     var fb = document.getElementById('sticker-feedback');
-    if (fb) fb.textContent = '這臺機器裡的貼紙清掉了。新的貼紙在等你。';
+    if (fb) fb.textContent = '貼紙清掉了。新的貼紙在等你。';
   });
 
   // --- Grown-up gate: hold two seconds; keyboard grown-ups can press Enter ---
