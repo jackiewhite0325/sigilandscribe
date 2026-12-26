@@ -1,0 +1,21 @@
+/* Soft invitation pilot shell styles. House colors: cream, walnut, gold. */
+.ss-soft-invite{position:fixed;right:16px;bottom:16px;z-index:40;width:min(320px,calc(100vw - 32px));
+  box-sizing:border-box;background:#fffaf0;color:#3b2416;border:2px solid #b08d57;border-radius:16px;
+  padding:18px 18px 14px;box-shadow:0 8px 28px rgba(59,36,22,.28);
+  font-family:Nunito,system-ui,sans-serif;animation:ss-invite-in .35s ease-out}
+@keyframes ss-invite-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ss-soft-invite-kicker{margin:0 44px 4px 0;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#7a5a2e}
+.ss-soft-invite-title{margin:0 44px 8px 0;font-family:Fraunces,Georgia,serif;font-size:1.25rem;line-height:1.25;color:#3b2416}
+.ss-soft-invite-body{margin:0 0 12px;line-height:1.5}
+.ss-soft-invite-actions{margin:0 0 8px}
+.ss-soft-invite-link{display:inline-block;background:#5b3a1e;color:#fffaf0;text-decoration:none;
+  padding:12px 18px;border-radius:999px;font-weight:700;min-height:44px;box-sizing:border-box}
+.ss-soft-invite-link:focus-visible,.ss-soft-invite-close:focus-visible{outline:3px solid #b08d57;outline-offset:2px}
+.ss-soft-invite-note{margin:0;font-size:.9rem;color:#5f4630}
+.ss-soft-invite-close{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;border-radius:50%;
+  background:transparent;color:#3b2416;font-size:1.6rem;line-height:1;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.ss-soft-invite{animation:none}}
+@media (max-width:360px){.ss-soft-invite{right:8px;bottom:8px;width:calc(100vw - 16px)}}
+.ss-soft-invite-row{display:flex;gap:14px;align-items:flex-start}
+.ss-soft-invite-cover{width:72px;height:auto;border-radius:6px;box-shadow:0 3px 10px rgba(59,36,22,.3)}
+.ss-soft-invite-row .ss-soft-invite-title{margin-right:28px}
