@@ -21,7 +21,7 @@
 <meta property="og:url" content="https://sigilandscribe.net/muffins-corner.html">
 <meta property="og:image" content="https://sigilandscribe.net/images/muffin-corner/muffin-hero.webp">
 <link rel="stylesheet" href="book.css?v=2">
-<link rel="stylesheet" href="house.css?v=14"><style>
+<link rel="stylesheet" href="house.css?v=16"><style>
   :root {
     --mc-cream: #FFF9F0;
     --mc-paper: #FFFDF8;
@@ -170,6 +170,7 @@
     margin: 0 0 12px;
   }
   .world {
+    position: relative;
     border: 2px solid #e4dcc9;
     border-radius: 20px;
     overflow: hidden;
@@ -183,7 +184,7 @@
   }
   .world-scene {
     position: relative;
-    min-width: 640px;
+    min-width: 760px;
   }
   .world-img {
     display: block;
@@ -718,9 +719,9 @@
 
   .skip-link { position: absolute; left: 12px; top: -70px; z-index: 300; background: var(--mc-ink); color: var(--mc-cream); padding: 10px 18px; border-radius: 12px; font-weight: 700; text-decoration: none; transition: top 0.2s ease; }
   .skip-link:focus { top: 12px; }
-  .world-scroll { position: relative; }
-  .map-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--mc-amber-deep); background: var(--mc-cream); color: var(--mc-ink); font-size: 1.6rem; line-height: 1; cursor: pointer; }
+  .map-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--mc-amber-deep); background: var(--mc-cream); color: var(--mc-ink); font-size: 1.6rem; line-height: 1; cursor: pointer; }
   .map-prev { left: 6px; } .map-next { right: 6px; }
+  .map-arrow.at-end { opacity: 0.35; }
   body.soft main.corner { filter: saturate(0.72) contrast(0.94); }
 
   #caption-bar { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 250; background: rgba(58,46,36,0.94); color: #FFF9F0; padding: 12px 18px; border-radius: 14px; font-size: 1.15rem; font-weight: 700; text-align: center; display: none; }
@@ -784,7 +785,7 @@
   .corner { padding-top: 14px; }
   .hero { padding: 16px 16px 18px; margin-bottom: 18px; }
   .hero-photo { width: min(190px, 48vw); }
-  .world-scene { min-width: 680px; }
+  .world-scene { min-width: 760px; }
   .place-btn { min-width: 88px; min-height: 88px; }
   .place-btn img { width: 62px; height: 62px; }
   .room { padding-top: 10px; }
@@ -949,38 +950,38 @@
     <div class="world-scroll">
       <div class="world-scene">
         <img class="world-img" src="images/muffin-corner/muffin-world.webp" alt="El patio soleado de Muffin: un jardín de letras, un puesto de golosinas, un prado para moverse, un porche acogedor, una pequeña clínica veterinaria y un rincón de cuentos bajo un árbol grande.">
-        <button type="button" class="place-btn" style="left:7%;top:60%" data-station="letters" aria-label="Visita el Jardín de Letras">
+        <button type="button" class="place-btn" style="left:6%;top:60%" data-station="letters" aria-label="Visita el Jardín de Letras">
           <img src="images/muffin-corner/door-letters.webp" alt="Puerta al Jardín de Letras, donde Muffin ayuda a los pequeños a aprender las letras" loading="lazy">
           <span>Letras</span>
         </button>
-        <button type="button" class="place-btn" style="left:24%;top:58%" data-station="numbers" aria-label="Visita el Puesto de Golosinas">
+        <button type="button" class="place-btn" style="left:19%;top:58%" data-station="numbers" aria-label="Visita el Puesto de Golosinas">
           <img src="images/muffin-corner/door-treats.webp" alt="Puerta a las Golosinas, donde Muffin ayuda a los pequeños a practicar el conteo" loading="lazy">
           <span>Golosinas</span>
         </button>
-        <button type="button" class="place-btn" style="left:47%;top:62%" data-station="wiggles" aria-label="Visita el Prado de Movimientos">
+        <button type="button" class="place-btn" style="left:33%;top:62%" data-station="wiggles" aria-label="Visita el Prado de Movimientos">
           <img src="images/muffin-corner/door-wiggles.webp" alt="Puerta a los Movimientos, donde Muffin guía pausas de movimiento y baile" loading="lazy">
           <span>Movimientos</span>
         </button>
-        <button type="button" class="place-btn" style="left:67%;top:58%" data-station="feelings" aria-label="Visita el Porche de los Sentimientos">
+        <button type="button" class="place-btn" style="left:47%;top:58%" data-station="feelings" aria-label="Visita el Porche de los Sentimientos">
           <img src="images/muffin-corner/door-feelings.webp" alt="Puerta a los Sentimientos, donde Muffin ayuda a los pequeños a nombrar sus emociones" loading="lazy">
           <span>Sentimientos</span>
         </button>
-        <button type="button" class="place-btn" style="left:80%;top:58%" data-station="pretend" aria-label="Visita la Clínica Veterinaria">
+        <button type="button" class="place-btn" style="left:61%;top:58%" data-station="pretend" aria-label="Visita la Clínica Veterinaria">
           <img src="images/muffin-corner/door-vet.webp" alt="Puerta a la Veterinaria, donde Muffin enseña a los pequeños sobre la salud y los chequeos" loading="lazy">
           <span>Clínica veterinaria</span>
         </button>
-        <button type="button" class="place-btn" style="left:93%;top:60%" data-station="story" aria-label="Visita el Rincón de Cuentos">
+        <button type="button" class="place-btn" style="left:76%;top:60%" data-station="story" aria-label="Visita el Rincón de Cuentos">
           <img src="images/muffin-corner/door-story.webp" alt="Puerta a los Cuentos, donde Muffin comparte historias suaves" loading="lazy">
           <span>Cuento</span>
         </button>
-        <button type="button" class="place-btn" style="left:106%;top:60%" data-station="movies" aria-label="Visita las Películas de Muffin">
+        <button type="button" class="place-btn" style="left:91%;top:60%" data-station="movies" aria-label="Visita las Películas de Muffin">
           <img src="images/muffin-corner/door-movies.webp" alt="Puerta a las Películas, donde Muffin muestra películas cortas con narración" loading="lazy">
           <span>Películas</span>
         </button>
       </div>
-      <button type="button" class="map-arrow map-prev" id="map-prev" aria-label="Mirar a la izquierda en el mapa">‹</button>
-      <button type="button" class="map-arrow map-next" id="map-next" aria-label="Mirar a la derecha en el mapa">›</button>
     </div>
+    <button type="button" class="map-arrow map-prev" id="map-prev" aria-label="Mirar a la izquierda en el mapa">‹</button>
+    <button type="button" class="map-arrow map-next" id="map-next" aria-label="Mirar a la derecha en el mapa">›</button>
     <div class="world-foot">
       <span class="world-hint">Desliza para mirar alrededor y luego toca un lugar.</span>
       <button type="button" class="mc-btn ghost" id="world-hello">👋 Saluda a Muffin</button>
@@ -1273,7 +1274,7 @@
 <div id="caption-bar" aria-hidden="true"></div>
 </main>
 
-<footer class="house-footer book-house-footer"><div class="footer-inner"><div class="footer-grid"><div class="footer-col"><h3>Lectores jóvenes</h3><ul><li><a href="kids-and-teens.html">Puertas por edad</a></li><li><a href="muffins-corner-es.html">Edades de 3 a 7 años</a></li><li><a href="adventure-zone.html">Edades de 7 a 12 años</a></li><li><a href="off-leash.html">Edades de 13 a 17 años</a></li></ul></div><div class="footer-col"><h3>Adultos</h3><ul><li><a href="privacy-es.html">Privacidad</a></li></ul></div></div><div class="footer-crisis"><strong>Si esta noche es difícil:</strong> llama o manda un mensaje al <a href="tel:988">988</a> en EE. UU., manda HOME al <a href="sms:741741">741741</a>, o llama al <a href="tel:911">911</a> si hay peligro inmediato.</div><div class="footer-bottom"><span>© 2026 Sigil and Scribe, LLC · J. White, arquitecta creativa, y Petra Seward, copropietaria y líder de hipnoterapia</span><span>El amor primero, siempre.</span></div></div></footer>
+<footer class="house-footer book-house-footer"><div class="footer-inner"><div class="footer-grid"><div class="footer-col"><h3>Lectores jóvenes</h3><ul><li><a href="kids-and-teens.html">Puertas por edad</a></li><li><a href="muffins-corner-es.html">Edades de 3 a 7 años</a></li><li><a href="adventure-zone.html">Edades de 7 a 12 años</a></li><li><a href="off-leash.html">Edades de 13 a 17 años</a></li></ul></div><div class="footer-col"><h3>Adultos</h3><ul><li><a href="privacy-es.html">Privacidad</a></li></ul></div></div><div class="footer-crisis"><strong>Si esta noche es difícil:</strong> llama o manda un mensaje al <a href="tel:988">988</a> en EE. UU., manda HOME al <a href="sms:741741?&body=HOME">741741</a>, o llama al <a href="tel:911">911</a> si hay peligro inmediato.</div><div class="footer-bottom"><span>© 2026 Sigil and Scribe, LLC · J. White, arquitecta creativa, y Petra Seward, copropietaria y líder de hipnoterapia</span><span>El amor primero, siempre.</span></div></div></footer>
 
 <script>
 (function () {
@@ -1668,7 +1669,7 @@
   document.addEventListener('pointerdown', function (e) {
     var btn = e.target && e.target.closest ? e.target.closest('button') : null;
     if (!btn) return;
-    if (btn.closest('.water-break,.energy-game,.body-game') || btn.id === 'grownup-gate') return; // game + gate buttons handle their own press
+    if (btn.closest('.water-break,.energy-game,.body-game') || btn.id === 'grownup-gate' || btn.id === 'map-prev' || btn.id === 'map-next') return; // game + gate buttons handle their own press
     holdFired = false; holdBtn = btn;
     holdTimer = setTimeout(function () {
       holdFired = true;
@@ -1686,6 +1687,7 @@
   document.addEventListener('click', function (e) {
     var btn = e.target && e.target.closest ? e.target.closest('button') : null;
     if (!btn || btn.id === 'grownup-gate') return;
+    if (btn.id === 'map-prev' || btn.id === 'map-next') { holdFired = false; return; } // arrows: every press pans
     if (holdFired) { holdFired = false; e.stopPropagation(); e.preventDefault(); return; }
     var now = Date.now();
     var last = parseInt(btn.getAttribute('data-last-tap') || '0', 10);
@@ -1856,14 +1858,25 @@
   var worldScrollEl = document.querySelector('.world-scroll');
   var mapPrev = document.getElementById('map-prev');
   var mapNext = document.getElementById('map-next');
+  function updateMapArrows() {
+    if (!worldScrollEl) return;
+    var maxLeft = worldScrollEl.scrollWidth - worldScrollEl.clientWidth;
+    if (mapPrev) mapPrev.classList.toggle('at-end', worldScrollEl.scrollLeft <= 1);
+    if (mapNext) mapNext.classList.toggle('at-end', worldScrollEl.scrollLeft >= maxLeft - 1);
+  }
   function mapNudge(dir) {
     if (!worldScrollEl) return;
+    var amount = Math.round(worldScrollEl.clientWidth * 0.7);
     var smooth = !document.body.classList.contains('calm');
-    if (worldScrollEl.scrollBy) worldScrollEl.scrollBy({ left: dir * 260, behavior: smooth ? 'smooth' : 'auto' });
-    else worldScrollEl.scrollLeft += dir * 260;
+    if (worldScrollEl.scrollBy) worldScrollEl.scrollBy({ left: dir * amount, behavior: smooth ? 'smooth' : 'auto' });
+    else worldScrollEl.scrollLeft += dir * amount;
+    setTimeout(updateMapArrows, smooth ? 450 : 0);
   }
   if (mapPrev) mapPrev.addEventListener('click', function () { mapNudge(-1); });
   if (mapNext) mapNext.addEventListener('click', function () { mapNudge(1); });
+  if (worldScrollEl) worldScrollEl.addEventListener('scroll', updateMapArrows, { passive: true });
+  window.addEventListener('resize', updateMapArrows);
+  updateMapArrows();
 
   // --- Soft colors toggle ---
   var softToggle = document.getElementById('soft-toggle');
@@ -2078,6 +2091,8 @@
   var roomsBox = document.getElementById('rooms');
   var openRoomEl = null;
   var lastMarker = null;
+  var savedWindowScrollY = null;
+  var savedMapScrollLeft = null;
   var ROOM_GOODBYE = 'images/muffin-corner/audio/room-goodbye.mp3';
 
   // Move each station section into its room. Without JS the stations
@@ -2093,13 +2108,17 @@
     var room = roomsBox.querySelector('.room[data-place="' + place + '"]');
     if (!room) return;
     lastMarker = marker || null;
+    if (!openRoomEl) {
+      savedWindowScrollY = window.scrollY || window.pageYOffset || 0;
+      savedMapScrollLeft = worldScrollEl ? worldScrollEl.scrollLeft : null;
+    }
     if (openRoomEl && openRoomEl !== room) closeRoom(true);
     openRoomEl = room;
     room.hidden = false;
     requestAnimationFrame(function () { room.classList.add('is-open'); });
     document.body.classList.add('is-room-open');
     var back = room.querySelector('[data-close-room]');
-    if (back) back.focus();
+    if (back) back.focus({ preventScroll: true });
     var firstPlay = room.querySelector('[data-room-play] button:not([hidden]), [data-room-play] .tap-photo');
     if (firstPlay) {
       firstPlay.classList.remove('tap-first');
@@ -2117,7 +2136,19 @@
     openRoomEl = null;
     document.body.classList.remove('is-room-open');
     setTimeout(function () { room.hidden = true; }, 230);
-    if (!silent && lastMarker) lastMarker.focus();
+    if (!silent) {
+      var restoreY = savedWindowScrollY;
+      var restoreMapLeft = savedMapScrollLeft;
+      savedWindowScrollY = null;
+      savedMapScrollLeft = null;
+      var restoreScroll = function () {
+        if (worldScrollEl && restoreMapLeft !== null) worldScrollEl.scrollLeft = restoreMapLeft;
+        if (restoreY !== null) window.scrollTo(0, restoreY);
+      };
+      restoreScroll();
+      if (lastMarker) lastMarker.focus({ preventScroll: true });
+      requestAnimationFrame(restoreScroll);
+    }
     if (!silent) playAudio(ROOM_GOODBYE);
   }
   document.querySelectorAll('.place-btn').forEach(function (btn) {
