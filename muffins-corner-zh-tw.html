@@ -21,7 +21,7 @@
 <meta property="og:url" content="https://sigilandscribe.net/muffins-corner.html">
 <meta property="og:image" content="https://sigilandscribe.net/images/muffin-corner/muffin-hero.webp"><meta property="og:type" content="website"><meta property="og:site_name" content="Sigil and Scribe"><meta name="twitter:title" content="Muffin 的小角落，3 至 7 歲免費遊戲和故事 | Sigil and Scribe"><meta name="twitter:description" content="Muffin 的小角落是為 3 至 7 歲小朋友準備的免費遊戲學習室，有遊戲、故事、拼圖、歌曲和塗色，裡面沒有帳號、沒有表格、也沒有購物。"><meta name="twitter:image" content="https://sigilandscribe.net/images/muffin-corner/muffin-hero.webp">
 <link rel="stylesheet" href="book.css?v=2">
-<link rel="stylesheet" href="house.css?v=14"><style>
+<link rel="stylesheet" href="house.css?v=16"><style>
   :root {
     --mc-cream: #FFF9F0;
     --mc-paper: #FFFDF8;
@@ -170,6 +170,7 @@
     margin: 0 0 12px;
   }
   .world {
+    position: relative;
     border: 2px solid #e4dcc9;
     border-radius: 20px;
     overflow: hidden;
@@ -183,7 +184,7 @@
   }
   .world-scene {
     position: relative;
-    min-width: 640px;
+    min-width: 760px;
   }
   .world-img {
     display: block;
@@ -718,9 +719,9 @@
 
   .skip-link { position: absolute; left: 12px; top: -70px; z-index: 300; background: var(--mc-ink); color: var(--mc-cream); padding: 10px 18px; border-radius: 12px; font-weight: 700; text-decoration: none; transition: top 0.2s ease; }
   .skip-link:focus { top: 12px; }
-  .world-scroll { position: relative; }
-  .map-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--mc-amber-deep); background: var(--mc-cream); color: var(--mc-ink); font-size: 1.6rem; line-height: 1; cursor: pointer; }
+  .map-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--mc-amber-deep); background: var(--mc-cream); color: var(--mc-ink); font-size: 1.6rem; line-height: 1; cursor: pointer; }
   .map-prev { left: 6px; } .map-next { right: 6px; }
+  .map-arrow.at-end { opacity: 0.35; }
   body.soft main.corner { filter: saturate(0.72) contrast(0.94); }
 
   #caption-bar { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 250; background: rgba(58,46,36,0.94); color: #FFF9F0; padding: 12px 18px; border-radius: 14px; font-size: 1.15rem; font-weight: 700; text-align: center; display: none; }
@@ -784,7 +785,7 @@
   .corner { padding-top: 14px; }
   .hero { padding: 16px 16px 18px; margin-bottom: 18px; }
   .hero-photo { width: min(190px, 48vw); }
-  .world-scene { min-width: 680px; }
+  .world-scene { min-width: 760px; }
   .place-btn { min-width: 88px; min-height: 88px; }
   .place-btn img { width: 62px; height: 62px; }
   .room { padding-top: 10px; }
@@ -949,38 +950,38 @@
     <div class="world-scroll">
       <div class="world-scene">
         <img class="world-img" src="images/muffin-corner/muffin-world.webp" alt="Muffin 陽光滿滿的後院世界：字母花園、零食攤、扭扭草地、舒服的門廊、小小的動物診所，還有大樹下的故事小角落。">
-        <button type="button" class="place-btn" style="left:7%;top:60%" data-station="letters" aria-label="去字母花園">
+        <button type="button" class="place-btn" style="left:6%;top:60%" data-station="letters" aria-label="去字母花園">
           <img src="images/muffin-corner/door-letters.webp" alt="去字母花園的門，Muffin 在那裡陪小朋友學字母" loading="lazy">
           <span>字母</span>
         </button>
-        <button type="button" class="place-btn" style="left:24%;top:58%" data-station="numbers" aria-label="去零食攤">
+        <button type="button" class="place-btn" style="left:19%;top:58%" data-station="numbers" aria-label="去零食攤">
           <img src="images/muffin-corner/door-treats.webp" alt="去零食的門，Muffin 在那裡陪小朋友練習數數" loading="lazy">
           <span>零食</span>
         </button>
-        <button type="button" class="place-btn" style="left:47%;top:62%" data-station="wiggles" aria-label="去扭扭草地">
+        <button type="button" class="place-btn" style="left:33%;top:62%" data-station="wiggles" aria-label="去扭扭草地">
           <img src="images/muffin-corner/door-wiggles.webp" alt="去扭扭的門，Muffin 在那裡帶大家活動和跳舞休息" loading="lazy">
           <span>扭扭</span>
         </button>
-        <button type="button" class="place-btn" style="left:67%;top:58%" data-station="feelings" aria-label="去心情門廊">
+        <button type="button" class="place-btn" style="left:47%;top:58%" data-station="feelings" aria-label="去心情門廊">
           <img src="images/muffin-corner/door-feelings.webp" alt="去心情的門，Muffin 在那裡陪小朋友說出自己的感受" loading="lazy">
           <span>心情</span>
         </button>
-        <button type="button" class="place-btn" style="left:80%;top:58%" data-station="pretend" aria-label="去動物診所">
+        <button type="button" class="place-btn" style="left:61%;top:58%" data-station="pretend" aria-label="去動物診所">
           <img src="images/muffin-corner/door-vet.webp" alt="去動物醫生的門，Muffin 在那裡教小朋友健康和檢查身體" loading="lazy">
           <span>動物診所</span>
         </button>
-        <button type="button" class="place-btn" style="left:93%;top:60%" data-station="story" aria-label="去故事小角落">
+        <button type="button" class="place-btn" style="left:76%;top:60%" data-station="story" aria-label="去故事小角落">
           <img src="images/muffin-corner/door-story.webp" alt="去故事的門，Muffin 在那裡講溫柔的故事" loading="lazy">
           <span>故事</span>
         </button>
-        <button type="button" class="place-btn" style="left:106%;top:60%" data-station="movies" aria-label="去 Muffin 的電影">
+        <button type="button" class="place-btn" style="left:91%;top:60%" data-station="movies" aria-label="去 Muffin 的電影">
           <img src="images/muffin-corner/door-movies.webp" alt="去電影的門，Muffin 在那裡放有旁白的短片" loading="lazy">
           <span>電影</span>
         </button>
       </div>
-      <button type="button" class="map-arrow map-prev" id="map-prev" aria-label="在地圖上往左看">‹</button>
-      <button type="button" class="map-arrow map-next" id="map-next" aria-label="在地圖上往右看">›</button>
     </div>
+    <button type="button" class="map-arrow map-prev" id="map-prev" aria-label="在地圖上往左看">‹</button>
+    <button type="button" class="map-arrow map-next" id="map-next" aria-label="在地圖上往右看">›</button>
     <div class="world-foot">
       <span class="world-hint">滑一滑看看四周，再點一個地方。</span>
       <button type="button" class="mc-btn ghost" id="world-hello">👋 跟 Muffin 打招呼</button>
@@ -1273,7 +1274,7 @@
 <div id="caption-bar" aria-hidden="true"></div>
 </main>
 
-<footer class="house-footer book-house-footer"><div class="footer-inner"><div class="footer-grid"><div class="footer-col"><h3>小讀者</h3><ul><li><a href="kids-and-teens.html">年齡門</a></li><li><a href="muffins-corner-zh-tw.html">3 至 7 歲</a></li><li><a href="adventure-zone.html">7 至 12 歲</a></li><li><a href="off-leash.html">13 至 17 歲</a></li></ul></div><div class="footer-col"><h3>大人</h3><ul><li><a href="privacy-zh-tw.html">隱私</a></li></ul></div></div><div class="footer-crisis"><strong>如果今晚很難熬：</strong> 請打電話或發簡訊到 <a href="tel:988">988</a> 在美國，發 HOME 到 <a href="sms:741741">741741</a>，或者打 <a href="tel:911">911</a> 如果有馬上發生的危險。</div><div class="footer-bottom"><span>© 2026 Sigil and Scribe, LLC · J. White，創意建築師，和 Petra Seward，共同所有者與催眠療法負責人</span><span>愛，永遠排第一。</span></div></div></footer>
+<footer class="house-footer book-house-footer"><div class="footer-inner"><div class="footer-grid"><div class="footer-col"><h3>小讀者</h3><ul><li><a href="kids-and-teens.html">年齡門</a></li><li><a href="muffins-corner-zh-tw.html">3 至 7 歲</a></li><li><a href="adventure-zone.html">7 至 12 歲</a></li><li><a href="off-leash.html">13 至 17 歲</a></li></ul></div><div class="footer-col"><h3>大人</h3><ul><li><a href="privacy-zh-tw.html">隱私</a></li></ul></div></div><div class="footer-crisis"><strong>如果今晚很難熬：</strong> 請打電話或發簡訊到 <a href="tel:988">988</a> 在美國，發 HOME 到 <a href="sms:741741?&body=HOME">741741</a>，或者打 <a href="tel:911">911</a> 如果有馬上發生的危險。</div><div class="footer-bottom"><span>© 2026 Sigil and Scribe, LLC · J. White，創意建築師，和 Petra Seward，共同所有者與催眠療法負責人</span><span>愛，永遠排第一。</span></div></div></footer>
 
 <script>
 (function () {
@@ -1668,7 +1669,7 @@
   document.addEventListener('pointerdown', function (e) {
     var btn = e.target && e.target.closest ? e.target.closest('button') : null;
     if (!btn) return;
-    if (btn.closest('.water-break,.energy-game,.body-game') || btn.id === 'grownup-gate') return; // game + gate buttons handle their own press
+    if (btn.closest('.water-break,.energy-game,.body-game') || btn.id === 'grownup-gate' || btn.id === 'map-prev' || btn.id === 'map-next') return; // game + gate buttons handle their own press
     holdFired = false; holdBtn = btn;
     holdTimer = setTimeout(function () {
       holdFired = true;
@@ -1686,6 +1687,7 @@
   document.addEventListener('click', function (e) {
     var btn = e.target && e.target.closest ? e.target.closest('button') : null;
     if (!btn || btn.id === 'grownup-gate') return;
+    if (btn.id === 'map-prev' || btn.id === 'map-next') { holdFired = false; return; } // arrows: every press pans
     if (holdFired) { holdFired = false; e.stopPropagation(); e.preventDefault(); return; }
     var now = Date.now();
     var last = parseInt(btn.getAttribute('data-last-tap') || '0', 10);
@@ -1856,14 +1858,25 @@
   var worldScrollEl = document.querySelector('.world-scroll');
   var mapPrev = document.getElementById('map-prev');
   var mapNext = document.getElementById('map-next');
+  function updateMapArrows() {
+    if (!worldScrollEl) return;
+    var maxLeft = worldScrollEl.scrollWidth - worldScrollEl.clientWidth;
+    if (mapPrev) mapPrev.classList.toggle('at-end', worldScrollEl.scrollLeft <= 1);
+    if (mapNext) mapNext.classList.toggle('at-end', worldScrollEl.scrollLeft >= maxLeft - 1);
+  }
   function mapNudge(dir) {
     if (!worldScrollEl) return;
+    var amount = Math.round(worldScrollEl.clientWidth * 0.7);
     var smooth = !document.body.classList.contains('calm');
-    if (worldScrollEl.scrollBy) worldScrollEl.scrollBy({ left: dir * 260, behavior: smooth ? 'smooth' : 'auto' });
-    else worldScrollEl.scrollLeft += dir * 260;
+    if (worldScrollEl.scrollBy) worldScrollEl.scrollBy({ left: dir * amount, behavior: smooth ? 'smooth' : 'auto' });
+    else worldScrollEl.scrollLeft += dir * amount;
+    setTimeout(updateMapArrows, smooth ? 450 : 0);
   }
   if (mapPrev) mapPrev.addEventListener('click', function () { mapNudge(-1); });
   if (mapNext) mapNext.addEventListener('click', function () { mapNudge(1); });
+  if (worldScrollEl) worldScrollEl.addEventListener('scroll', updateMapArrows, { passive: true });
+  window.addEventListener('resize', updateMapArrows);
+  updateMapArrows();
 
   // --- Soft colors toggle ---
   var softToggle = document.getElementById('soft-toggle');
@@ -2078,6 +2091,8 @@
   var roomsBox = document.getElementById('rooms');
   var openRoomEl = null;
   var lastMarker = null;
+  var savedWindowScrollY = null;
+  var savedMapScrollLeft = null;
   var ROOM_GOODBYE = 'images/muffin-corner/audio/room-goodbye.mp3';
 
   // Move each station section into its room. Without JS the stations
@@ -2093,13 +2108,17 @@
     var room = roomsBox.querySelector('.room[data-place="' + place + '"]');
     if (!room) return;
     lastMarker = marker || null;
+    if (!openRoomEl) {
+      savedWindowScrollY = window.scrollY || window.pageYOffset || 0;
+      savedMapScrollLeft = worldScrollEl ? worldScrollEl.scrollLeft : null;
+    }
     if (openRoomEl && openRoomEl !== room) closeRoom(true);
     openRoomEl = room;
     room.hidden = false;
     requestAnimationFrame(function () { room.classList.add('is-open'); });
     document.body.classList.add('is-room-open');
     var back = room.querySelector('[data-close-room]');
-    if (back) back.focus();
+    if (back) back.focus({ preventScroll: true });
     var firstPlay = room.querySelector('[data-room-play] button:not([hidden]), [data-room-play] .tap-photo');
     if (firstPlay) {
       firstPlay.classList.remove('tap-first');
@@ -2117,7 +2136,19 @@
     openRoomEl = null;
     document.body.classList.remove('is-room-open');
     setTimeout(function () { room.hidden = true; }, 230);
-    if (!silent && lastMarker) lastMarker.focus();
+    if (!silent) {
+      var restoreY = savedWindowScrollY;
+      var restoreMapLeft = savedMapScrollLeft;
+      savedWindowScrollY = null;
+      savedMapScrollLeft = null;
+      var restoreScroll = function () {
+        if (worldScrollEl && restoreMapLeft !== null) worldScrollEl.scrollLeft = restoreMapLeft;
+        if (restoreY !== null) window.scrollTo(0, restoreY);
+      };
+      restoreScroll();
+      if (lastMarker) lastMarker.focus({ preventScroll: true });
+      requestAnimationFrame(restoreScroll);
+    }
     if (!silent) playAudio(ROOM_GOODBYE);
   }
   document.querySelectorAll('.place-btn').forEach(function (btn) {
