@@ -23,7 +23,7 @@
     a { color:inherit; }
     a:focus-visible { outline:4px solid var(--gold); outline-offset:4px; }
     .page { width:min(1120px,calc(100% - 32px)); margin:0 auto; }
-    .back { display:inline-flex; align-items:center; gap:10px; min-height:52px; margin:22px 0 18px; padding:10px 17px; border:2px solid var(--line); border-radius:999px; background:var(--card); color:var(--muted); font-weight:800; text-decoration:none; box-shadow:0 4px 0 var(--line); }
+    .back { display:inline-flex; align-items:center; gap:10px; min-height:52px; margin:22px 0 18px; padding:10px 17px; border:2px solid var(--gold-deep,#8f5b16); border-radius:999px; background:var(--card); color:var(--ink); font-weight:800; text-decoration:none; box-shadow:0 4px 0 var(--gold-deep,#8f5b16); }
     .back:hover { border-color:var(--gold); }
     .back svg { width:20px; height:20px; }
     .hero { display:grid; grid-template-columns:1.05fr .95fr; align-items:center; overflow:hidden; min-height:480px; border:2px solid var(--line); border-radius:34px 12px 34px 12px; background:var(--card); box-shadow:0 16px 42px var(--shadow); }
@@ -74,15 +74,21 @@
     .cards-eight .card:nth-child(7) { grid-column:2/span 2; }
     .cards-eight .card:nth-child(8) { grid-column:4/span 2; }
     .rest a { font-weight:800; color:var(--gold-deep); text-underline-offset:4px; white-space:nowrap; }
+    .safety-line { margin:0 0 18px; font-weight:800; color:var(--ink); }
+    .safety-line a { display:inline-flex; align-items:center; min-height:48px; padding:6px 10px; color:var(--gold-deep); text-underline-offset:4px; }
+    .safety-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:18px; }
+    .safety-actions a { display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:10px 18px; border:2px solid var(--gold-deep,#8f5b16); border-radius:999px; background:var(--card); color:var(--ink); font-weight:800; text-decoration:none; white-space:normal; box-shadow:0 4px 0 var(--gold-deep,#8f5b16); }
+    .safety-actions a:hover { transform:translateY(-2px); }
     @media (max-width:840px) { .cards-eight .card:nth-child(5),.cards-eight .card:nth-child(7),.cards-eight .card:nth-child(8) { grid-column:auto; max-width:none; width:auto; justify-self:auto; } }
     @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .card,.go svg { transition:none; } }
   .skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}.skip-link:focus{position:static;width:auto;height:auto;padding:8px 14px;background:#38220f;color:#fff8e8}</style>
-<link rel="stylesheet" href="house.css?v=14">
+<link rel="stylesheet" href="house.css?v=16">
 </head>
 <body><a class="skip-link" href="#main">Skip to main content</a>
 <nav class="house-nav book-house-nav" aria-label="Primary"><div class="nav-inner"><a class="brand" href="index.html">Sigil <span>&amp;</span> Scribe</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button><ul class="nav-links" id="primary-nav"><li><a href="adventure-zone.html" aria-current="page">Adventure Zone</a></li><li><a href="kids-and-teens.html">Age Doors</a></li><li><a href="index.html">Sigil and Scribe Home</a></li></ul></div></nav><nav class="book-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="kids-and-teens.html">Kids &amp; Teens</a> <span aria-hidden="true">›</span> <span aria-current="page">Muffin&#x27;s Adventure Zone</span></nav>
   <main id="main" class="page">
-    <a class="back" href="puzzle-den.html" aria-label="Back to Puzzle Den"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to Puzzle Den</a>
+    <a class="back" href="kids-and-teens.html" aria-label="Back to Kids and Teens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to Kids and Teens</a>
+    <p class="safety-line">Feeling scared or unsafe? Tell a grown-up you trust, or <a href="#safety">tap here for help numbers</a>.</p>
     <section class="hero" aria-labelledby="page-title">
       <div class="hero-copy"><span class="age">For ages 7 to 12</span><h1 id="page-title">Muffin's Adventure Zone</h1><p class="intro">Welcome to Muffin's Adventure Zone, a free room for children ages 7 to 12. You can follow a quest, solve a puzzle, make a comic, read a story, or take a quiet rest break. Everything here is free, and you do not need an account to play.</p></div>
       <div class="hero-art"><img src="images/adventure-zone-hero.jpg" alt="Watercolor illustration of Muffin resting in a sunny garden while a friend watches a butterfly"></div>
@@ -161,11 +167,17 @@
         <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42S8 31 8 18a9 9 0 0 1 16-6 9 9 0 0 1 16 6c0 13-16 24-16 24Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
         <div>
           <h2 id="help-title">If something feels scary or wrong</h2>
-          <p>Tell a grown-up you trust. You can also <a href="tel:988">call</a> or <a href="sms:988">text</a> 988, any time, day or night. It is free, and the people there are kind. You can also text HOME to <a href="sms:741741">741741</a> to reach the Crisis Text Line. If a person is hurt or in danger, call <a href="tel:911">911</a>.</p>
+          <p>Tell a grown-up you trust. You can also call or text 988, any time, day or night. It is free, and the people there are kind. You can also text HOME to 741741 to reach the Crisis Text Line. If a person is hurt or in danger, call 911.</p>
+          <div class="safety-actions">
+            <a href="tel:988">Call 988</a>
+            <a href="sms:988">Text 988</a>
+            <a href="sms:741741?&amp;body=HOME">Text HOME to 741741</a>
+            <a href="tel:911">Call 911</a>
+          </div>
         </div>
       </section>
   </main>
-  <footer class="page"><a href="puzzle-den.html">Back to Puzzle Den</a><p style="font-size:.82rem;margin:14px 0 0;">© 2026 Sigil and Scribe, LLC · J. White, creative architect, and Petra Seward, co-owner and hypnotherapy lead</p></footer>
+  <footer class="page"><a class="back" href="kids-and-teens.html">Back to Kids and Teens</a><p style="font-size:.82rem;margin:14px 0 0;">© 2026 Sigil and Scribe, LLC · J. White, creative architect, and Petra Seward, co-owner and hypnotherapy lead</p></footer>
 <script src="js/house-nav.js"></script>
 </body>
 </html>
