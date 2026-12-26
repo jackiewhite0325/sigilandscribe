@@ -103,10 +103,10 @@
     }
     @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; } }
     @media print { .quest-tabs,.controls,.visit-note { display:none; } .quest-panel { display:block!important; break-after:page; margin-bottom:30px; } .quest-shell { box-shadow:none; } .celebration,.toast { display:none!important; } }
-      .back { display:inline-flex; align-items:center; gap:10px; min-height:52px; margin:22px 0 18px; padding:10px 17px; border:2px solid var(--line); border-radius:999px; background:var(--card,#fff); color:var(--muted); font-weight:800; text-decoration:none; box-shadow:0 4px 0 var(--line); }
+      .back { display:inline-flex; align-items:center; gap:10px; min-height:52px; margin:22px 0 18px; padding:10px 17px; border:2px solid var(--gold-deep,#8f5b16); border-radius:999px; background:var(--card,#fff); color:var(--ink); font-weight:800; text-decoration:none; box-shadow:0 4px 0 var(--gold-deep,#8f5b16); }
     .back:hover { transform:translateY(-2px); }
   .skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}.skip-link:focus{position:static;width:auto;height:auto;padding:8px 14px;background:#38220f;color:#fff8e8}</style>
-<link rel="stylesheet" href="house.css?v=14">
+<link rel="stylesheet" href="house.css?v=16">
 </head>
 <body><a class="skip-link" href="#main">Skip to main content</a>
 <nav class="house-nav book-house-nav" aria-label="Primary"><div class="nav-inner"><a class="brand" href="index.html">Sigil <span>&amp;</span> Scribe</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button><ul class="nav-links" id="primary-nav"><li><a href="adventure-zone.html">Adventure Zone</a></li><li><a href="kids-and-teens.html">Age Doors</a></li><li><a href="index.html">Sigil and Scribe Home</a></li></ul></div></nav><nav class="book-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="kids-and-teens.html">Kids &amp; Teens</a> <span aria-hidden="true">›</span> <a href="adventure-zone.html">Adventure Zone</a> <span aria-hidden="true">›</span> <span aria-current="page">Quest Board</span></nav>
@@ -211,7 +211,7 @@
     document.getElementById('close-celebration').addEventListener('click',closeCelebration);document.getElementById('celebration').addEventListener('click',function(e){if(e.target.id==='celebration')closeCelebration();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('celebration').classList.contains('show'))closeCelebration();});
     render();
   </script>
-<footer style="text-align:center;padding:24px 16px;font-size:.82rem;"><p>For grown-ups: if tonight is hard, call or text <a href="tel:988">988</a>, or text HOME to <a href="sms:741741">741741</a>. If someone is in immediate danger, call <a href="tel:911">911</a>.</p>
+<footer style="text-align:center;padding:24px 16px;font-size:.82rem;"><p>For grown-ups: if tonight is hard, call or text <a href="tel:988">988</a>, or text HOME to <a href="sms:741741?&body=HOME">741741</a>. If someone is in immediate danger, call <a href="tel:911">911</a>.</p>
 <p>© 2026 Sigil and Scribe, LLC · J. White, creative architect, and Petra Seward, co-owner and hypnotherapy lead</p>
 <p>Love first, always.</p></footer>
 <script src="js/house-nav.js"></script>
