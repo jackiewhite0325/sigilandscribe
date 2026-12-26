@@ -74,9 +74,9 @@ footer a{color:var(--walnut)}
 @media (prefers-reduced-motion:reduce){.dare-card,.chip{transition:none}.pull,.marquee .track,.hero::before,.hero::after,.dare-card::before{animation:none}}
 @media print{.pull,.chips,.small,.how,.marquee,.movement{display:none}.hero{background:#fff;color:#000;padding:10px}}
 .flyer{margin:22px auto 6px;max-width:520px}.flyer a{display:block}.flyer img{display:block;width:100%;height:auto;border:4px solid var(--gold);border-radius:18px;box-shadow:0 8px 0 rgba(0,0,0,.35);background:#fff}.flyer figcaption{margin-top:12px;font-weight:700}.flyer figcaption a{color:var(--gold2)}
-</style>
+.skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}.skip-link:focus{position:static;width:auto;height:auto;padding:8px 14px;background:#38220f;color:#fff8e8}</style>
 </head>
-<body>
+<body><a class="skip-link" href="#main">Skip to main content</a>
 <nav class="house-nav book-house-nav" aria-label="Primary"><div class="nav-inner"><a class="brand" href="index.html">Sigil <span>&amp;</span> Scribe</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button><ul class="nav-links" id="primary-nav"><li><a href="love-in-action-dare.html" aria-current="page">Love in Action</a></li><li><a href="books.html">Books</a></li><li><a href="toolbox.html">Free Tools</a></li><li><a href="gift-shop.html">Shop</a></li><li><a href="kids-and-teens.html">Kids &amp; Teens</a></li><li><a href="about.html">About</a></li><li><details class="lang-menu"><summary aria-label="Choose language">🌐 Language</summary><a href="index-zh.html" lang="zh-CN">中文</a><a href="index-zh-tw.html" lang="zh-TW">繁體中文</a><a href="index-es.html" lang="es">Español</a></details></li></ul></div></nav><nav class="book-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">Love in Action</span></nav>
 <header class="hero">
   <p class="mark">Sigil and Scribe, LLC presents</p>
@@ -87,7 +87,7 @@ footer a{color:var(--walnut)}
   <p class="cost-note">Most dares cost nothing. A few are an optional small cost, and there is always a free alternative or you can pull another card.</p>
 </header>
 <div class="marquee" aria-hidden="true"><span class="track">Love first, always &#10084; Pull a dare &#10084; Do it today &#10084; Pass it on &#10084; Love first, always &#10084; Pull a dare &#10084; Do it today &#10084; Pass it on &#10084; Love first, always &#10084; Pull a dare &#10084; Do it today &#10084; Pass it on &#10084; Love first, always &#10084; Pull a dare &#10084; Do it today &#10084; Pass it on &#10084; </span></div>
-<main class="wrap">
+<main id="main" class="wrap">
   <div class="how" aria-label="How it works">
     <div><b>1</b>PULL a card</div>
     <div><b>2</b>DO the dare today</div>
