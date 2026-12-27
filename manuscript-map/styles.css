@@ -616,7 +616,13 @@ select {
 
 /* ========== Responsive / Mobile nav ========== */
 @media (max-width: 860px) {
+  .app {
+    flex-direction: column;
+  }
+
   .mobile-bar {
+    width: 100%;
+    flex: 0 0 auto;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -660,7 +666,7 @@ select {
   .sidebar {
     transform: translateX(-105%);
     transition: transform 0.22s ease;
-    z-index: 40;
+    z-index: 650;
     box-shadow: none;
   }
 
@@ -671,6 +677,8 @@ select {
 
   .sidebar-close {
     display: block;
+    min-width: 44px;
+    min-height: 44px;
   }
 
   .sidebar-backdrop {
@@ -678,7 +686,7 @@ select {
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.55);
-    z-index: 35;
+    z-index: 640;
   }
 
   .sidebar-backdrop[hidden] {
@@ -686,6 +694,7 @@ select {
   }
 
   .main {
+    width: 100%;
     margin-left: 0;
     padding: 16px 16px 48px;
   }
