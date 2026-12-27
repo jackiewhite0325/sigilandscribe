@@ -1438,3 +1438,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .spin-nav button{min-height:48px}
 .house-nav .nav-links a[aria-current="page"]{color:#7a5c2e;font-weight:800}
 @media (prefers-color-scheme:dark){.house-nav .nav-links a[aria-current="page"]{color:#f7ead0}}
+
+/* Contact and Grace breadcrumb target pass, December 26, 2026 */
+.house-footer .footer-col a{min-width:44px;padding:0 6px}
+.sc-spine{min-width:44px}
+.bp-call{color:#6f4210;font-size:12px}
+.bp-author{color:#42563d;font-size:12px}
