@@ -1423,3 +1423,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .donation-panel{max-width:640px}
 .shop-invitation h2,#gift-shop-invitation h2{box-sizing:border-box;max-width:100%;font-size:clamp(1.45rem,6vw,2rem)!important;line-height:1.2;text-wrap:balance;overflow-wrap:break-word;white-space:normal}
 #gift-shop-invitation{box-sizing:border-box;max-width:100%;overflow-wrap:break-word}
+
+/* Customer tap batch 4A live fixes, Dec 26 2026: pills, breadcrumb, standalone targets, contrast */
+.bh-pills a,.bh-pills button,.filter-chip,.age-pill,.link-chip,.chip{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+.bh-pills a,.bh-pills button{padding:9px 15px}
+.book-breadcrumb{display:flex;flex-wrap:wrap;align-items:center;column-gap:2px}
+.book-breadcrumb a{color:#7a5c2e;min-width:44px;min-height:44px;padding:0 6px;justify-content:center}
+.book-breadcrumb [aria-current="page"]{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+.memorial-link,.back a,.bh-az a,.footer-bottom a{display:inline-flex;align-items:center;min-width:44px;min-height:44px}
+.memorial-link{padding:0 6px}
+.bh-az li{margin-bottom:2px}
+.footer-bottom a{padding:0 6px}
+.pick{min-height:64px;align-items:center;justify-content:center}
+.spin-nav button{min-height:48px}
+.house-nav .nav-links a[aria-current="page"]{color:#7a5c2e;font-weight:800}
+@media (prefers-color-scheme:dark){.house-nav .nav-links a[aria-current="page"]{color:#f7ead0}}
