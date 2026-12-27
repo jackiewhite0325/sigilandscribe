@@ -178,6 +178,7 @@
     margin-bottom: 28px;
     box-shadow: 0 8px 24px rgba(107, 74, 52, 0.06);
   }
+  .map-viewport { position: relative; }
   .world-scroll {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
@@ -719,7 +720,9 @@
 
   .skip-link { position: absolute; left: 12px; top: -70px; z-index: 300; background: var(--mc-ink); color: var(--mc-cream); padding: 10px 18px; border-radius: 12px; font-weight: 700; text-decoration: none; transition: top 0.2s ease; }
   .skip-link:focus { top: 12px; }
-  .map-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--mc-amber-deep); background: var(--mc-cream); color: var(--mc-ink); font-size: 1.6rem; line-height: 1; cursor: pointer; }
+  .map-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--mc-amber-deep); background: #fff9f0; color: #3b281e; font-size: 1.6rem; line-height: 1; cursor: pointer; touch-action: manipulation; }
+  .map-arrow:focus-visible { outline: 3px solid #3b281e; outline-offset: 3px; color: #3b281e; background: #fff9f0; }
+  .map-arrow:disabled { cursor: default; }
   .map-prev { left: 6px; } .map-next { right: 6px; }
   .map-arrow.at-end { opacity: 0.35; }
   body.soft main.corner { filter: saturate(0.72) contrast(0.94); }
@@ -947,6 +950,7 @@
   <!-- WORLD MAP -->
   <p class="doors-label">El mundo de Muffin: toca un lugar para visitarlo. Mantén presionado un botón para escuchar qué hace.</p>
   <section class="world" aria-label="Mapa del mundo de Muffin">
+    <div class="map-viewport">
     <div class="world-scroll">
       <div class="world-scene">
         <img class="world-img" src="images/muffin-corner/muffin-world.webp" alt="El patio soleado de Muffin: un jardín de letras, un puesto de golosinas, un prado para moverse, un porche acogedor, una pequeña clínica veterinaria y un rincón de cuentos bajo un árbol grande.">
@@ -982,6 +986,7 @@
     </div>
     <button type="button" class="map-arrow map-prev" id="map-prev" aria-label="Mirar a la izquierda en el mapa">‹</button>
     <button type="button" class="map-arrow map-next" id="map-next" aria-label="Mirar a la derecha en el mapa">›</button>
+    </div>
     <div class="world-foot">
       <span class="world-hint">Desliza para mirar alrededor y luego toca un lugar.</span>
       <button type="button" class="mc-btn ghost" id="world-hello">👋 Saluda a Muffin</button>
@@ -1860,17 +1865,20 @@
   var mapNext = document.getElementById('map-next');
   function updateMapArrows() {
     if (!worldScrollEl) return;
-    var maxLeft = worldScrollEl.scrollWidth - worldScrollEl.clientWidth;
-    if (mapPrev) mapPrev.classList.toggle('at-end', worldScrollEl.scrollLeft <= 1);
-    if (mapNext) mapNext.classList.toggle('at-end', worldScrollEl.scrollLeft >= maxLeft - 1);
+    var maxLeft = Math.max(0, worldScrollEl.scrollWidth - worldScrollEl.clientWidth);
+    var atStart = worldScrollEl.scrollLeft <= 1;
+    var atEnd = worldScrollEl.scrollLeft >= maxLeft - 1;
+    if (mapPrev) { mapPrev.classList.toggle('at-end', atStart); mapPrev.disabled = atStart; mapPrev.setAttribute('aria-disabled', atStart ? 'true' : 'false'); }
+    if (mapNext) { mapNext.classList.toggle('at-end', atEnd); mapNext.disabled = atEnd; mapNext.setAttribute('aria-disabled', atEnd ? 'true' : 'false'); }
+    if (document.activeElement === mapPrev && atStart && mapNext && !mapNext.disabled) mapNext.focus({ preventScroll: true });
+    else if (document.activeElement === mapNext && atEnd && mapPrev && !mapPrev.disabled) mapPrev.focus({ preventScroll: true });
   }
   function mapNudge(dir) {
     if (!worldScrollEl) return;
     var amount = Math.round(worldScrollEl.clientWidth * 0.7);
-    var smooth = !document.body.classList.contains('calm');
-    if (worldScrollEl.scrollBy) worldScrollEl.scrollBy({ left: dir * amount, behavior: smooth ? 'smooth' : 'auto' });
-    else worldScrollEl.scrollLeft += dir * amount;
-    setTimeout(updateMapArrows, smooth ? 450 : 0);
+    var maxLeft = Math.max(0, worldScrollEl.scrollWidth - worldScrollEl.clientWidth);
+    worldScrollEl.scrollLeft = Math.min(Math.max(worldScrollEl.scrollLeft + dir * amount, 0), maxLeft);
+    updateMapArrows();
   }
   if (mapPrev) mapPrev.addEventListener('click', function () { mapNudge(-1); });
   if (mapNext) mapNext.addEventListener('click', function () { mapNudge(1); });
