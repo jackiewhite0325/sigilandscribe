@@ -356,7 +356,7 @@ textarea:focus {
 
 input::placeholder,
 textarea::placeholder {
-  color: var(--text-dim);
+  color: #c3cad6;
 }
 
 textarea {
@@ -620,10 +620,8 @@ select {
     display: flex;
     align-items: center;
     gap: 12px;
-    position: fixed;
+    position: sticky;
     top: 0;
-    left: 0;
-    right: 0;
     height: 52px;
     padding: 0 14px;
     background: var(--bg-elevated);
@@ -689,7 +687,7 @@ select {
 
   .main {
     margin-left: 0;
-    padding: 68px 16px 48px;
+    padding: 16px 16px 48px;
   }
 
   .page-header {
