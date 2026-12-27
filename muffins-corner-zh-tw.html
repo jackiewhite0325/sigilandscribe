@@ -723,6 +723,8 @@
   .map-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--mc-amber-deep); background: #fff9f0; color: #3b281e; font-size: 1.6rem; line-height: 1; cursor: pointer; touch-action: manipulation; }
   .map-arrow:focus-visible { outline: 3px solid #3b281e; outline-offset: 3px; color: #3b281e; background: #fff9f0; }
   .map-arrow:disabled { cursor: default; }
+  .map-arrow:active { transform: translateY(-50%) scale(.94); }
+  .place-btn:active { transform: translate(-50%,-50%) scale(.94); }
   .map-prev { left: 6px; } .map-next { right: 6px; }
   .map-arrow.at-end { opacity: 0.35; }
   body.soft main.corner { filter: saturate(0.72) contrast(0.94); }
