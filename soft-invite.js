@@ -10,7 +10,7 @@
     closeSilenceDays: 30,    /* closing silences that item 30 days */
     allSilenceDays: 90,      /* three closes silence all corner cards 90 days */
     closesForAllSilence: 3,
-    shopHref: "gift-shop.html?from=soft-invite-free-shelf"
+    shopHref: document.documentElement.lang === "es" ? "gift-shop-es.html?from=soft-invite-free-shelf" : "gift-shop.html?from=soft-invite-free-shelf"
   }, window.SS_INVITE_CONFIG || {});
 
   var DAY = 86400000;
@@ -73,17 +73,18 @@
     lastFocus = document.activeElement;
     card = document.createElement("section");
     card.className = "ss-soft-invite";
-    card.setAttribute("aria-label", "Invitation from Sigil and Scribe");
+    var es = document.documentElement.lang === "es";
+    card.setAttribute("aria-label", es ? "Invitación de Sigil and Scribe" : "Invitation from Sigil and Scribe");
     card.setAttribute("data-ss-invite-visible", "1");
     card.innerHTML =
-      '<p class="ss-soft-invite-kicker" role="status">From our Gift Shop</p>' +
+      '<p class="ss-soft-invite-kicker" role="status">' + (es ? "De nuestra Tienda de regalos" : "From our Gift Shop") + '</p>' +
       '<div class="ss-soft-invite-row">' +
-      '<img class="ss-soft-invite-cover" src="images/love-mom-cover-soft-invite.jpg" alt="Cover of Love, Mom by J. White" width="72" height="108">' +
+      '<img class="ss-soft-invite-cover" src="images/love-mom-cover-soft-invite.jpg" alt="' + (es ? "Portada de Love, Mom, de J. White" : "Cover of Love, Mom by J. White") + '" width="72" height="108">' +
       '<div><h2 class="ss-soft-invite-title">Love, Mom</h2>' +
-      '<p class="ss-soft-invite-body">A journal on life, by J. White. Kindle $9.99, paperback $16.99, sold on Amazon. Start in our Gift Shop and checkout happens on Amazon.</p></div></div>' +
-      '<p class="ss-soft-invite-actions"><a class="ss-soft-invite-link" href="' + cfg.shopHref + '">See it in the Gift Shop</a></p>' +
-      '<p class="ss-soft-invite-note">No hurry. Closing this keeps it away.</p>' +
-      '<button type="button" class="ss-soft-invite-close" aria-label="Close this invitation">&times;</button>';
+      '<p class="ss-soft-invite-body">' + (es ? "Un diario sobre la vida, de J. White. Kindle $9.99, tapa blanda $16.99, se vende en Amazon. Empieza en nuestra Tienda de regalos y la compra se completa en Amazon." : "A journal on life, by J. White. Kindle $9.99, paperback $16.99, sold on Amazon. Start in our Gift Shop and checkout happens on Amazon.") + '</p></div></div>' +
+      '<p class="ss-soft-invite-actions"><a class="ss-soft-invite-link" href="' + cfg.shopHref + '">' + (es ? "Verlo en la Tienda de regalos" : "See it in the Gift Shop") + '</a></p>' +
+      '<p class="ss-soft-invite-note">' + (es ? "Sin prisa. Si lo cierras, no vuelve por un tiempo." : "No hurry. Closing this keeps it away.") + '</p>' +
+      '<button type="button" class="ss-soft-invite-close" aria-label="' + (es ? "Cerrar esta invitación" : "Close this invitation") + '">&times;</button>';
     document.body.appendChild(card);
     card.querySelector(".ss-soft-invite-close").addEventListener("click", closeCard);
     card.addEventListener("keydown", function (e) { if (e.key === "Escape") closeCard(); });
