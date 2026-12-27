@@ -626,6 +626,7 @@ function showPage(page) {
 
   // Keep book title visible across modules
   updateProjectTitles();
+  window.scrollTo({ top: 0, behavior: "auto" });
 }
 
 function openSidebar() {
@@ -1330,8 +1331,19 @@ function loadMetadata() {
   }
 }
 
+let clearMetaArmed = false, clearMetaTimer = null;
 function clearMetadata() {
-  if (!confirm("Clear all metadata fields? This cannot be undone.")) return;
+  const btn = $("#btnClear");
+  if (!clearMetaArmed) {
+    clearMetaArmed = true;
+    if (btn) btn.textContent = "Tap again to clear";
+    setStatus("Tap Clear again to clear metadata. This cannot be undone.", "warn");
+    clearMetaTimer = setTimeout(() => { clearMetaArmed = false; if (btn) btn.textContent = "Clear"; }, 6000);
+    return;
+  }
+  clearTimeout(clearMetaTimer);
+  clearMetaArmed = false;
+  if (btn) btn.textContent = "Clear";
   form()?.reset();
   safeRemove(sk(META_KEY));
   setStatus("Metadata cleared", "saved");
@@ -1589,8 +1601,19 @@ function loadQuestionnaire() {
   }
 }
 
+let clearQArmed = false, clearQTimer = null;
 function clearQuestionnaire() {
-  if (!confirm("Clear all questionnaire answers?")) return;
+  const btn = $("#btnClearQ");
+  if (!clearQArmed) {
+    clearQArmed = true;
+    if (btn) btn.textContent = "Tap again to clear";
+    setStatus("Tap Clear again to clear questionnaire answers. This cannot be undone.", "warn");
+    clearQTimer = setTimeout(() => { clearQArmed = false; if (btn) btn.textContent = "Clear"; }, 6000);
+    return;
+  }
+  clearTimeout(clearQTimer);
+  clearQArmed = false;
+  if (btn) btn.textContent = "Clear";
   $("#questionnaireForm")?.reset();
   safeRemove(sk(Q_KEY));
   setStatus("Questionnaire cleared", "saved");
