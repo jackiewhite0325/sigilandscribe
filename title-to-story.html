@@ -130,7 +130,7 @@
 
     .field .hint {
       font-size: 0.82rem;
-      color: #8a8a8a;
+      color: #666666;
       line-height: 1.5;
     }
 
@@ -253,10 +253,11 @@
       margin-top: 28px;
       font-size: 0.82rem;
       line-height: 1.55;
-      color: #7a7a7a;
+      color: #666666;
       text-align: center;
     }
 
+    input::placeholder, textarea::placeholder { color: #666666; opacity: 1; }
     .back-links {
       text-align: center;
       margin-top: 8px;
@@ -316,8 +317,8 @@
       <h1>Title to Story Starter</h1>
 <p class="lead">Title to Story helps writers turn an unusual title into a clear story idea and a first page. Guided prompts ask who the story is about, what the character wants, and what stands in the way, so the writer can make decisions one step at a time. Work can be saved on the visitor's device, downloaded, or printed without creating an account.</p>
       <p class="lead">Bring an odd title. Answer four small questions. Leave with a premise and a first page. Your work stays in this browser unless you download or print it.</p>
-      <p class="lead" style="margin-top:10px;font-size:0.85rem;"><a href="toolbox.html" style="color:#B8874F;text-decoration:underline;text-underline-offset:3px;">← Free Tools</a>
-        · <a href="scriptorium.html#stir" style="color:#B8874F;text-decoration:underline;text-underline-offset:3px;">The Scriptorium</a></p>
+      <p class="lead" style="margin-top:10px;font-size:0.85rem;"><a href="toolbox.html" style="color:#8a6a35;text-decoration:underline;text-underline-offset:3px;">← Free Tools</a>
+        · <a href="scriptorium.html#stir" style="color:#8a6a35;text-decoration:underline;text-underline-offset:3px;">The Scriptorium</a></p>
     </header>
 
     <div class="panel no-print">
@@ -483,11 +484,26 @@
       setStatus('Downloaded as ' + a.download + '.', 'saved');
     }
 
+    var clearArmed = false, clearTimer = null;
+    function disarmClear() {
+      clearArmed = false;
+      clearTimeout(clearTimer);
+      document.getElementById('clearEntry').textContent = 'Clear';
+    }
     function clearAll() {
-      if (entryEl.value && !confirm('Clear the writing area? (Saved entry in storage is not deleted until you save over it.)')) {
+      var hasText = titleEl.value || entryEl.value || ['q-who','q-want','q-obstacle','q-where'].some(function (id) { return document.getElementById(id).value; });
+      if (hasText && !clearArmed) {
+        clearArmed = true;
+        document.getElementById('clearEntry').textContent = 'Tap again to clear';
+        setStatus('Tap Clear again to clear the title, answers, premise, and writing area. A saved entry stays saved until you save over it.');
+        clearTimer = setTimeout(disarmClear, 6000);
         return;
       }
+      disarmClear();
+      titleEl.value = '';
+      ['q-who','q-want','q-obstacle','q-where'].forEach(function (id) { document.getElementById(id).value = ''; });
       entryEl.value = '';
+      premiseEl.textContent = 'Answer the questions, then spin.';
       setStatus('Cleared.');
     }
 
