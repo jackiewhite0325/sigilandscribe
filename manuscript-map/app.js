@@ -1623,9 +1623,21 @@ function clearQuestionnaire() {
     return;
   }
   clearTimeout(clearQTimer);
+  clearTimeout(qSaveTimer);
   clearQArmed = false;
   if (btn) btn.textContent = "Clear";
-  $("#questionnaireForm")?.reset();
+  const qf = $("#questionnaireForm");
+  if (qf) {
+    qf.reset();
+    Q_FIELDS.forEach((name) => {
+      const el = qf.elements[name];
+      if (el) el.value = "";
+    });
+    Q_CHECKBOXES.forEach((name) => {
+      const el = qf.elements[name];
+      if (el) el.checked = false;
+    });
+  }
   safeRemove(sk(Q_KEY));
   setStatus("Questionnaire cleared", "saved");
 }
