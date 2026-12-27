@@ -1,7 +1,7 @@
 /**
  * Manuscript Map | Service Worker
  * Caches the app shell so the app installs and runs fully offline.
- * Data itself lives in localStorage (unaffected by this file) — this
+ * Data itself lives in localStorage (unaffected by this file): this
  * only caches the static files needed to load the app at all.
  *
  * Strategy: cache-first for instant offline loads, with a background
@@ -10,13 +10,13 @@
  * cleared out on the next visit.
  */
 
-const CACHE_NAME = "manuscript-map-shell-v6-checklist-date";
+const CACHE_NAME = "manuscript-map-shell-v7-clear-fix";
 
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./styles.css",
-  "./app.js",
+  "./styles.css?v=20261226",
+  "./app.js?v=20261226",
   "./manifest.json",
   "./privacy.html",
   "./terms.html",
@@ -48,7 +48,7 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
-  // Only handle same-origin GET requests — let everything else pass through normally.
+  // Only handle same-origin GET requests: let everything else pass through normally.
   if (event.request.method !== "GET") return;
   if (!event.request.url.startsWith(self.location.origin)) return;
 
@@ -62,7 +62,7 @@ self.addEventListener("fetch", (event) => {
           }
           return response;
         })
-        .catch(() => cached); // offline and not cached yet — nothing more we can do
+        .catch(() => cached); // offline and not cached yet, nothing more we can do
 
       // Cache-first: instant load if we have it, refresh in the background either way.
       return cached || networkFetch;
