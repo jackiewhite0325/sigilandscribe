@@ -1342,10 +1342,21 @@ function clearMetadata() {
     return;
   }
   clearTimeout(clearMetaTimer);
+  clearTimeout(metaSaveTimer);
   clearMetaArmed = false;
   if (btn) btn.textContent = "Clear";
-  form()?.reset();
+  const f = form();
+  if (f) {
+    f.reset();
+    FIELDS.forEach((name) => {
+      const el = f.elements[name];
+      if (!el) return;
+      if (CHECKBOX_FIELDS.includes(name)) el.checked = false;
+      else el.value = "";
+    });
+  }
   safeRemove(sk(META_KEY));
+  updateProjectTitles();
   setStatus("Metadata cleared", "saved");
 }
 
