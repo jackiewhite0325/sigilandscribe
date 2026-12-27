@@ -90,7 +90,7 @@ body {
   color: var(--text);
 }
 
-/* Mobile bar — hidden on desktop */
+/* Mobile bar: hidden on desktop */
 .mobile-bar {
   display: none;
 }
@@ -1961,4 +1961,4 @@ button,input[type="button"],input[type="submit"],.btn,.filter-chip,.menu-btn{min
 .btn-primary{background:#2456b8!important;color:#ffffff!important}
 .btn-primary:hover{background:#1d489c!important;color:#ffffff!important}
 .price-input,.modal-pro-price{color:#ffffff!important;font-weight:800}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #8fb4ff!important;outline-offset:3px!important}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #8fb4ff!important;outline-offset:3px!important}
