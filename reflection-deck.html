@@ -173,7 +173,7 @@
               <img src="images/reflection-deck/card-back.webp" alt="Card back: a gold star reflected in still water on midnight indigo" />
             </div>
             <div class="card-face face">
-              <img aria-hidden="true" class="face-img" id="faceImg" alt="" style="display:none;" />
+              <img class="face-img" id="faceImg" alt="" style="display:none;" />
               <div class="face-shade"></div>
               <div class="face-top"><span id="faceKicker">Reflection deck</span></div>
               <div class="face-bottom">
@@ -263,6 +263,7 @@
       facePromptEl.textContent = 'Draw a card to begin.';
       faceKickerEl.textContent = 'Reflection deck';
       faceImgEl.removeAttribute('src');
+      faceImgEl.alt = '';
       faceImgEl.style.display = 'none';
       setStatus('Shuffled. The deck is ready.', 'saved');
       updateCount();
@@ -303,7 +304,24 @@
       }
     }
 
+    let clearArmed = false;
+    let clearTimer = null;
     function clearAll() {
+      const btn = document.getElementById('clearEntry');
+      if (!clearArmed) {
+        clearArmed = true;
+        btn.textContent = 'Tap again to clear';
+        setStatus('Tap Clear again to remove your entry.', 'warn');
+        clearTimer = setTimeout(() => {
+          clearArmed = false;
+          btn.textContent = 'Clear';
+          setStatus('', '');
+        }, 4000);
+        return;
+      }
+      clearTimeout(clearTimer);
+      clearArmed = false;
+      btn.textContent = 'Clear';
       entryEl.value = '';
       try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
       setStatus('Cleared.', '');
