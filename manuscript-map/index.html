@@ -390,32 +390,32 @@
                   <input type="checkbox" id="fmtPaperback" name="fmtPaperback" />
                   <span>Paperback</span>
                 </label>
-                <input type="text" id="isbnPaperback" name="isbnPaperback" class="isbn-input" placeholder="ISBN-13 (paperback)" />
-                <input type="text" id="pricePaperback" name="pricePaperback" class="price-input" placeholder="Price $" />
+                <input type="text" id="isbnPaperback" aria-label="ISBN-13 (paperback)" name="isbnPaperback" class="isbn-input" placeholder="ISBN-13 (paperback)" />
+                <input type="text" id="pricePaperback" aria-label="Price, paperback" name="pricePaperback" class="price-input" placeholder="Price $" />
               </div>
               <div class="isbn-row">
                 <label class="checkbox-label">
                   <input type="checkbox" id="fmtHardcover" name="fmtHardcover" />
                   <span>Hardcover</span>
                 </label>
-                <input type="text" id="isbnHardcover" name="isbnHardcover" class="isbn-input" placeholder="ISBN-13 (hardcover)" />
-                <input type="text" id="priceHardcover" name="priceHardcover" class="price-input" placeholder="Price $" />
+                <input type="text" id="isbnHardcover" aria-label="ISBN-13 (hardcover)" name="isbnHardcover" class="isbn-input" placeholder="ISBN-13 (hardcover)" />
+                <input type="text" id="priceHardcover" aria-label="Price, hardcover" name="priceHardcover" class="price-input" placeholder="Price $" />
               </div>
               <div class="isbn-row">
                 <label class="checkbox-label">
                   <input type="checkbox" id="fmtEbook" name="fmtEbook" />
                   <span>Ebook</span>
                 </label>
-                <input type="text" id="isbnEbook" name="isbnEbook" class="isbn-input" placeholder="ISBN-13 (ebook)" />
-                <input type="text" id="priceEbook" name="priceEbook" class="price-input" placeholder="Price $" />
+                <input type="text" id="isbnEbook" aria-label="ISBN-13 (ebook)" name="isbnEbook" class="isbn-input" placeholder="ISBN-13 (ebook)" />
+                <input type="text" id="priceEbook" aria-label="Price, ebook" name="priceEbook" class="price-input" placeholder="Price $" />
               </div>
               <div class="isbn-row">
                 <label class="checkbox-label">
                   <input type="checkbox" id="fmtAudio" name="fmtAudio" />
                   <span>Audiobook</span>
                 </label>
-                <input type="text" id="isbnAudio" name="isbnAudio" class="isbn-input" placeholder="ISBN-13 (audio)" />
-                <input type="text" id="priceAudio" name="priceAudio" class="price-input" placeholder="Price $" />
+                <input type="text" id="isbnAudio" aria-label="ISBN-13 (audio)" name="isbnAudio" class="isbn-input" placeholder="ISBN-13 (audio)" />
+                <input type="text" id="priceAudio" aria-label="Price, audio" name="priceAudio" class="price-input" placeholder="Price $" />
               </div>
             </div>
             <div class="field-hint" style="margin-top: 10px;">Price is the retail amount readers pay. You can change it anytime, including for promotions.</div>
@@ -1246,14 +1246,14 @@
         <div class="card-header"><h2>Quick add</h2></div>
         <div class="card-body">
           <div class="quick-add-row">
-            <select id="qaAdPlatform" class="quick-add-select">
+            <select id="qaAdPlatform" aria-label="Ad platform" class="quick-add-select">
               <option value="amazon-ads">Amazon Ads</option>
               <option value="meta">Meta</option>
               <option value="bookbub">BookBub CPC</option>
               <option value="other">Other</option>
             </select>
-            <input type="number" id="qaAdSpend" class="quick-add-input" min="0" step="0.01" placeholder="Spend $" />
-            <input type="number" id="qaAdAttributed" class="quick-add-input" min="0" step="0.01" placeholder="Attributed $ (optional)" />
+            <input type="number" id="qaAdSpend" aria-label="Ad spend in dollars" class="quick-add-input" min="0" step="0.01" placeholder="Spend $" />
+            <input type="number" id="qaAdAttributed" aria-label="Attributed sales in dollars (optional)" class="quick-add-input" min="0" step="0.01" placeholder="Attributed $ (optional)" />
             <button type="button" class="btn btn-primary" id="btnQuickAddAd">+ Add</button>
           </div>
           <p class="field-hint">Saves instantly with today's date. Add a campaign name, date range, or notes later by tapping Edit on any entry.</p>
