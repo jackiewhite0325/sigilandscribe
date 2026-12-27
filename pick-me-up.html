@@ -272,7 +272,7 @@
       quoteText.classList.add('fading');
       setTimeout(function () {
         quoteText.textContent = QUOTES[i].text;
-        quoteBy.textContent = "\u2014 " + QUOTES[i].by;
+        quoteBy.textContent = "by " + QUOTES[i].by;
         quoteCount.textContent = (i + 1) + ' of ' + QUOTES.length;
         quoteText.classList.remove('fading');
       }, 180);
