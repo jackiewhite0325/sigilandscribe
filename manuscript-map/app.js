@@ -223,7 +223,7 @@ function maybeShowOnboarding() {
 
 function initOnboarding() {
   // Auto-show only for a project that's never been asked (stage is undefined,
-  // not "skipped" — skipping is a real answer and shouldn't re-prompt).
+  // not "skipped" - skipping is a real answer and shouldn't re-prompt).
   maybeShowOnboarding();
 
   $$(".onboarding-option").forEach((btn) => {
@@ -325,7 +325,7 @@ function collectProjectBackup() {
 }
 
 // ============================================================
-//  GOOGLE DRIVE / OAUTH — REMOVED
+//  GOOGLE DRIVE / OAUTH - REMOVED
 //  Manuscript Map is local-only. Use Export for backups.
 // ============================================================
 let driveAccessToken = null;
@@ -335,18 +335,18 @@ let pendingDriveAction = null;
 function setDriveStatus() { /* no-op */ }
 function initDriveTokenClient() { return null; }
 function connectGoogleDrive() {
-  setStatus("Google Drive backup is not available — use Export instead", "saving");
+  setStatus("Google Drive backup is not available - use Export instead", "saving");
 }
 async function backupProjectToDrive() {
-  setStatus("Google Drive backup is not available — use Export instead", "saving");
+  setStatus("Google Drive backup is not available - use Export instead", "saving");
 }
 function initDriveBackup() { /* removed */ }
 function ensureDriveConnectedThen(action) {
-  setStatus("Google Drive is not available — use Export instead", "saving");
+  setStatus("Google Drive is not available - use Export instead", "saving");
 }
 
 // ============================================================
-//  GOOGLE DRIVE PICKER — REMOVED
+//  GOOGLE DRIVE PICKER - REMOVED
 // ============================================================
 let pickerApiLoaded = false;
 function loadPickerApi() { /* no-op */ }
@@ -599,7 +599,7 @@ function logReviewFromArc(arc) {
   // Clear editing id so it creates a new review
   editingReviewId = null;
   $("#reviewId").value = "";
-  setStatus("Pre-filled from ARC — review & save", "saving");
+  setStatus("Pre-filled from ARC - review & save", "saving");
 }
 
 // ============================================================
@@ -695,7 +695,7 @@ function renderPlanningContext(container) {
 }
 
 // Maps a checklist item id to the Questionnaire fields that, once all filled,
-// auto-check it. Fires once per item — never re-fires or re-forces a box the
+// auto-check it. Fires once per item - never re-fires or re-forces a box the
 // person has since unchecked on their own.
 const CHECKLIST_QUESTIONNAIRE_LINKS = {
   p1: ["q_genre", "q_idealReader"],
@@ -709,7 +709,7 @@ function applyQuestionnaireAutoChecks() {
 
   Object.entries(CHECKLIST_QUESTIONNAIRE_LINKS).forEach(([itemId, fields]) => {
     const flagKey = `_qauto_${itemId}`;
-    if (state[flagKey]) return; // already applied once — don't override manual choices after this
+    if (state[flagKey]) return; // already applied once - don't override manual choices after this
     const allFilled = fields.every((f) => q[f] && String(q[f]).trim());
     if (allFilled) {
       state[itemId] = true;
@@ -860,7 +860,7 @@ function renderCalendarAgenda() {
     if (empty) {
       empty.textContent = calendarSelectedDate
         ? "Nothing dated for this day."
-        : "Nothing dated yet — add a date to a checklist item to see it here.";
+        : "Nothing dated yet - add a date to a checklist item to see it here.";
       empty.hidden = false;
     }
     return;
@@ -876,7 +876,7 @@ function renderCalendarAgenda() {
           <div class="check-item-content">
             <label class="check-item-label">${escapeHtml(it.label)}</label>
             <div class="check-item-hint">${escapeHtml(it.sectionTitle)} · ${
-        overdue ? `<span class="overdue-tag">Overdue — ${escapeHtml(it.date)}</span>` : escapeHtml(it.date)
+        overdue ? `<span class="overdue-tag">Overdue - ${escapeHtml(it.date)}</span>` : escapeHtml(it.date)
       }</div>
           </div>
         </div>
@@ -1017,7 +1017,7 @@ const CHECKLIST_DATA = [
     id: "writing",
     title: "2. Writing",
     explainer:
-      "The goal here is a complete draft, not a perfect one. Editing, the next stage, is where prose actually gets polished — trying to perfect each chapter while still writing it is the most common way first drafts stall out.",
+      "The goal here is a complete draft, not a perfect one. Editing, the next stage, is where prose actually gets polished - trying to perfect each chapter while still writing it is the most common way first drafts stall out.",
     items: [
       { id: "w1", label: "Complete first draft", hint: "Done is better than perfect" },
       { id: "w2", label: "Self-edit pass (structure & plot)", hint: "Big picture before line edits" },
@@ -1031,7 +1031,7 @@ const CHECKLIST_DATA = [
     explainer:
       "<p>These are four genuinely different jobs, not four names for the same thing.</p>" +
       "<p><strong>Developmental edit</strong> fixes big-picture story and structure issues. <strong>Line edit</strong> polishes prose style and flow. <strong>Copyedit</strong> fixes grammar, consistency, and technical errors. <strong>Proofreading</strong> is the final typo catch, done after formatting, not before.</p>" +
-      "<p>You don't need all four for every book — but the single most expensive mistake authors make is paying for \"editing\" without knowing which type they're getting, then discovering the structural problems are still there after the invoice is paid. Ask any editor directly which of these four they're offering before you hire them.</p>",
+      "<p>You don't need all four for every book - but the single most expensive mistake authors make is paying for \"editing\" without knowing which type they're getting, then discovering the structural problems are still there after the invoice is paid. Ask any editor directly which of these four they're offering before you hire them.</p>",
     items: [
       { id: "e1", label: "Developmental / structural edit", hint: "Optional but high impact" },
       { id: "e2", label: "Line / copy edit", hint: "Strongly recommended" },
@@ -1055,7 +1055,7 @@ const CHECKLIST_DATA = [
     id: "metadata",
     title: "5. Metadata & ISBNs",
     explainer:
-      "This is the information retailers, libraries, and search engines use to find and categorize your book. It's a lot of fields, but most only get set once — the Metadata Vault explains where to find anything unfamiliar, like ISBNs or BISAC codes.",
+      "This is the information retailers, libraries, and search engines use to find and categorize your book. It's a lot of fields, but most only get set once - the Metadata Vault explains where to find anything unfamiliar, like ISBNs or BISAC codes.",
     items: [
       { id: "m1", label: "Purchase ISBNs (one per format)", hint: "Bowker (US) or local agency" },
       { id: "m2", label: "Fill Metadata Vault completely", hint: '<a href="#metadata">Open Metadata Vault →</a>', page: "metadata" },
@@ -1420,7 +1420,7 @@ function initFormWizard(formEl, { storageKey, toggleBtn, encouragements = [], on
     if (footer) footer.hidden = guided && step !== cards.length - 1;
 
     if (guided) {
-      labelEl.textContent = `Step ${step + 1} of ${cards.length} — ${cardTitle(cards[step])}`;
+      labelEl.textContent = `Step ${step + 1} of ${cards.length} - ${cardTitle(cards[step])}`;
       encourageEl.textContent = encouragements[step] || "";
       backBtn.hidden = step === 0;
       nextBtn.textContent = step === cards.length - 1 ? "Save & finish" : "Continue →";
@@ -1803,7 +1803,7 @@ function renderAssets() {
         : "";
 
     const driveSyncHtml = asset.driveFileId
-      ? `<div class="asset-notes"><span class="drive-sync-tag" data-refresh-drive="${asset.id}">🔄 Synced from Drive · ${asset.driveModified ? escapeHtml(new Date(asset.driveModified).toLocaleDateString()) : "—"}</span></div>`
+      ? `<div class="asset-notes"><span class="drive-sync-tag" data-refresh-drive="${asset.id}">🔄 Synced from Drive · ${asset.driveModified ? escapeHtml(new Date(asset.driveModified).toLocaleDateString()) : "-"}</span></div>`
       : "";
 
     card.innerHTML = `
@@ -2095,7 +2095,7 @@ function renderSales() {
     const revenueText =
       entry.revenue != null && entry.revenue !== ""
         ? `$${Number(entry.revenue).toFixed(2)}`
-        : "—";
+        : "-";
     const unitsText = entry.units != null && entry.units !== "" ? `${entry.units} units` : "";
     const pageReadsText =
       entry.pageReads != null && entry.pageReads !== "" ? `${entry.pageReads} page-reads` : "";
@@ -2103,7 +2103,7 @@ function renderSales() {
 
     card.innerHTML = `
       <div class="asset-card-main">
-        <div class="asset-name">${escapeHtml(entry.month || "—")} · ${escapeHtml(revenueText)}</div>
+        <div class="asset-name">${escapeHtml(entry.month || "-")} · ${escapeHtml(revenueText)}</div>
         <div class="asset-meta">
           <span class="asset-tag">${escapeHtml(SALES_PLATFORM_LABELS[entry.platform] || entry.platform)}</span>
           <span class="asset-tag">${escapeHtml(DIST_FORMAT_LABELS[entry.format] || entry.format)}</span>
@@ -2469,12 +2469,12 @@ function markRoiExplainerSeen() {
   safeSet(sk(ADS_ROI_EXPLAINED_KEY), "1");
 }
 
-// Formats a spend/attributed ratio, or a dash on partial data — never a zero or an assumed value.
+// Formats a spend/attributed ratio, or a dash on partial data - never a zero or an assumed value.
 function formatRoi(spend, attributed) {
-  if (spend == null || spend === "" || attributed == null || attributed === "") return "—";
+  if (spend == null || spend === "" || attributed == null || attributed === "") return "-";
   const s = Number(spend);
   const a = Number(attributed);
-  if (!s || Number.isNaN(s) || Number.isNaN(a)) return "—";
+  if (!s || Number.isNaN(s) || Number.isNaN(a)) return "-";
   return `${(a / s).toFixed(2)}x`;
 }
 
@@ -2529,7 +2529,7 @@ function renderAds() {
     card.className = "asset-card";
     card.dataset.id = entry.id;
 
-    const spendText = entry.spend != null && entry.spend !== "" ? `$${Number(entry.spend).toFixed(2)} spent` : "—";
+    const spendText = entry.spend != null && entry.spend !== "" ? `$${Number(entry.spend).toFixed(2)} spent` : "-";
     const attrText =
       entry.attributed != null && entry.attributed !== "" ? `$${Number(entry.attributed).toFixed(2)} attributed` : "";
     const roiTag = showRoi
@@ -3420,7 +3420,7 @@ function updateReviewStats(list) {
   const avg =
     withRating.length > 0
       ? (withRating.reduce((s, r) => s + Number(r.rating), 0) / withRating.length).toFixed(1)
-      : "—";
+      : "-";
   const byPlatform = {};
   list.forEach((r) => {
     byPlatform[r.platform] = (byPlatform[r.platform] || 0) + 1;
@@ -3607,7 +3607,7 @@ function getNextStepItem() {
     ? Math.max(CHECKLIST_DATA.findIndex((s) => s.id === startSectionId), 0)
     : 0;
 
-  // Prefer the stage the person told us they're at, searching forward from there —
+  // Prefer the stage the person told us they're at, searching forward from there -
   // keeps this consistent with what the onboarding picker just pointed at.
   for (let i = startIndex; i < CHECKLIST_DATA.length; i++) {
     const item = CHECKLIST_DATA[i].items.find((it) => !state[it.id]);
@@ -3669,7 +3669,7 @@ function renderDashboard() {
   const author = getProjectAuthor();
   const meta = getProjectMeta();
 
-  $("#dashProjectName").textContent = project ? project.name : "—";
+  $("#dashProjectName").textContent = project ? project.name : "-";
   const metaEl = $("#dashBookMeta");
   if (title) {
     metaEl.textContent = author ? `${title} · ${author}` : title;
@@ -3690,7 +3690,7 @@ function renderDashboard() {
   const avg =
     withRating.length > 0
       ? (withRating.reduce((s, r) => s + Number(r.rating), 0) / withRating.length).toFixed(1)
-      : "—";
+      : "-";
   const dist = getDistributionProgress();
   const rev = getTrailingRevenue();
 
@@ -3718,11 +3718,11 @@ function renderDashboard() {
         <div class="dash-stat-label">ARC reviews in</div>
       </div>
       <div class="dash-stat" data-goto="distribution">
-        <div class="dash-stat-value">${dist.total > 0 ? `${dist.live}/${dist.total}` : "—"}</div>
+        <div class="dash-stat-value">${dist.total > 0 ? `${dist.live}/${dist.total}` : "-"}</div>
         <div class="dash-stat-label">Channels live</div>
       </div>
       <div class="dash-stat success" data-goto="sales">
-        <div class="dash-stat-value">${rev.hasAny ? `$${rev.total.toFixed(0)}` : "—"}</div>
+        <div class="dash-stat-value">${rev.hasAny ? `$${rev.total.toFixed(0)}` : "-"}</div>
         <div class="dash-stat-label">Revenue · trailing 3mo</div>
       </div>
     `;
