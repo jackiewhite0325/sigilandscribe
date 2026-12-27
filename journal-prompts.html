@@ -245,9 +245,10 @@
       margin-top: 28px;
       font-size: 0.82rem;
       line-height: 1.55;
-      color: #7a7a7a;
+      color: #666666;
       text-align: center;
     }
+    textarea::placeholder { color: #666666; opacity: 1; }
 
     /* Print */
     @media print {
@@ -321,8 +322,8 @@
       <h1>Journal Prompts</h1>
 <p class="lead">This free tool gives visitors a journal prompt and a place to write in the browser. Entries stay on the visitor's device unless the visitor chooses to print or copy them, and no account is required. People who prefer paper can continue to the Shop for printable journals after they finish writing.</p>
       <p class="lead">One prompt at a time. Choose a category, write, save locally, or print. Your entry stays in this browser unless you print or copy it.</p>
-      <p class="lead" style="margin-top:-8px;font-size:0.85rem;"><a href="toolbox.html" style="color:#B8874F;text-decoration:underline;text-underline-offset:3px;">← Free Tools</a>
-        · <a href="manuscript-map/" style="color:#B8874F;text-decoration:underline;text-underline-offset:3px;">Manuscript Map</a></p>
+      <p class="lead" style="margin-top:-8px;font-size:0.85rem;"><a href="toolbox.html" style="color:#8a6a35;text-decoration:underline;text-underline-offset:3px;">← Free Tools</a>
+        · <a href="manuscript-map/" style="color:#8a6a35;text-decoration:underline;text-underline-offset:3px;">Manuscript Map</a></p>
     </header>
 
     <div class="panel">
@@ -519,13 +520,25 @@
       }
     }
 
+    var clearArmed = false, clearTimer = null;
+    function disarmClear() {
+      clearArmed = false;
+      clearTimeout(clearTimer);
+      document.getElementById('clearEntry').textContent = 'Clear';
+    }
     function clearAll() {
-      if (entryEl.value && !confirm('Clear the text area? (Saved entry in storage is not deleted until you save over it.)')) {
+      if (entryEl.value && !clearArmed) {
+        clearArmed = true;
+        document.getElementById('clearEntry').textContent = 'Tap again to clear';
+        setStatus('Tap Clear again to clear the text area. A saved entry stays saved until you save over it.');
+        clearTimer = setTimeout(disarmClear, 6000);
         return;
       }
+      disarmClear();
       entryEl.value = '';
       setStatus('Cleared.');
     }
+    entryEl.addEventListener('input', function () { if (clearArmed) disarmClear(); });
 
     function doPrint() {
       const catLabel = categoryEl.options[categoryEl.selectedIndex].text;
