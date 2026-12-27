@@ -49,7 +49,7 @@
       padding: 28px 24px; box-shadow: 0 6px 24px rgba(74,53,32,0.07);
     }
     .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: center; margin-bottom: 24px; }
-    .field label { display: block; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: #8a7a63; margin-bottom: 6px; }
+    .field label { display: block; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: #6f5f47; margin-bottom: 6px; }
     .field select {
       font: inherit; padding: 10px 12px; border-radius: 9px;
       border: 1px solid #ddd0b8; background: #fff; color: var(--ink); min-width: 200px;
@@ -62,7 +62,7 @@
     .btn-primary { background: var(--indigo); color: #f5edd8; border: 1px solid var(--indigo-deep); }
     .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(27,33,64,0.3); }
     .btn-secondary { background: #fff; color: var(--indigo); border: 1px solid #c9bfa9; }
-    .btn-ghost { background: transparent; color: #8a7a63; border: 1px solid transparent; }
+    .btn-ghost { background: transparent; color: #6f5f47; border: 1px solid transparent; }
     .card-stage { display: flex; justify-content: center; margin: 8px 0 24px; }
     .card-scene { width: min(300px, 72vw); aspect-ratio: 2.75 / 4.75; perspective: 1200px; }
     .card { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.7s var(--ease); }
@@ -114,10 +114,10 @@
       width: 100%; min-height: 170px; font: inherit; line-height: 1.65; resize: vertical;
       border: 1px solid #ddd0b8; border-radius: 10px; padding: 14px; background: #fff;
     }
-    .status { min-height: 1.4em; font-size: 0.85rem; color: #8a7a63; margin: 10px 0 0; }
-    .status.saved { color: #6f7f5e; }
-    .note { font-size: 0.82rem; color: #8a7a63; text-align: center; margin-top: 18px; line-height: 1.6; }
-    .deck-count { text-align: center; font-size: 0.8rem; color: #8a7a63; margin-top: 6px; }
+    .status { min-height: 1.4em; font-size: 0.85rem; color: #6f5f47; margin: 10px 0 0; }
+    .status.saved { color: #55663f; }
+    .note { font-size: 0.82rem; color: #6f5f47; text-align: center; margin-top: 18px; line-height: 1.6; }
+    .deck-count { text-align: center; font-size: 0.8rem; color: #6f5f47; margin-top: 6px; }
     @media print {
       .no-print, .house-nav, .house-footer, .controls { display: none !important; }
       body { background: #fff; }
@@ -167,7 +167,7 @@
 
       <div class="card-stage">
         <div class="card-scene">
-          <div class="card" id="card">
+          <div class="card" id="card" aria-live="polite">
             <div class="card-face back">
               <img src="images/reflection-deck/card-back.webp" alt="Card back: a gold star reflected in still water on midnight indigo" />
             </div>
@@ -311,7 +311,7 @@
     function doPrint() {
       printMetaEl.textContent = '';
       if (currentCard) {
-        printMetaEl.textContent = 'Reflection ' + currentCard.n + ' \u2014 ' + new Date().toLocaleDateString();
+        printMetaEl.textContent = 'Reflection ' + currentCard.n + ': ' + new Date().toLocaleDateString();
       }
       window.print();
     }
