@@ -76,7 +76,7 @@ main a.button,main a.sc-btn{pointer-events:auto;touch-action:manipulation;text-d
 .house-nav .nav-toggle:hover { color: var(--hn-ink); border-color: var(--hn-amber); }
 .house-nav .nav-toggle:focus-visible { outline: 2px solid var(--hn-amber); outline-offset: 2px; }
 
-/* NEVER in document flow as a tall list — overlay only */
+/* NEVER in document flow as a tall list: overlay only */
 .house-nav .nav-links {
   display: none !important;
   list-style: none !important;
@@ -883,7 +883,7 @@ main a.button,main a.sc-btn{pointer-events:auto;touch-action:manipulation;text-d
   }
 }
 
-/* Empty states — honest, not apologetic */
+/* Empty states: honest, not apologetic */
 .empty-state {
   text-align: left;
 }
@@ -1406,7 +1406,7 @@ a.button:not(.button-secondary):not(.button-outline):hover,a.btn:not(.btn-ghost)
 .bh-price,.price,.product-price,.book-price{
   color:#38220f!important;font-size:1.18rem!important;font-weight:900!important;line-height:1.35!important;
 }
-a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{
   outline:3px solid #b77a1f!important;outline-offset:3px!important;
 }
 @media (prefers-color-scheme:dark){
