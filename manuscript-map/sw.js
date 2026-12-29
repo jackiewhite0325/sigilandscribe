@@ -10,7 +10,7 @@
  * cleared out on the next visit.
  */
 
-const CACHE_NAME = "manuscript-map-shell-v7-clear-fix";
+const CACHE_NAME = "manuscript-map-shell-v8-email-invite";
 
 const APP_SHELL = [
   "./",
