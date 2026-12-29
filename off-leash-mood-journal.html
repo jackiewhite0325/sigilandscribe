@@ -237,7 +237,7 @@
       <section class="panel" id="pickPanel">
         <h2>Pick the closest forecast</h2>
         <p class="section-copy">It does not have to fit exactly. Choose the one that feels least wrong.</p>
-        <div class="season-toggle" role="group" aria-label="Pick the set that fits today"><span class="season-label">Pick the set that fits today:</span><button type="button" id="seasonRegular" aria-pressed="true">Regular weather</button><button type="button" id="seasonWinter" aria-pressed="false">Winter weather</button></div>
+        <span id="winter" aria-hidden="true"></span><div class="season-toggle" role="group" aria-label="Pick the set that fits today"><span class="season-label">Pick the set that fits today:</span><button type="button" id="seasonRegular" aria-pressed="true">Regular weather</button><button type="button" id="seasonWinter" aria-pressed="false">Winter weather</button></div>
         <div class="mood-grid" id="moodGridRegular">
           <button class="mood" type="button" data-mood="clear" aria-pressed="false"><svg class="weather-icon"><use href="#icon-clear"></use></svg><strong>Clear-ish</strong><small>Okay, steady, content</small></button>
           <button class="mood" type="button" data-mood="sunny" aria-pressed="false"><svg class="weather-icon"><use href="#icon-sunny"></use></svg><strong>Sunbreak</strong><small>Happy, excited, playful</small></button>
